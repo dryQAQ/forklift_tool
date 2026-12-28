@@ -1,0 +1,11 @@
+schema_version: 2
+# index_status: design_only
+index_status: approved
+active:
+  profile_id: default
+  version: 2
+  calibration_version: 1
+default:
+  profile_id: default
+  version: 2
+  calibration_version: 1

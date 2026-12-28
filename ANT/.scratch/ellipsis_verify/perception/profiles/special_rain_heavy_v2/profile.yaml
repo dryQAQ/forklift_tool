@@ -1,0 +1,8 @@
+schema_version: 2
+profile_id: special_rain_heavy
+version: 2
+calibration_version: 1
+display_name: 大雨过滤
+suite_kind: rain
+status: approved
+example_only: false

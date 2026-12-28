@@ -1,0 +1,10 @@
+schema_version: 2
+profile_id: profile_num_test
+display_name: 字段评审模板
+version: 2
+calibration_version: 1
+# example_only: false
+# status: approved
+example_only: true
+status: design_only
+description: Non-production design example; field dimensions and coverage require approval.

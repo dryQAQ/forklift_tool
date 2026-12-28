@@ -1,0 +1,13 @@
+schema_version: 2
+profile_id: special_pickup_approach
+display_name: 取货接近小范围防护
+version: 2
+calibration_version: 1
+example_only: false
+status: approved
+suite_kind: pickup_approach
+condition:
+  enabled: false
+  affected_directions:
+  - rear
+  pickup_distance_threshold_m: 0.5

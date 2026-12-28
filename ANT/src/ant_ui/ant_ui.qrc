@@ -1,0 +1,49 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="logo.png">resources/logo.png</file>
+        <file alias="logo.ico">resources/logo.ico</file>
+        <!-- 车体 PNG 显示模式的默认图标（display.vehicle_display_mode=png） -->
+        <file alias="agv-6.png">resources/agv-6.png</file>
+        <file alias="log.svg">resources/log.svg</file>
+        <file alias="log3.svg">resources/log3.svg</file>
+        <file alias="log4.svg">resources/log4.svg</file>
+        <file>resources/add.svg</file>
+    </qresource>
+    <qresource prefix="/icons">
+        <file alias="fa-location-dot.svg">resources/icons/fa-location-dot.svg</file>
+        <file alias="fa-arrows-left-right.svg">resources/icons/fa-arrows-left-right.svg</file>
+        <file alias="fa-arrows-up-down-left-right.svg">resources/icons/fa-arrows-up-down-left-right.svg</file>
+        <file alias="fa-route.svg">resources/icons/fa-route.svg</file>
+        <file alias="fa-align-center.svg">resources/icons/fa-align-center.svg</file>
+        <file alias="fa-file-import.svg">resources/icons/fa-file-import.svg</file>
+        <file alias="fa-cloud.svg">resources/icons/fa-cloud.svg</file>
+        <file alias="fa-eraser.svg">resources/icons/fa-eraser.svg</file>
+        <file alias="fa-file-image.svg">resources/icons/fa-file-image.svg</file>
+        <file alias="fa-building.svg">resources/icons/fa-building.svg</file>
+        <file alias="fa-rotate.svg">resources/icons/fa-rotate.svg</file>
+        <file alias="fa-shield-halved.svg">resources/icons/fa-shield-halved.svg</file>
+        <file alias="fa-gear.svg">resources/icons/fa-gear.svg</file>
+        <file alias="fa-map-location-dot.svg">resources/icons/fa-map-location-dot.svg</file>
+        <file alias="fa-map.svg">resources/icons/fa-map.svg</file>
+        <file alias="fa-eye.svg">resources/icons/fa-eye.svg</file>
+        <file alias="fa-sliders.svg">resources/icons/fa-sliders.svg</file>
+        <file alias="fa-expand.svg">resources/icons/fa-expand.svg</file>
+        <file alias="fa-floppy-disk.svg">resources/icons/fa-floppy-disk.svg</file>
+        <file alias="fa-file-lines.svg">resources/icons/fa-file-lines.svg</file>
+        <file alias="fa-circle-info.svg">resources/icons/fa-circle-info.svg</file>
+        <file alias="fa-location-crosshairs.svg">resources/icons/fa-location-crosshairs.svg</file>
+        <file alias="fa-circle-plus.svg">resources/icons/fa-circle-plus.svg</file>
+        <!-- 顶栏「搜索」与站点路线组「标尺测距」 -->
+        <file alias="fa-magnifying-glass.svg">resources/icons/fa-magnifying-glass.svg</file>
+        <file alias="fa-ruler.svg">resources/icons/fa-ruler.svg</file>
+        <!-- 画布左上角连接状态角标：未连接（红）/ 已连接（绿） -->
+        <file alias="vehicle-link-off.svg">resources/icons/vehicle-link-off.svg</file>
+        <file alias="vehicle-link-on.svg">resources/icons/vehicle-link-on.svg</file>
+        <file alias="check-white.svg">resources/icons/check-white.svg</file>
+        <!-- 画布状态消息条（移植自参考 QtAntWidgets 的 AntMessage） -->
+        <file alias="ant-message-info.svg">resources/icons/ant-message-info.svg</file>
+        <file alias="ant-message-success.svg">resources/icons/ant-message-success.svg</file>
+        <file alias="ant-message-error.svg">resources/icons/ant-message-error.svg</file>
+        <file alias="ant-message-warning.svg">resources/icons/ant-message-warning.svg</file>
+    </qresource>
+</RCC>

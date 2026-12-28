@@ -1,0 +1,15 @@
+# 合并到车体实际生效的 bus.yaml，替换原 topic_allowlist 段。
+topic_allowlist:
+  enabled: true
+  topics:
+    - /current_pose
+    - /signal_controller/active_code
+    - /vehicle/complete_status
+    - /forklift_perception/applied_config/filter
+    - /forklift_perception/applied_config/protection
+    - /forklift_perception/applied_config/trajectory_evaluator
+    - /forklift_perception/safety_status
+    - /forklift_perception/safety_feedback
+    - /forklift_perception/trajectory_avoidance_status
+    - /forklift_perception/route_attribute_status
+    - /forklift_perception/operating_condition_status

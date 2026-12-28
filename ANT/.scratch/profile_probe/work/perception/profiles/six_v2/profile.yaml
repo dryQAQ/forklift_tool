@@ -1,0 +1,9 @@
+schema_version: 2
+profile_id: six
+display_name: six
+version: 2
+calibration_version: 1
+example_only: false
+status: approved
+description: Created from default_v2 console baseline.
+suite_kind: base

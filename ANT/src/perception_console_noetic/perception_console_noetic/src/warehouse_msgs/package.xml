@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>warehouse_msgs</name>
+  <version>0.0.1</version>
+  <description>Minimal OrderState interface mirror for the standalone Noetic perception console.</description>
+  <maintainer email="pro-qing@outlook.com">Forklift Perception Team</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <build_depend>message_generation</build_depend>
+  <build_export_depend>message_runtime</build_export_depend>
+  <exec_depend>message_runtime</exec_depend>
+  <depend>geometry_msgs</depend>
+  <depend>std_msgs</depend>
+</package>

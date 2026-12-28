@@ -1,0 +1,5 @@
+string profile_id
+uint32 profile_version
+uint32 calibration_version
+string effective_sha256
+uint64 config_revision

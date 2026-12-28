@@ -1,0 +1,13 @@
+string sensor_id
+bool enabled
+bool fusion_enabled
+float64 voxel_leaf_m
+uint32 minimum_points_per_voxel
+bool height_clip_enabled
+float64 height_min_m
+float64 height_max_m
+bool range_clip_enabled
+float64 range_min_x
+float64 range_max_x
+float64 range_min_y
+float64 range_max_y

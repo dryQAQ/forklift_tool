@@ -1,0 +1,12 @@
+schema_version: 2
+profile_id: special_rotation
+display_name: 自转补充防护
+version: 2
+calibration_version: 1
+example_only: false
+status: approved
+suite_kind: rotation
+condition:
+  enabled: false
+  affected_directions:
+  - rear

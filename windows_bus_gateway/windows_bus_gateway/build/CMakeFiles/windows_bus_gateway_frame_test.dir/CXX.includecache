@@ -1,0 +1,38 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+../include/windows_bus_gateway/frame.h
+cstddef
+-
+cstdint
+-
+functional
+-
+string
+-
+string_view
+-
+
+/home/wel/work/external_ws/src/windows_bus_gateway/build/windows_bus_gateway_frame_test_autogen/mocs_compilation.cpp
+
+/home/wel/work/external_ws/src/windows_bus_gateway/src/frame.cpp
+windows_bus_gateway/frame.h
+/home/wel/work/external_ws/src/windows_bus_gateway/src/windows_bus_gateway/frame.h
+cstring
+-
+
+/home/wel/work/external_ws/src/windows_bus_gateway/test/frame_test.cpp
+gtest/gtest.h
+-
+string
+-
+vector
+-
+windows_bus_gateway/frame.h
+/home/wel/work/external_ws/src/windows_bus_gateway/test/windows_bus_gateway/frame.h
+

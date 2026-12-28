@@ -1,0 +1,9 @@
+# 导航路线消息
+Header   header
+string   vehicle_id
+string   order_id
+int32    current_segment
+int32    total_segments
+warehouse_msgs/MapNode[] nodes
+warehouse_msgs/MapEdge[] edges
+int32[]  node_segment_ids

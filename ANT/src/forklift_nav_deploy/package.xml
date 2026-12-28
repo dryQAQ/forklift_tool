@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<package format="1">
+  <name>forklift_nav_deploy</name>
+  <version>2.2.14</version>
+  <description>叉车导航地图编辑器 - 模块化地图数据管理</description>
+
+  <maintainer email="ant@example.com">ant</maintainer>
+  <license>MIT</license>
+
+  <!-- Build 依赖 -->
+  <buildtool_depend>catkin</buildtool_depend>
+  
+  <build_depend>roscpp</build_depend>
+  <build_depend>roslib</build_depend>
+  <build_depend>rviz</build_depend>
+  <build_depend>rospy</build_depend>
+  <build_depend>std_msgs</build_depend>
+  <build_depend>geometry_msgs</build_depend>
+  <build_depend>nav_msgs</build_depend>
+  <build_depend>visualization_msgs</build_depend>
+  <build_depend>sensor_msgs</build_depend>
+  <build_depend>tf</build_depend>
+  <build_depend>pcl_conversions</build_depend>
+  <build_depend>pcl_ros</build_depend>
+  <build_depend>libpcl-dev</build_depend>
+  <build_depend>yaml-cpp</build_depend>
+  <build_depend>libyaml-dev</build_depend>
+
+  <!-- Qt5 Build 依赖 -->
+  <build_depend>qt5-qmake</build_depend>
+  <build_depend>libqt5-gui-dev</build_depend>
+  <build_depend>libqt5-widgets-dev</build_depend>
+
+  <!-- Run 依赖 -->
+  <run_depend>roscpp</run_depend>
+  <run_depend>roslib</run_depend>
+  <run_depend>rviz</run_depend>
+  <run_depend>rospy</run_depend>
+  <run_depend>std_msgs</run_depend>
+  <run_depend>geometry_msgs</run_depend>
+  <run_depend>nav_msgs</run_depend>
+  <run_depend>visualization_msgs</run_depend>
+  <run_depend>sensor_msgs</run_depend>
+  <run_depend>tf</run_depend>
+  <run_depend>pcl_conversions</run_depend>
+  <run_depend>pcl_ros</run_depend>
+  <run_depend>libpcl-dev</run_depend>
+  <run_depend>yaml-cpp</run_depend>
+  <run_depend>libyaml</run_depend>
+  <run_depend>ffmpeg</run_depend>
+  <export>
+  </export>
+</package>

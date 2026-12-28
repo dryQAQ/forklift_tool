@@ -1,0 +1,2 @@
+bool enabled
+float64 neighbor_radius_m

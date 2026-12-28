@@ -1,0 +1,16 @@
+# ndt_matching:       #定位参数
+ndt_matching:
+  use_gnss: 0           #是否使用GNSS
+  gnss_reinit_fitness: 20     #GPS介入定位阀值
+
+# pure_pursuit:       #控制参数
+pure_pursuit:
+  backEnable: false     #是否是能倒车
+  leftReverseDis: 3.0  #倒车车道左侧距离
+  rightReverseDis: 1.5    #倒车车道右侧距离
+  
+# perception:         #感知参数
+perception:
+  lidar_range: 100.0   #激光雷达检测范围
+  camera_enable: true  #是否启用摄像头
+  detection_threshold: 0.7  #检测置信度阈值

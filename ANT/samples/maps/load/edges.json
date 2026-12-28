@@ -1,0 +1,99 @@
+{
+    "edges": [
+        {
+            "avoidance": {
+                "enabled": true,
+                "front": 1,
+                "left": 0.3,
+                "rear": 0.5,
+                "right": 0.3
+            },
+            "direction": "BOTH",
+            "from": "N006",
+            "id": 1,
+            "maxSpeed": 6.5,
+            "name": "",
+            "rotationAllowed": true,
+            "to": "N003",
+            "type": [
+                "standard"
+            ]
+        },
+        {
+            "avoidance": {
+                "enabled": true,
+                "front": 1,
+                "left": 0.3,
+                "rear": 0.5,
+                "right": 0.3
+            },
+            "direction": "BOTH",
+            "from": "N004",
+            "id": 2,
+            "maxSpeed": 6.5,
+            "name": "",
+            "rotationAllowed": true,
+            "to": "N005",
+            "type": [
+                "standard"
+            ]
+        },
+        {
+            "avoidance": {
+                "enabled": true,
+                "front": 1,
+                "left": 0.3,
+                "rear": 0.5,
+                "right": 0.3
+            },
+            "direction": "BOTH",
+            "from": "N003",
+            "id": 3,
+            "maxSpeed": 6.5,
+            "name": "",
+            "rotationAllowed": true,
+            "to": "N004",
+            "type": [
+                "standard"
+            ]
+        },
+        {
+            "avoidance": {
+                "enabled": true,
+                "front": 1,
+                "left": 0.3,
+                "rear": 0.5,
+                "right": 0.3
+            },
+            "direction": "BOTH",
+            "from": "N005",
+            "id": 4,
+            "maxSpeed": 6.5,
+            "name": "",
+            "rotationAllowed": true,
+            "to": "N008",
+            "type": [
+                "standard"
+            ]
+        },
+        {
+            "avoidance": {
+                "enabled": true,
+                "front": 1,
+                "left": 0.3,
+                "rear": 0.5,
+                "right": 0.3
+            },
+            "direction": "BOTH",
+            "from": "N007",
+            "id": 5,
+            "maxSpeed": 6.5,
+            "name": "",
+            "rotationAllowed": true,
+            "to": "N004",
+            "type": [
+                "standard"
+            ]
+        }
+    ]
+}

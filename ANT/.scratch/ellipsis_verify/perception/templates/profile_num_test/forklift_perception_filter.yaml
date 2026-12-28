@@ -1,0 +1,112 @@
+# 基础过滤模板。Business 从路线套件加载参数，生成 Filter 快照。
+# 天气增量可覆盖过滤字段和雷达使能。路线 disabled_sensors 最终限制融合成员。
+# 雨雪算法参数放在 weather.yaml 引用的特殊工况套件中。
+# templates 目录供编辑参考。修改模板不会更新正在运行的套件。
+
+# 配置结构版本，与套件版本分开管理。
+schema_version: 2
+# 套件标识。复制到 profiles 时，与目录名中的标识保持一致。
+profile_id: profile_num_test
+# 套件版本，对应目录名末尾的 _v2。
+version: 2
+# 编制套件时采用的标定版本，下发快照使用当前标定版本。
+calibration_version: 1
+# 评审状态。design_only 表示设计稿，approved 表示已批准。
+status: design_only
+# 是否仅作示例。完成现场标定和评审后再调整发布状态。
+example_only: true
+# 车体坐标系，需与传感器标定一致。
+base_frame: base_link
+
+# 各路点云共用的时间参数。
+common:
+  # 接收超时，单位 ms，取值 1～10000。
+  receive_timeout_ms: 2000
+  # 保留输入消息的源时间戳，供下游判断数据新鲜度。
+  preserve_source_stamp: true
+
+# 融合点云要求至少有一个有效成员，所有成员都有新鲜数据才发布。
+fusion:
+  # 融合点云输出话题，供使用 fused 的防护组等下游节点订阅。
+  topic: /forklift_perception/points_fused
+  # 融合发布频率，单位 Hz。
+  rate_hz: 10.0
+  # 融合成员缓存的有效期，单位 ms，取值 1～10000。
+  freshness_timeout_ms: 2000
+
+# 多线雷达公共参数。各路可单独指定高度和水平裁剪范围。
+multiline:
+  # 高度裁剪，保留 Z 轴上下限之间的点，单位 m，min_m < max_m。
+  height_clip:
+    enabled: true
+    min_m: -3.0
+    max_m: 3.0
+  # 水平裁剪，单位 m。每轴下限须小于上限。当前关闭，启用前核对防护覆盖范围。
+  range_clip:
+    enabled: false
+    min_x: -10.0
+    max_x: 10.0
+    min_y: -10.0
+    max_y: 10.0
+
+  # 地面平面拟合与去除。以下距离均以 m 为单位。
+  ground_filter:
+    enabled: true
+    # 拟合失败时保留进入地面过滤阶段的点云。当前支持 retain_ground_stage_input。
+    fallback: retain_ground_stage_input
+    # 拟合种子点的水平范围和高度上限。X、Y 每轴须满足 min < max。
+    seed_roi:
+      min_x: -2.0
+      max_x: 2.0
+      min_y: -2.0
+      max_y: 2.0
+      seed_max_z_m: 0.3
+    # 拟合所需的最少种子点数，至少 3 个。
+    min_seed_points: 3
+    # 允许的最大地面倾角，单位度，范围 [0, 90)。
+    max_tilt_deg: 15.0
+    # 拟合平面时的内点距离阈值，须大于 0。
+    distance_threshold_m: 0.05
+    # 去除地面点的距离阈值，须大于或等于拟合阈值。
+    removal_distance_m: 0.1
+    # 平面拟合的最大迭代次数，须为正整数。
+    max_iterations: 50
+
+  # 主雷达。enabled 控制本路处理，fusion_enabled 控制是否加入融合。
+  main:
+    enabled: true
+    fusion_enabled: true
+    # 体素边长，单位 m，须大于 0。增大后点云更稀疏。
+    voxel_leaf_m: 0.1
+    # 保留体素所需的最少点数，至少 1 个。
+    minimum_points_per_voxel: 1
+
+  # 顶部雷达。体素参数与主雷达相互独立。
+  top:
+    enabled: true
+    fusion_enabled: true
+    # 体素边长，单位 m，须大于 0。增大后点云更稀疏。
+    voxel_leaf_m: 0.1
+    # 保留体素所需的最少点数，至少 1 个。
+    minimum_points_per_voxel: 1
+
+# 单线雷达分别控制处理和融合。关闭本路处理前应核对融合成员和安全框依赖。
+single_line:
+
+  # 左侧单线雷达。
+  left:
+    enabled: true
+    fusion_enabled: true
+
+  # 右侧单线雷达。
+  right:
+    enabled: true
+    fusion_enabled: true
+  # 左后侧单线雷达。
+  bleft:
+    enabled: true
+    fusion_enabled: true
+  # 右后侧单线雷达。
+  bright:
+    enabled: true
+    fusion_enabled: true

@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>windows_bus_gateway</name>
+  <version>1.1.0</version>
+  <description>
+    车体侧数据接口网关：把 ROS 话题转成协议 v2（16 字节帧头，v1 兼容）JSON 帧，
+    经 TCP 推给 Windows 上的 ant_ui。
+    独立包，基础依赖 ROS 基础 + Qt5Core + yaml-cpp + HP-Socket；感知桥接默认 AUTO，
+    仅在四个已有感知消息包齐全时启用，不依赖 rviz / PCL / OpenCV。
+  </description>
+
+  <maintainer email="ant@example.com">ant</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <depend>roscpp</depend>
+  <depend>roslib</depend>
+  <depend>std_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>topic_tools</depend>
+  <!-- warehouse_msgs/KeyboardControl 由网关按线格式直接发布，不再作为编译依赖；
+       需要该消息类型的车体节点自行安装 warehouse_msgs。 -->
+  <!-- 以下四套仅在 WBGW_ENABLE_PERCEPTION_BRIDGE=AUTO/ON 且检测齐全时使用 -->
+  <exec_depend>autoware_msgs</exec_depend>
+  <exec_depend>forklift_perception_business</exec_depend>
+  <exec_depend>forklift_3d_protection</exec_depend>
+  <exec_depend>op_trajectory_evaluator_v2</exec_depend>
+
+  <build_depend>qtbase5-dev</build_depend>
+  <build_depend>libyaml-cpp-dev</build_depend>
+  <build_depend>libgtest-dev</build_depend>
+
+  <exec_depend>qtbase5-dev</exec_depend>
+  <exec_depend>libyaml-cpp-dev</exec_depend>
+  <exec_depend>ros-noetic-topic-tools</exec_depend>
+
+  <!-- HP-Socket 不在 rosdep 索引里：从 third_party/hp-socket 或 HPSOCKET_ROOT 提供 -->
+  <export>
+  </export>
+</package>

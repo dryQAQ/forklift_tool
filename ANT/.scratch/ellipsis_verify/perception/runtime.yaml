@@ -1,0 +1,70 @@
+source_timestamp_future_tolerance_ms: 50
+runtime_status: approved
+calibration_file: calibration/sensors.yaml
+preprocess_status_rate_hz: 10
+sensors:
+  bleft: {output_topic: /forklift_perception/bleft/filtered, debug_topic: /forklift_perception/debug/bleft}
+  main: {output_topic: /forklift_perception/main/filtered, debug_topic: /forklift_perception/debug/main}
+  left: {output_topic: /forklift_perception/left/filtered, debug_topic: /forklift_perception/debug/left}
+  right: {debug_topic: /forklift_perception/debug/right, output_topic: /forklift_perception/right/filtered}
+  top: {debug_topic: /forklift_perception/debug/top, output_topic: /forklift_perception/top/filtered}
+  bright: {output_topic: /forklift_perception/bright/filtered, debug_topic: /forklift_perception/debug/bright}
+schema_version: 2
+config_root: /home/autoware/work/workspace/config/perception
+topics:
+  feedback: /forklift_perception/safety_feedback
+  status: /forklift_perception/safety_status
+safety_status_rate_hz: 20
+base_frame: base_link
+safety_feedback_rate_hz: 10
+sensor_receive_timeout_ms: 2000
+business:
+  low_speed_route_bypass:
+    enabled: true
+    can_info_topic: /can_info
+    speed_threshold_kmh: 2.5
+    input_timeout_ms: 200
+  route_profile_selection:
+    default_profile:
+      profile_id: default
+      version: 2
+    stable_samples: 3
+    unmapped_policy: hold_current_stop
+    topic: /lqr_target_route
+    profiles:
+      outdoor_low_speed:
+        version: 2
+        profile_id: outdoor_low_speed
+      warehouse_high_speed:
+        profile_id: warehouse_high_speed
+        version: 2
+      default:
+        profile_id: default
+        version: 2
+      two:
+        profile_id: two
+        version: 2
+      one:
+        version: 2
+        profile_id: one
+      seven:
+        version: 2
+        profile_id: seven
+      outdoor_high_speed:
+        version: 2
+        profile_id: outdoor_high_speed
+      warehouse_low_speed:
+        profile_id: warehouse_low_speed
+        version: 2
+      six:
+        version: 2
+        profile_id: six
+      five:
+        version: 2
+        profile_id: five
+      eight:
+        version: 2
+        profile_id: eight
+controller_status_timeout_ms: 200
+index_file: profile_index.yaml
+switch_timeout_ms: 2000

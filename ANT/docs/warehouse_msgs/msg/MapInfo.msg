@@ -1,0 +1,1 @@
+map/MapInfo.msg

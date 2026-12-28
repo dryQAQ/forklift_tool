@@ -1,0 +1,109 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "区域列表",
+  "description": "地图中所有区域的定义，用于组织和管理节点",
+  "type": "object",
+  "required": ["zones"],
+  "additionalProperties": false,
+  "properties": {
+    "zones": {
+      "type": "array",
+      "description": "区域数组",
+      "items": {
+        "$ref": "#/definitions/zone"
+      }
+    }
+  },
+  "definitions": {
+    "zone": {
+      "type": "object",
+      "description": "区域定义",
+      "required": ["id", "name", "type", "members"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "区域唯一标识",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "example": "ZONE_A"
+        },
+        "name": {
+          "type": "string",
+          "description": "区域名称",
+          "example": "A区货架"
+        },
+        "type": {
+          "type": "string",
+          "description": "区域业务类型",
+          "enum": [
+            "STORAGE",
+            "PARKING",
+            "CHARGING",
+            "RESTRICTED",
+            "SPEED_LIMIT",
+            "NARROW",
+            "ENTRY",
+            "EXIT",
+            "WORKSPACE",
+            "GENERIC",
+            "KEYPOINT"
+          ],
+          "example": "STORAGE"
+        },
+        "members": {
+          "type": "array",
+          "description": "区域成员数组，包含节点组或多边形",
+          "items": {
+            "$ref": "#/definitions/member"
+          }
+        },
+        "subTypes": {
+          "type": "array",
+          "description": "区域用途/管制类型",
+          "items": {
+            "type": "string",
+            "enum": ["ROUTE", "RESTRICTED", "PUBLIC_RESTRICTED", "ZONE_RESTRICTED", "WORKSPACE", "STAGING", "DANGER", "DEADLOCK_AVOID", "ASSOCIATED"]
+          },
+          "example": ["ROUTE", "RESTRICTED"]
+        },
+        "properties": {
+          "type": "object",
+          "description": "扩展属性",
+          "additionalProperties": true
+        }
+      }
+    },
+    "member": {
+      "type": "object",
+      "description": "区域成员（节点组或多边形）",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "成员类型",
+          "enum": ["node_group", "polygon"],
+          "example": "node_group"
+        },
+        "name": {
+          "type": "string",
+          "description": "成员名称（可选）",
+          "example": "A区货架"
+        },
+        "nodes": {
+          "type": "array",
+          "description": "节点ID列表（node_group任意数量，polygon至少3个点）",
+          "items": {
+            "type": "string"
+          },
+          "example": ["N001", "N002", "N003"]
+        },
+        "properties": {
+          "type": "object",
+          "description": "扩展属性",
+          "additionalProperties": true
+        }
+      }
+    }
+  }
+}

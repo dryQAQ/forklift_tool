@@ -1,0 +1,8 @@
+schema_version: 2
+profile_id: outdoor_low_speed
+display_name: 室外低速模式（试车占位）
+version: 2
+calibration_version: 1
+example_only: false
+status: approved
+description: Placeholder only; copied example values are NOT validated for outdoor operation or any speed. Fill after field tests; never approve this placeholder.

@@ -1,0 +1,232 @@
+{
+  "bindings": [
+    {
+      "pointId": "N003",
+      "pointName": "动作点1",
+      "type": "ACTION",
+      "actionRules": [
+        {
+          "fromNodeId": "N004",
+          "actions": [
+            {"type": "lift", "params": 0.20},
+            {"type": "lower", "params": 0.30},
+            {"type": "rotate_left", "params": 0.0},
+            {"type": "rotate_right", "params": 0.0},
+            {"type": "wait", "params": 0.0},
+            {"type": "arrivalOffset", "params": 0.0}
+          ]
+        }
+      ]
+    },
+    {
+      "pointId": "N004",
+      "pointName": "前置点1",
+      "type": "PRE_POINT",
+      "boundCarports": ["A1"],
+      "actionRules": [
+        {
+          "fromNodeId": "N003",
+          "actions": [
+            {"type": "lift", "params": 0.20}
+          ]
+        },
+        {
+          "fromNodeId": "N005",
+          "actions": [
+            {"type": "lower", "params": 0.20},
+            {"type": "wait", "params": 1.0}
+          ]
+        }
+      ]
+    },
+    {
+      "pointId": "N005",
+      "pointName": "停止点1",
+      "type": "STOP",
+      "boundVehicleIps": ["192.168.86.15"],
+      "boundVehicleNames": ["叉车01号"]
+    },
+    {
+      "pointId": "N007",
+      "pointName": "充电点1",
+      "type": "CHARGE",
+      "geometry": {
+        "shape": "box",
+        "size": {"x": 0.8, "y": 0.5, "z": 1.5},
+        "pose": {
+          "position": {"x": 0.4, "y": 0.0, "z": 0.75},
+          "yaw": 0.0
+        }
+      },
+      "chargerIp": "192.168.86.1",
+      "boundVehicleIps": ["192.168.86.15", "192.168.86.16"],
+      "boundVehicleNames": ["叉车01号", "叉车02号"]
+    },
+    {
+      "pointId": "N008",
+      "pointName": "识别点1",
+      "type": "DETECT",
+      "modules": [
+        {"code": "5dfsg", "type": "sensor"},
+        {"code": "4dfsg", "type": "camera"}
+      ],
+      "enabled": true,
+      "actionType": 0,
+      "actionMode": 1
+    },
+    {
+      "pointId": "N006",
+      "pointName": "连续门对接点",
+      "type": "CONNECT",
+      "modules": [
+        {
+          "code": "door_01",
+          "type": "door",
+          "actions": [
+            {
+              "fromNodeId": "N005",
+              "action": "close",
+              "waitMode": "none",
+              "waitSec": 0.0,
+              "timeoutSec": 0.0,
+              "maintainMode": "once",
+              "maintainPeriodSec": 0.0
+            }
+          ]
+        },
+        {
+          "code": "door_02",
+          "type": "door",
+          "actions": [
+            {
+              "fromNodeId": "N005",
+              "action": "open",
+              "waitMode": "feedback",
+              "waitSec": 0.0,
+              "timeoutSec": 10.0,
+              "maintainMode": "continuous",
+              "maintainPeriodSec": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pointId": "N009",
+      "pointName": "电梯入口对接点",
+      "type": "CONNECT",
+      "modules": [
+        {
+          "code": "elevator_01",
+          "type": "elevator",
+          "connectRole": "elevator_hall",
+          "geometry": {
+            "shape": "box",
+            "size": {"x": 2.0, "y": 2.0, "z": 2.5},
+            "pose": {
+              "position": {"x": 1.0, "y": 0.0, "z": 1.25},
+              "yaw": 0.0
+            }
+          },
+          "actions": [
+            {
+              "fromNodeId": "N008",
+              "action": "call",
+              "doorMode": "front",
+              "waitMode": "feedback",
+              "waitSec": 0.0,
+              "timeoutSec": 30.0,
+              "maintainMode": "once",
+              "maintainPeriodSec": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pointId": "N010",
+      "pointName": "电梯轿厢转运点",
+      "type": "CONNECT",
+      "modules": [
+        {
+          "code": "elevator_01",
+          "type": "elevator",
+          "connectRole": "elevator_cabin",
+          "geometry": {
+            "shape": "box",
+            "size": {"x": 2.0, "y": 2.0, "z": 2.5},
+            "pose": {
+              "position": {"x": 1.0, "y": 0.0, "z": 1.25},
+              "yaw": 0.0
+            }
+          },
+          "actions": [
+            {
+              "fromNodeId": "N009",
+              "action": "transfer",
+              "doorMode": "rear",
+              "waitMode": "feedback",
+              "waitSec": 0.0,
+              "timeoutSec": 60.0,
+              "maintainMode": "once",
+              "maintainPeriodSec": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pointId": "N012",
+      "pointName": "电梯出口释放点",
+      "type": "CONNECT",
+      "modules": [
+        {
+          "code": "elevator_01",
+          "type": "elevator",
+          "connectRole": "elevator_hall",
+          "actions": [
+            {
+              "fromNodeId": "N011",
+              "action": "release",
+              "doorMode": "rear",
+              "waitMode": "feedback",
+              "waitSec": 0.0,
+              "timeoutSec": 10.0,
+              "maintainMode": "once",
+              "maintainPeriodSec": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pointId": "N011",
+      "pointName": "库位A1",
+      "type": "STOCK",
+      "geometry": {
+        "shape": "box",
+        "size": {"x": 1.5, "y": 1.2, "z": 2.0},
+        "pose": {
+          "position": {"x": 0.82, "y": -0.06, "z": 1.0},
+          "yaw": 0.0
+        }
+      },
+      "stockProperties": {
+        "shelfName": "A1库位",
+        "shelfCode": "A1",
+        "storageHeight": 1.0,
+        "approachProfile": {
+          "lateralDistance": 0.3,
+          "longitudinalDistance": 1.0,
+          "diagonalLongitudinalDistance": 0.8
+        },
+        "maxLoad": 1000,
+        "actionGroup": {
+          "liftSpeed": 0.2,
+          "lowerSpeed": 0.3,
+          "liftHeight": 0.5
+        }
+      }
+    }
+  ]
+}

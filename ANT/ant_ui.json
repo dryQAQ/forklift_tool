@@ -1,0 +1,636 @@
+{
+  // =========================================================================
+  //  ant_ui 统一配置文件
+  // -------------------------------------------------------------------------
+  //  一个文件管住六块配置：通信协议 / 显示 / 点动控制 / 部署工具 / 话题订阅 / 日志导出
+  //  （旧的三份配置文件已合并）。
+  //
+  //  放置位置（程序按此顺序查找，找到即用）：
+  //    1. 程序目录（ant_ui.exe 同目录）
+  //    2. 当前工作目录
+  //    3. 用户配置目录（Windows: %APPDATA%/forklift_nav_deploy/ant_ui）
+  //  启动时也可用 `--config <文件>` 指定另一份。
+  //
+  //  旧配置：protocol.json / display.json / topics.json 已不再读取（升级时请删除）。
+  //    - 本文件里的某个模块不存在时，该模块使用内置默认值；
+  //    - 某个模块需要临时用别的文件，可用
+  //      `--protocol-config` / `--display-config` / `--topics-config` 指定一份
+  //      统一格式的部分配置（只需包含对应模块，例如 {"protocol": {...}}）；
+  //      `teleop` / `deployment` / `logging` 段没有专用参数，随 `--config` 或自动查找的
+  //      ant_ui.json 读取。
+  //
+  //  注释：支持 // 行注释和 /* */ 块注释（解析前自动剥离），可以像本文这样写说明。
+  //        字段写错只告警并使用默认值，不阻断启动；改完重启程序生效。
+  //
+  //  "version" = 统一配置文件格式版本（当前 1），供人工比对。
+  // =========================================================================
+  "version": 1,
+
+  // =========================================================================
+  //  日志导出（全局菜单「日志 → 导出日志」）
+  // -------------------------------------------------------------------------
+  //  enabled：日志功能总开关，默认开启。false 时停止采集后台输出并隐藏全局
+  //           「日志」菜单；操作日志窗口本身不受影响。
+  //  file_name_format：导出保存对话框里的默认文件名（不含目录），最终自动补
+  //           .zip。含 % 时使用 strftime 风格占位符：%Y 年 / %m 月 / %d 日 /
+  //           %H 时 / %M 分 / %S 秒 / %f 毫秒 / %% 百分号；不含 % 时按 Qt 日期
+  //           时间格式解释（如 logyyyyMMdd-HHmmss）。默认 log%Y%m%d-%H%M%S，
+  //           如 2026-12-18 09:18:06 生成 log20261218-091806.zip。
+  //           ZIP 内的 TXT 使用同一文件名主干（如 log20261218-091806.txt）；
+  //           导出时仍可在保存对话框里自定义本次文件名。改完重启生效。
+  // =========================================================================
+  "logging": {
+    "enabled": true,
+    "file_name_format": "log%Y%m%d-%H%M%S"
+  },
+
+  // =========================================================================
+  //  模块 1 / 5：通信协议
+  //  （对应旧文件 protocol.json；`--protocol-config` 可单独覆盖）
+  // =========================================================================
+  "protocol": {
+    // 协议配置格式版本：保留字段，当前解析器不读取，仅供人工比对。
+    "version": 1,
+
+    // 协议模式：
+    //   v2   = 直接建立 v2 三连接（默认标准：16 字节头 + channel 1/2/3）
+    //   auto = 先按 v1 单连接，网关在 pong 里声明 v2-multichannel 后升级三连接
+    //   v1   = 只用 v1 单连接（旧网关兜底）
+    // 连到旧 v1 网关时，v2/auto 都会自动回退 v1 并在通讯日志写明原因。
+    "mode": "v2",
+
+    // 心跳总开关：
+    //   true  = 每 2 s 发 ping；12 s 收不到 pong 判定断链并自动重连（高延迟现场）
+    //   false = 不发 ping、不按心跳判失联，也不会因心跳超时自动重连；
+    //           用于兼容不回 pong 的旧车体。关闭后拿不到 pong 里的能力位，
+    //           因此 v2 自动升级 / 话题订阅 / 车体文件服务都按不可用处理。
+    "heartbeat_enabled": true,
+
+    // v2 回退 v1（仅 v2 三连接生效）：
+    //   fallback_to_v1    = 是否允许自动回退
+    //   fallback_failures = 主连接"连上后又断"累计多少次触发回退；
+    //                       若收到 v1 帧（对端显然是 v1 网关）则立即回退，不等计数
+    "fallback_to_v1": true,
+    "fallback_failures": 3,
+
+    // 心跳周期与判失联窗口（可选，单位 ms）：
+    //   period_ms         = 发 ping 的周期，最小 500
+    //   lost_after_ms     = 超过多久没收到 pong 判定断链（默认 3 × period）
+    //   degraded_after_ms = 超过多久在状态栏提示链路变差（默认 1.5 × period）
+    // 高延迟现场可按下面的"高延迟参考值"放宽 lost_after_ms，避免 Wi-Fi 尖峰误判断链。
+    "heartbeat": {
+      "period_ms": 2000,
+      "lost_after_ms": 12000,
+      "degraded_after_ms": 4000
+    },
+
+    // ===== 服务端监听（车体反向连接用；改完重启生效） =====
+    // bind：监听地址。
+    //   0.0.0.0 = 全部网卡（默认，局域网内其它机器可连；写 "*"/"all"/"auto" 等价）
+    //   192.168.1.10 这类本机网卡 IP = 只监听该网卡
+    //   127.0.0.1 = 只接受本机连接（开发调试用）
+    // port：监听端口，1-65535；默认 9201。
+    // advertise_ip：协议调试台「服务端：监听 x:x（全部网卡）」里显示的 IP，
+    //   只影响提示文案、不改变实际绑定。bind 为 0.0.0.0 时留空 = 自动探测本机网卡
+    //   （会跳过 WSL/Hyper-V、VMware、VirtualBox 等虚拟网卡和 169.254.x.x 链路本地地址）；
+    //   填了就固定用它——必须是车体侧真能连到的局域网地址，否则对方连不上。
+    // 注：这里优先于程序里记住的上次设置；「监听设置…」对话框里的修改只对本次运行生效。
+    //     命令行 --listen <端口> 只覆盖端口，不覆盖这里的监听地址。
+    "server": {
+      "bind": "0.0.0.0",
+      "port": 9301,
+      "advertise_ip": "192.168.1.103"
+    },
+
+    // 文件服务（车体 fs）：按块传输
+    // 高延迟现场：256 KiB 块、单块 15 s、整文件 180 s，避免 Wi-Fi 尖峰误超时。
+    "file": {
+      "chunk_bytes": 262144,        // 每块字节数（256 KiB）
+      "window": 4,                  // 同时在途的块数（滑动窗口）
+      "request_timeout_ms": 15000,  // 单块请求超时（毫秒）
+      "total_timeout_ms": 180000    // 整个文件传输超时（毫秒）
+    },
+
+    // 每个通道单帧 body 上限（字节）：超限按协议错误丢弃
+    "limits": {
+      "realtime_body_bytes": 65536, // channel 1 实时话题数据（64 KiB）
+      "file_body_bytes": 1048576,   // channel 2 文件分块（1 MiB）
+      "cloud_body_bytes": 4194304,  // channel 3 点云（4 MiB）
+      // 点云内联 base64 上限（1 MiB）：超过则拒收，并提示改用 filepath
+      "cloud_inline_bytes": 1048576
+    }
+
+    // —— 高延迟现场参考值（本现场已采用）——
+    // 上面的 heartbeat / file 段已按下列值配置：
+    //   "heartbeat": { "period_ms": 2000, "lost_after_ms": 12000, "degraded_after_ms": 4000 }
+    //   "file": { "chunk_bytes": 262144, "window": 4,
+    //             "request_timeout_ms": 15000, "total_timeout_ms": 180000 }
+    // 现场排查步骤见 docs/high-latency-runbook.md。
+  },
+
+  // =========================================================================
+  //  模块 2 / 5：显示
+  //  （对应旧文件 display.json；`--display-config` 可单独覆盖）
+  //  单位：长度 = 米，字号 = 磅，图标 = 像素；改完重启生效。
+  // =========================================================================
+  "display": {
+    // 主窗口（系统窗体）标题：标题栏与任务栏显示这段文字。
+    // 留空时采用「部署工具」和程序当前版本号。自定义标题在重启后生效。
+    // 查找顺序与其它 display 键一致：--display-config > --config > ant_ui.json。
+    "window_title": "",
+
+    // ===== 模块页（页签）启用与命名 =====
+    // 页 key 固定不能改：deployment / calibration / tool1 / tool2 / perception。
+    //   deployment  = 部署工具（JSON 地图编辑）
+    //   calibration = 标定工具（空白模块壳）
+    //   tool1       = 工具1（协议调试台）
+    //   tool2       = 工具2（空白模块壳）
+    //   perception  = 感知控制台（Qt OpenGL 3.3；需要车体网关声明 perception-console）
+    // visible：false = 禁用该页：不创建页面/页签，也不启动该页对应的功能
+    //   （协议帧处理、调试记录、点云/位姿、定时器与 worker）；不是只隐藏界面。
+    //   缺省 true；也接受 0/1、on/off、yes/no。非法值告警后按 true 处理。
+    // title：页签和「窗口」菜单显示的名称；留空/非字符串回退内置默认名。
+    // 所有页都设为 false 时，程序强制启用 deployment 页并告警，避免主窗口没有内容。
+    // 页面命名不影响 topic 前缀路由（/chassis/、/calib/、/tool1/、/tool2/ 等）。
+    // 改完重启生效。
+    "pages": {
+      "deployment": { "visible": true, "title": "部署工具" },
+      "calibration": { "visible": false, "title": "标定工具" },
+      "tool1": { "visible": false, "title": "调试台" },
+      "tool2": { "visible": false, "title": "工具2" },
+      "perception": { "visible": true, "title": "感知控制台" }
+    },
+
+    // ===== 全局菜单栏各项显示/隐藏 =====
+    // key 固定；true=显示，false=隐藏。只隐藏菜单栏入口，不销毁菜单/action：
+    // 程序内触发、快捷键与测试仍可访问（与 display.pages 的“整页禁用”不同）。
+    // 未写的项用内置默认：export/run 默认 false（旧行为就是隐藏），其余 true。
+    // 9 项都设为 false 时整个菜单栏一起隐藏（不留下空条）。改完重启生效。
+    "menus": {
+      "file": true,          // 文件
+      "export": false,       // 导出（默认隐藏）
+      "run": false,          // 运行（默认隐藏）
+      "vehicle_file": true,  // 车体文件
+      "window": false,        // 窗口
+      "log": true,            // 日志（默认开启；点开只有「导出日志」）
+      "settings": true,      // 设置（菜单栏上的直接按钮）
+      "shortcuts": true,     // 快捷键（菜单栏上的直接按钮）
+      "help": true            // 版本帮助（点击直接打开）
+    },
+
+    // ===== 「日志 → 日志服务器」入口及留存配置页签显示 =====
+    // show_entry：true（默认）= 在「日志」菜单中显示「日志服务器」按钮；
+    //   false = 隐藏该入口（只隐藏菜单入口，action/功能保留；若同时关闭导出日志，
+    //   空的「日志」菜单也隐藏）。接受 true/false、1/0、on/off、yes/no。
+    // show_retention：true = 显示「留存配置」页签；false（默认）= 隐藏：
+    //   不创建留存页对象、不添加页签、不暴露入口（留存代码和接口保留）。
+    // 接受 true/false、1/0、on/off、yes/no；非法值告警并按 false 处理。
+    // 查找顺序同其它 display 键（--display-config > --config > ant_ui.json）；
+    // 改完重启程序生效。当前交付默认为 false（隐藏）。
+    "log_server": {
+      "show_entry": true,
+      "show_retention": false
+    },
+
+    // 点云显示抽稀：每 N 个点保留 1 个（1 = 不抽稀）
+    "pointcloud_decimation": 16,
+
+    // 画布底色：支持 #RRGGBB / #AARRGGBB / 颜色名
+    // 默认白色 #ffffff；设置窗口「主题 → 地图画布」保存后立即应用；直接改本文件仍需重启。
+    "canvas_background": "#ffffff",
+
+    // ===== 车体显示方式 =====
+    // stl = 用「车体文件 → 导入 → 模型…」导入的 STL 模型（旧行为）；
+    // png = 用下面的图片作为车体图标（默认）：随 /current_pose 平移/旋转，
+    //       图片中心对位姿、叉子朝车头，长度按 vehicle_image_length_m 缩放。
+    // 图片缺失/损坏时告警并回退 STL 或「方块+箭头」。改完重启生效。
+    "vehicle_display_mode": "png",
+
+    // png 模式图片：:/agv-6.png 是编进 exe 的 resources/agv-6.png；
+    // 也可写绝对路径或相对程序目录的路径。留空 = 用内置图片。
+    "vehicle_image": ":/agv-6.png",
+
+    // png 模式图片沿车头方向的世界长度（米，0.2–20）；宽度按图片宽高比自动计算。
+    // 不写/非法 = 2.0（与旧「方块+箭头」图标 2.0 m 对齐）。
+    "vehicle_image_length_m": 2.0,
+
+    // 车体中心（base_link 原点）半透明红点的直径（逻辑像素，0–40）：
+    // 0 = 不显示；不写 = 8。屏幕固定大小：不随地图缩放变化，随系统 DPI 缩放。
+    // 红点只用于确认 base_link 位置，PNG/STL/回退图标三种显示都画；改完重启生效。
+    "vehicle_center_dot_size": 10,
+
+    // ===== 点云颜色 =====
+    // 着色方式：single（单色，默认）/ gradient（按高度渐变）/ auto（跟随画布底色取对比色）。
+    // 颜色支持 #RRGGBB / #AARRGGBB / 颜色名；single 用 pointcloud_color（默认 #55aaff），
+    // gradient 用 pointcloud_color_low / pointcloud_color_high（两色都有效才生效，
+    // 否则回退单色 #55aaff）；auto 不使用颜色键。导入点云出图（栅格）沿用该色：
+    // 单色用 pointcloud_color，渐变用高处色。
+    // 「设置 → 主题 → 点云」保存的本机覆盖值（QSettings param/pointcloud_color*）
+    // 优先于本文件；只改其它设置、不动点云颜色时保存不会写这些覆盖键。
+    // 改完重启生效（设置窗口保存后立即应用）。
+    "pointcloud_color_mode": "single",
+    "pointcloud_color": "#55aaff",
+    // 渐变示例（把 mode 改成 "gradient" 并取消下面两行注释）：
+    // "pointcloud_color_low": "#1f4fb8",
+    // "pointcloud_color_high": "#d1541a",
+
+    // 所有界面控件的字体（含列表/表格/日志内容；不含地图画布/标尺）：留空 = 不改。
+    // 也可在「设置 → 主题 → 界面字体」修改；保存只写回这两个值的文本，保留本文注释，
+    // 保存后立即应用；直接改本文件仍需重启。
+    "font_family": "",
+
+    // 所有界面控件的字号（磅）：0 = 保留原字号；非 0 = 统一为该字号。
+    // 设置窗口的主题页同样可改；保存后立即应用；直接改本文件仍需重启。
+    "font_size": 10,
+
+    // 部署工具页左侧分组动作栏按钮的图标边长（px，8–64）：缺省/0/非法 = 36。
+    // 仅在 ant_ui.json 中调整，改完重启生效。
+    "icon_size": 24,
+
+    // 部署工具页顶栏（站点路线/地图/视图/配置/控制车辆/定位车体/搜索/操作日志/保存）的图标边长（px，8–64）：
+    // 缺省/0/非法 = 44。顶部与左侧图标互相独立，可分别调大或调小；仅在 ant_ui.json 中调整，改完重启生效。
+    "toolbar_icon_size": 24,
+
+    // ===== 部署工具栏尺寸（仅在 ant_ui.json 中调整）=====
+    // 单位均为逻辑像素；0 = 默认/自动。设置窗口不提供这些项；修改本文件后重启生效。
+    // 顶部工具栏最小高度（0=随图标与文字自动增长，或 64–240）；实际高度不会低于内容需求。
+    "toolbar_height": 0,
+    // 顶部 action 按钮文字大小（px，8–32）。
+    "toolbar_text_size": 10,
+    // 鼠标悬停提示字号（0=跟随应用界面字体，或 8–32）。
+    "tooltip_font_size": 0,
+    // 左侧 action 按钮文字大小（px，8–32）。独立于全局 font_size：即使设置了统一
+    // 界面字号，左侧按钮仍按本项显示（按钮最小高度随本项增大）。
+    "sidebar_text_size": 10,
+    // 左侧分组动作栏宽度（px）：默认 80，正整数不设上限（0/缺省/非法=80）。
+    // 宽度固定（页面内不提供拖动条，设置窗口也不提供该项），仅可在本配置文件中调整；改完重启生效。
+    "sidebar_width": 80,
+    // 右侧页签栏高度（0=自动，或 24–72）、单个页签最小宽度（0=随文字，或 40–300）
+    // 与页签文字大小（px，8–32）。
+    "property_tab_height": 0,
+    "property_tab_min_width": 0,
+    "property_tab_text_size": 12,
+
+    // 右侧「站点/路线/控制」属性工具栏宽度（px，280–640）；默认 280（最小宽度）。
+    // 缺省/非法/越界回退 280；面板仍可在 280–640 之间拖动。
+    "station_route_panel_width": 280,
+    // 右侧路线页「路线列表」高度（px，40–300）；默认 90（原 180 的一半）。
+    // 改完重启生效。
+    "route_list_height": 90,
+
+    // 站点球直径（米）
+    "station_size": 0.12,
+
+    // 路线线宽（米）；不写则自动取 0.20 × station_size
+    "line_width": 0.024,
+
+    // 选中站点高亮球直径（米）；不写或 <=0 时自动取 2.5 × station_size
+    "selection_size": 0.3,
+
+    // 站点名标签文字高度（米）；标签始终显示，投影后小于 10 px 时按 10 px 绘制
+    "label_text_height": 0.35,
+
+    // 站点名标签文字颜色：默认 #396059；支持 #RRGGBB / #AARRGGBB / 颜色名。
+    // 库位站点的画布标签默认只显示「站点ID」；show_stock_label=true 时才显示
+    // 「站点ID(库位名称)」（无库位名称时为「站点ID(名称)」）。普通站点始终显示 ID(名称)/ID。
+    // 设置窗口「主题 → 地图画布 → 站点名颜色」保存后立即应用；直接改本文件需重启。
+    // 本机覆盖值（QSettings param/label_color）优先于本文件；只改其它设置不会写该键。
+    "label_color": "#396059",
+
+    // 是否在画布上显示库位名称/库位编号：默认 false = 不显示。
+    // false：库位站点的标签只显示站点 ID，库位框上方不画库位名；
+    // true：站点标签为「站点ID(库位名称)」，库位框上方显示库位名（旧行为）。
+    // 改完重启生效。
+    "show_stock_label": false,
+
+    // ===== 站点 / 路线图元样式（需求 7/8/9/15）=====
+    // 以下键全部可选：不写/非法时用内置默认（旧配置文件行为不变）。
+    // 颜色支持 #RRGGBB / #AARRGGBB / 颜色名；长度单位米，时间单位毫秒。
+    // 本组键由部署工具的 Marker 生成器读取（与 station_size/line_width 同一取数方式）。
+
+    // 站点球颜色：默认 #396059（青绿）
+    "station_color": "#396059",
+    // 路线基色：默认 #7A7F7B（灰绿）
+    "route_color": "#7A7F7B",
+    // 路线方向箭头颜色：默认 #AB63B0（紫）；只用于方向箭头，不改变路线线色
+    "arrow_color": "#AB63B0",
+    // 是否按边类型（standard/reverse/slope）着色：false（默认）= 统一用 route_color
+    "route_type_color_enabled": false,
+    // 站点名称标签是否加粗：默认 true
+    "station_label_bold": true,
+
+    // 站点旁标识图标底色：充电点（CHARGE）闪电图标 / 停止点（STOP）八边形「停」图标
+    // （站点本体仍是普通球；界面未开放这两个键，可直接改本文件或同名 ROS 参数）
+    "charge_color": "#17a673",
+    "stop_color": "#d9534f",
+
+    // 属性点方框：颜色、透明度和边长按类别独立配置。透明度范围 0.05–1.0，1 = 不透明。
+    // 充电点/停止点方框默认 1m 正方形、不透明度 0.5；边长配 0 时沿用原有尺寸（有 STOCK
+    // 库位几何时用其长宽，否则用 connect_box_size_m），大于 0 时按指定边长的正方形
+    // 显示，方框朝向不变。改完重启生效。各 alpha 键缺省时用内置默认 0.5，
+    // 这里写了就以配置值为准（不会被默认值覆盖）。
+    "charge_box_color": "#01FF2C",   // 充电点方框：绿色
+    "stop_box_color": "#FF0101",     // 停止点方框：红色
+    "charge_box_alpha": 0.5,         // 充电点方框不透明度，0.05–1.0；缺省 0.5
+    "stop_box_alpha": 0.5,           // 停止点方框不透明度，0.05–1.0；缺省 0.5
+    "show_station_icons": false,     // false（默认）= 不生成旧的充电/停止图标；true = 恢复旧图标
+    "charge_box_size_m": 1,
+    "stop_box_size_m": 1,
+
+    // 对接点（CONNECT）方框：颜色、边长（米）与不透明度；只在画布上显示方框，不显示属性文字。
+    "connect_box_color": "#ff9a2e",
+    "connect_box_size_m": 0.4,
+    "connect_box_alpha": 1.0,        // 普通对接点方框不透明度，0.05–1.0
+    // 门控/梯控方框的显示边长（米）与不透明度；缺省时边长回退 connect_box_size_m，
+    // 不透明度默认 0.5（存在 door_box_alpha / elevator_box_alpha 时优先按配置值）。
+    // 三者可分别调整。
+    "door_box_size_m": 0.4,
+    "elevator_box_size_m": 0.4,
+    "door_box_alpha": 0.5,
+    "elevator_box_alpha": 0.5,
+    // 旧版对接点文字标签高度；仅为兼容旧配置保留，已不参与渲染。
+    "connect_label_text_height": 0.35,
+
+    // 区域站点高亮：默认半透明黑色圆形区域，站点为圆心；闪烁周期默认 800 ms。
+    // 颜色支持 #RRGGBB / #AARRGGBB / 颜色名，可随时改；直径默认 3.2 × station_size。
+    // zone_highlight_alpha 为亮态不透明度（0.05–1.0），暗态自动取亮态的 1/4。
+    "zone_highlight_color": "#FF0000",
+    "zone_highlight_alpha": 0.4,
+    "zone_highlight_scale": 7,
+    "zone_flash_period_ms": 600,
+
+    // ===== 需求 13：系统界面皮肤配色（display.theme_*）=====
+    // 六个区域可分别设置背景色/前景色，强调色共用 theme_accent；悬停、按下、
+    // 选中、边框、输入框底色和弱化文字由这些颜色自动派生。颜色支持
+    // #RRGGBB / #AARRGGBB / 颜色名；缺省、非法值回退到内置默认值。直接改文件需重启；
+    // 「设置 → 主题 → 界面配色」可实时修改并写回本段，保存后立即生效。
+    // 顶部系统栏：主窗口自绘标题栏、菜单栏及「部署工具 / 调试台」模块页签栏（含页签
+    // 右侧的空白区域与页签按钮底色，统一取 theme_top_bar_bg；不含其他原生窗口）。
+    "theme_top_bar_bg": "#090909",
+    "theme_top_bar_fg": "#35475a",
+    // 部署工具页顶部工具栏背景：deployToolMenuBar 容器与内部 deployToolActionBar
+    // 统一使用此色（旧 theme_tool_action_bar_bg 已并入此键，不再读取）。
+    "theme_tool_menu_bar_bg": "#3f3f3f",
+    "theme_tool_action_bar_fg": "#cfd7df",
+    // 站点/路线页（右侧属性页签及站点页、路线页内容）。
+    "theme_station_route_bg": "#2b2f33",
+    "theme_station_route_fg": "#ffffff",
+    // 画布左侧工具组子栏目。
+    "theme_tool_sidebar_bg": "#262a2d",
+    "theme_tool_sidebar_fg": "#d6dde4",
+    // 底部状态栏。
+    "theme_status_bar_bg": "#ffffff",
+    "theme_status_bar_fg": "#526274",
+    // 六个区域共用的选中/悬停强调色。
+    "theme_accent": "#4a90d9",
+
+    // ===== 界面风格（display.style）=====
+    // 0（默认）= 原有 display.theme_* 界面配色保持不变；1 = 风格 1：在原有设置上，
+    // 以下六块区域背景改用固定配色（原前景色对比不足时自动换成可读的浅色/深色）：
+    //   顶部系统栏（软件工具页切换 / 菜单栏 / 标题栏） #1c2431
+    //   部署工具顶部工具栏                            #343841
+    //   画布左侧各工具组                              #181f29
+    //   画布右侧 站点页 / 路线页 / 控制车体页           #242c39
+    //   底部状态栏                                    #27313b
+    // 同时站点页「站点操作」「属性操作」按钮：可点击 #1F8996、不可点击 #24505E；
+    // 可点击态鼠标悬停时变为 #DBA45B。
+    // 仅支持 0/1；缺省或非法按 0。风格 1 只是配色覆盖，不改写这些 theme_* 的配置值；
+    // 改完本文件需重启生效。
+    "style": 0,
+
+    // 画布左上角连接提示的字号（px，10–40）：默认 20、加粗常显，不写按 20
+    "canvas_hint_font_size": 20,
+    // 站点/路线/方向箭头默认色与按钮显隐见 display 段与 deployment 段；改画布色后直接
+    // 编辑本文件需重启，「设置」窗口保存站点/路线颜色后当前页面立即生效。
+
+    // ===== 导出图片 / 批量点云预算（需求 5/16）=====
+    // 旧键，仅为兼容旧配置保留：当前画布导出不再读取。
+    // 当前「导出点云」俯视按 1 m = 80 输出像素的固定比例出图，尺寸只由记录范围决定；
+    // 透视没有统一米制比例，沿用按当前相机投影的旧高清规则（仍是这些键之前的实现）。
+    "export_image_long_side": 4096,
+    "export_image_max_pixels": 25000000,
+    // 目录批量导入：常驻楼层数（1–8，超出淘汰最久未用）与单层点数上限（超出抽稀）。
+    "pointcloud_batch_cache_floors": 2,
+    "pointcloud_batch_points_per_floor_limit": 6000000
+  },
+
+  // =========================================================================
+  //  模块 3 / 5：点动控制
+  //  （WASD 控制车辆时右侧「控制」页的移动速度与属具泵速默认值）
+  //  移动速度 = km/h（界面可切换 km/h / m/s 显示）；W/S 按住时按该设定值固定发送，
+  //  内部换算为 km/h 后写入 KeyboardControl.twist.linear.x，不做递增；
+  //  A/D 发送 ±90° 转向角（KeyboardControl.twist.angular.z，rad）；
+  //  1/2 起升、3/4 倾斜、0/5 门架回零；泵速百分比 0–100（请求值）。
+  //  「门架角度」是可填具体角度值的输入框，当前整行暂时隐藏；只在回零/固定角度
+  //  状态切换时读取该值（KeyboardControl 没有角度字段，不随帧发送）。
+  //  失焦/切页不退出控制，只清空按键并补 mode=1 零帧；只有手动「失去控制」或
+  //  链路/发送故障才退出。
+  //  修改本文件后需重启；控制页「保存设置」只对本次运行生效（内部重启一次控制），
+  //  不写回本文件。
+  // =========================================================================
+  "teleop": {
+    // 客户端内部硬上限（km/h）：默认3，允许范围 0.1–3。
+    // 只能把上限调低，不能超过 3；控制页可选速度会被它夹取。
+    "hard_max_linear_speed_kmh": 3,
+
+    // 移动速度（km/h）：默认 1.8 = 0.5 m/s；W/S 固定发送该值。
+    // 允许范围 0.1–hard_max_linear_speed_kmh；超出范围会夹取并告警，
+    // 非数字/负数/0 回退默认值。
+    "max_linear_speed_kmh": 3,
+
+    // 起升/倾斜泵速百分比（0–100，请求值）：控制页默认值，现场可在控制页临时调整。
+    "lift_speed_percent": 50,
+    "tilt_speed_percent": 50
+  },
+
+  // =========================================================================
+  //  模块 4 / 5：部署工具
+  //  （部署工具页「感知配置」下拉的 runtime.yaml 来源、文件来源按钮显隐、
+  //    未连接车体提示间隔；改完重启生效）
+  // =========================================================================
+  "deployment": {
+    // 感知控制台「解锁编辑」的管理员密码：由 ANT 本机读取并本地校验，
+    // 车端不再处理 perception_admin_password ROS 参数。缺省/留空按默认 "1"，
+    // 填写字符串（如 "1234"）即可修改；改完重启 ant_ui 生效。
+    "perception_admin_password": "1",
+
+    // 「修改路线 / 批量修改路径属性」的“感知配置”候选来自 runtime.yaml 的
+    // business.route_profile_selection.profiles[].profile_id。
+    //
+    // 车体路径：网关 pong 上报 perception_config 时以其为准（在车体 bus.yaml 配）；
+    // 这里只作旧网关/未上报时的客户端兜底。以 / 开头按车体绝对路径处理；相对路径
+    // 相对网关 fs_root；不支持 ~/ 开头（客户端不知道车体 HOME，会告警并回退内置默认）。
+    "perception_profile_vehicle_path": "workspace/config/perception/runtime.yaml",
+
+    // 未连接车体（或独立工具）时读的本机文件：绝对路径、~/ 开头或相对运行用户
+    // HOME 均可。留空/删除 = 内置 <HOME>/work/workspace/config/perception/runtime.yaml。
+    "perception_profile_local_path": "work/workspace/config/perception/runtime.yaml",
+
+    // 顶栏「切换本机文件 / 切换车体文件」按钮是否显示：
+    //   false（默认）= 隐藏。文件的读写位置已改为每次导入/保存时询问，
+    //                 不需要再手动切来源；顶部只保留「保存」。
+    //   true        = 显示旧按钮，保留旧的“切换来源并写六文件目录”操作
+    //                 （兼容旧操作；默认用户不可见）。
+    // 文件来源默认仍是「车体文件」：隐藏按钮不影响默认保存位置与导入默认项。
+    // 接受 true/false、1/0、on/off、yes/no；非法值告警并按 false 处理。
+    // 改完重启生效。
+    "show_file_scope_switch": false,
+
+    // 左侧「地图」分组：橡皮擦按钮是否显示。
+    //   false（默认）= 隐藏入口（功能/菜单/撤销代码保留，当前楼层有点图时也不显示按钮）；
+    //   true         = 显示「橡皮擦」按钮。
+    // 接受 true/false、1/0、on/off、yes/no；非法值告警并按 false 处理。
+    // 改完重启生效。
+    "show_eraser": false,
+
+    // 左侧「地图」分组：导出点云按钮是否显示。
+    //   true（默认）= 显示「导出点云」按钮（原「导出图片」）：点击时锁定当前画布可见范围；
+    //                 俯视（含平面旋转）按 1 m = 80 输出像素重绘地图站点/路线/标签/点云并
+    //                 裁到记录范围，输出尺寸不随屏幕缩放/DPI/点云原生分辨率变化；
+    //                 透视无统一米制比例，沿用当前相机投影的高清导出。默认文件名
+    //                 png<本地年月日_时分秒>.png，可在保存对话框改目录和文件名；
+    //                 成图默认忽略车体，见 export_pointcloud_include_vehicle；
+    //   false        = 隐藏手动「导出点云」入口；导入点云后的自动出图不受影响。
+    // 旧 pcd2grid「导出点云栅格图」入口已按现场要求隐藏，不再随本开关恢复。
+    // 接受 true/false、1/0、on/off、yes/no；非法值告警并按 true 处理。
+    // 改完重启生效。
+    "show_export_image": true,
+
+    // 导出点云 PNG 时是否绘制车体：
+    //   false（默认）= 忽略车体，导出图不出现车体 PNG 图标 / STL / 方块箭头 / 中心红点；
+    //                  当前画布上的车体显示不受影响；
+    //   true         = 导出图与画布一致，保留车体。
+    // 只影响导出成图，不影响实时画布。接受 true/false、1/0、on/off、yes/no；
+    // 非法值告警并按 false 处理。改完重启生效。
+    "export_pointcloud_include_vehicle": false,
+
+    // 顶栏「保存」右侧的车体图标调整按钮（旋转/上下左右）是否显示：
+    //   false（默认）= 隐藏按钮，车体图标仍按默认锚点显示，且不会再弹出调整面板；
+    //   true         = 显示「图标调整」按钮。
+    // 接受 true/false、1/0、on/off、yes/no；非法值告警并按 false 处理。
+    // 改完重启生效。
+    "show_vehicle_icon_adjust": false,
+
+    // 左侧「地图」分组 5 个按钮的文案（空串/缺省回退内置中文，改完重启生效）。
+    // 支持在 deployment 段用这些扁平键覆盖；仅影响部署工具页内按钮，不改工具独立界面。
+    "button_import_map": "导入地图",
+    "button_import_pcd": "导入点云",
+    "button_eraser": "橡皮擦",
+    "button_export_pointcloud": "导出点云",
+    "button_export_map": "导出地图",
+
+    // 未连接车体提示窗的重复间隔（单位：分钟）。
+    // 启动时未连接 → 约 0.8 s 后立即提示；断开连接后立即提示；之后按本间隔重复。
+    // 点「关闭弹窗」只关闭当前窗口，间隔后继续提示；点「我已知晓，开启离线连接」
+    // 后本次运行不再自动提示（不写配置、不持久化），直到成功连接后再次断开才恢复。
+    // 整数 1–1440，默认 2。非法/越界告警并回退 2。改完重启生效。
+    "connection_prompt_interval_minutes": 2
+  },
+
+  // =========================================================================
+  //  模块 5 / 5：话题订阅
+  //  （对应旧文件 topics.json；`--topics-config` 可单独覆盖）
+  //  默认 all = 不限制，全部接收。需要限制时把 mode 改成 "list"，
+  //  并在 topics 数组里写规则；规则支持 /task/* 这种"前缀 + *"通配。
+  //
+  //  本现场用 list：只收 ant_ui 实际消费的 /current_pose 和
+  //  /signal_controller/active_code，避免车体把全部动态话题都推上来，
+  //  减少 Wi-Fi 高延迟下的网关积压和丢帧。
+  //  需要协议调试台看全部原始帧时，用另一份配置启动：
+  //    ant_ui.exe --topics-config topics.all.json
+  //  注意 mode=list 时数组不能为空——空数组的含义是"一条都不收"，
+  //  程序会用占位模式显式表达；旧网关（pong 无 dynamic-topics）不会下发订阅，
+  //  仍按全收处理。
+  //
+  //  本段末尾附旧工具（forklift_nav_deploy v2.2.14，ROS1 Noetic）的话题盘点，
+  //  来源为旧版 rosnode info 与源码盘点（TOPICS.md），只作取舍参考。
+  // =========================================================================
+  "topics": {
+    "version": 1,
+
+    // all = 全收（调试用）；list = 只收下面列出的规则（工作用）。
+    "mode": "all",
+
+    // mode=list 时生效；mode=all 时本数组被忽略（内容不参与过滤）。
+    // display.pages 禁用的页面，其专属规则（/calib/*、/tool1/*、/tool2/*、
+    // /chassis/*、/nav/*、/map/*、/current_pose、/ant_ui/pointcloud）不再下发。
+    // 名称必须以 / 开头（协议侧按绝对名路由），不能含空格或 `..`；
+    // 前缀通配只能写成 /task/*（只允许一个 *，且在末尾）。
+    // rate_hz 可省略 = 跟随车体频率（取值 1–50）。两代网关目前都不按客户端
+    // rate_hz 推送，实际频率由车体 bus.yaml 决定（位姿/状态默认 10 Hz），
+    // 因此这里不写 rate_hz；需要限频时改车体 bus.yaml。
+    "topics": [
+      // 车体位姿（geometry_msgs/PoseStamped）：车体图标、基于位姿添加站点、
+      // 初始化位置预填。外部输入，旧工具同名话题。
+      { "name": "/current_pose" },
+      // 车体活动错误码（std_msgs/String）：状态栏显示；超时判定见
+      // active_code_timeout_ms（旧工具默认 2000 ms）。外部输入。
+      { "name": "/signal_controller/active_code" }
+    ]
+
+    // ---------------------------------------------------------------------
+    //  附：旧工具话题盘点（只作参考，不参与过滤）
+    // ---------------------------------------------------------------------
+    //
+    //  一、外部输入（旧工具订阅、非自身发布）：4 个
+    //    /current_pose                    geometry_msgs/PoseStamped  需要
+    //        见上面的数组条目。
+    //    /signal_controller/active_code   std_msgs/String            需要
+    //        见上面的数组条目。
+    //    /tf                              tf2_msgs/TFMessage         不需要
+    //        没有 TF 树：车体位姿由 /current_pose 直接驱动；车体 bus.yaml
+    //        默认把 /tf、/tf_static 置为 enabled: false；新网关的自动发现
+    //        也把 TFMessage 列入 deny_types。
+    //    /points_map                      sensor_msgs/PointCloud2    不需要
+    //        旧工具的内嵌 RViz 直接订阅它显示外部点云；新工具的外部点云走
+    //        协议话题 /ant_ui/pointcloud（data/file）或文件服务，不经过总线；
+    //        新网关 discovery.deny_types 含 PointCloud2，单帧也有上限。
+    //
+    //  二、旧工具发布：15 个（13 个 MarkerArray + 2 个 PointCloud2）
+    //    ant_ui 用 MarkerSink/MarkerStore 在进程内重放 Marker、GlMapView 直接
+    //    渲染，所以下面这些"自己发、自己收"的话题都不需要再从车体订阅：
+    //    /map_markers                      MarkerArray  主地图站点/路线/朝向
+    //    /selection_rect_markers           MarkerArray  框选矩形（平时为空）
+    //    /selection_highlight_markers      MarkerArray  选中站点高亮
+    //    /virtual_path_markers             MarkerArray  虚拟推荐路径
+    //    /curve_preview_markers            MarkerArray  曲线工具预览
+    //    /curve_control_point_markers      MarkerArray  曲线控制点
+    //    /ruler_measure_markers            MarkerArray  测距线段
+    //    /multi_select_preview             MarkerArray  多选中间站点预览
+    //    /move_info_markers                MarkerArray  站点拖拽移动提示
+    //    /group_rotate_origin_markers      MarkerArray  整体旋转原位置幽灵
+    //    /station_module/preview_markers   MarkerArray  批量添加站点预览
+    //    /forklift_nav_editor/json/map_markers      MarkerArray  JSON 地图标记
+    //    /forklift_nav_editor/json/overlay_markers  MarkerArray  JSON 浮层标记
+    //    /points_map_deploy                PointCloud2  原始导入点云（供外部工具）
+    //    /points_map_deploy_downsampled    PointCloud2  降采样导入点云
+    //      注：旧代码里 /map_markers 等前 10 个是相对名（无前导 /），在默认
+    //      命名空间下即根命名空间；这里按解析后的绝对名列出，配置里也必须
+    //      写绝对名。其中 /multi_select_preview、/move_info_markers、
+    //      /curve_control_point_markers、/points_map_deploy 在旧工具内没有
+    //      订阅者，只对外发布。
+    //
+    //  三、旧工具内嵌 RViz 的自订阅（自己发、自己收）：11 个
+    //    /map_markers、/selection_rect_markers、/selection_highlight_markers、
+    //    /virtual_path_markers、/ruler_measure_markers、
+    //    /station_module/preview_markers、/curve_preview_markers、
+    //    /group_rotate_origin_markers、/forklift_nav_editor/json/map_markers、
+    //    /forklift_nav_editor/json/overlay_markers、
+    //    /points_map_deploy_downsampled
+    //      注：部署页与编辑页各有一个 RvizEmbedWidget，同时存在时同一话题会有
+    //      两个订阅者（rostopic info 可见重复订阅）；ant_ui 在进程内渲染，
+    //      不存在该问题。
+    //
+    //  四、旧工具的其他话题：3 个，ant_ui 都不需要
+    //    /tf_static  tf2_msgs/TFMessage   静态 TF；不建 TF 树，不订阅
+    //    /clock      rosgraph_msgs/Clock  ROS 仿真时钟；ant_ui 用协议帧/本机时间
+    //    /rosout     rosgraph_msgs/Log    ROS 节点自带日志（每个节点自动发布）
+    //
+    //  附注：
+    //    - 旧工具没有自定义 service/action，也没有 TF 广播；rosnode info 里的
+    //      get_loggers / set_logger_level 是 ROS 自带的日志服务，不是项目话题。
+    //    - 协议自身的话题不是 ROS 话题，不列入本清单：/ant_ui/link（pong/status）、
+    //      /ant_ui/fs（文件服务）、/ant_ui/pointcloud（外部点云）。
+    //    - /ant_ui/command 是下行发布（车体 bus.yaml 的 publish 段），不是订阅。
+  }
+}

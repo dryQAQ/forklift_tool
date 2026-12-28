@@ -1,0 +1,17 @@
+/* ============================================================================
+ * ant_ui 可执行文件图标（Windows 资源）
+ *
+ * 资源管理器、桌面/开始菜单快捷方式、任务栏固定项显示的是 exe 里嵌的图标，
+ * 不是程序运行后 setWindowIcon() 设的那个；两者都来自 resources/logo.ico，
+ * 这样 exe 图标与标题栏/任务栏图标始终是同一张图。
+ *
+ * 路径写相对本文件目录的 logo.ico：qmake 的 RC_FILE 规则会传
+ * --include-dir=<本目录> 给 windres，CMake 侧把 resources/ 加进 ant_ui 的
+ * include 目录（见 CMakeLists.txt），因此不依赖构建目录。
+ *
+ * 图标本身由 tools/gen_app_icon.py 生成（方形多尺寸，见该脚本说明）。
+ * ============================================================================ */
+
+#define IDI_ANT_UI 101
+
+IDI_ANT_UI ICON "logo.ico"

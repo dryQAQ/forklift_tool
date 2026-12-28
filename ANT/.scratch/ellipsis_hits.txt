@@ -1,0 +1,172 @@
+﻿src\ant_ui\src\perception\perception_controller.cpp:1257: emit notice(QStringLiteral("info"), QStringLiteral("正在提交运行配置…"));
+src\ant_ui\src\perception\perception_controller.cpp:1293: emit notice(QStringLiteral("info"), QStringLiteral("正在保存新套件…"));
+src\ant_ui\src\perception\perception_controller.cpp:1326: emit notice(QStringLiteral("info"), QStringLiteral("正在保存套件…"));
+src\ant_ui\src\perception\perception_page.cpp:459: importConfigBundleButton_ = new QPushButton(QStringLiteral("导入配置包…"));
+src\ant_ui\src\perception\perception_page.cpp:460: exportConfigBundleButton_ = new QPushButton(QStringLiteral("导出配置包…"));
+src\ant_ui\src\perception\perception_page.cpp:786: saveAsButton_ = new QPushButton(QStringLiteral("另存为…"));
+src\ant_ui\src\perception\perception_page.cpp:788: deleteButton_ = new QPushButton(QStringLiteral("删除…"));
+src\ant_ui\src\perception\perception_page.cpp:1333: ? QStringLiteral("正在读取套件列表…")
+src\ant_ui\src\perception\perception_page.cpp:2157: box.addButton(QStringLiteral("选择 ZIP 压缩包…"), QMessageBox::AcceptRole);
+src\ant_ui\src\perception\perception_page.cpp:2159: box.addButton(QStringLiteral("选择文件夹…"), QMessageBox::AcceptRole);
+src\ant_ui\src\perception\perception_page.cpp:2944: showNoticeMessage(QStringLiteral("info"), QStringLiteral("正在刷新套件与车端状态…"));
+src\ant_ui\src\tool\json_editor_page.cpp:227: message += QStringLiteral("\n…另有 %1 个文件（共 %2 个）")
+src\ant_ui\src\tool\json_editor_page.cpp:1650: * QToolButton 的 ToolButtonTextUnderIcon 只会画单行并在放不下时用「…」省略
+src\ant_ui\src\tool\json_editor_page.cpp:3780: // 手动「点云对齐…」入口不再出现在侧栏（保留动作/对画框代码但隐藏）。
+src\ant_ui\src\tool\json_editor_page.cpp:3782: new QAction(faIcon("location-crosshairs"), QStringLiteral("点云对齐…"), this);
+src\ant_ui\src\tool\json_editor_page.cpp:4511: "请先使用「车体文件 → 连接IP…」建立连接。")
+src\ant_ui\src\tool\json_editor_page.cpp:4517: status(QStringLiteral("正在读取车体配置，请稍候…"));
+src\ant_ui\src\tool\json_editor_page.cpp:4546: ? QStringLiteral("正在读取车体配置…")
+src\ant_ui\src\tool\json_editor_page.cpp:6069: statusTransient(QStringLiteral("正在自动读取车体地图（MAPS/load）与点云（pointcloud_map）…"));
+src\ant_ui\src\tool\json_editor_page.cpp:6102: page->statusTransient(QStringLiteral("正在从车体加载地图 %1…").arg(shown));
+src\ant_ui\src\tool\json_editor_page.cpp:6203: page->statusTransient(QStringLiteral("正在从车体加载地图压缩包 %1…").arg(shown));
+src\ant_ui\src\tool\json_editor_page.cpp:6286: page->statusTransient(QStringLiteral("正在从车体加载点云 %1…").arg(shown));
+src\ant_ui\src\tool\json_editor_page.cpp:6703: statusText += QStringLiteral(" · 正在生成点云图…");
+src\ant_ui\src\tool\json_editor_page.cpp:6897: status(QStringLiteral("正在把 %1 转换为 PNG…").arg(sourceInfo.fileName()));
+src\ant_ui\src\tool\json_editor_page.cpp:7088: status(QStringLiteral("正在导出点云：%1…").arg(scopeSummary));
+src\ant_ui\src\tool\json_editor_page.cpp:7091: progress->setStage(QStringLiteral("正在准备导出点云…"));
+src\ant_ui\src\tool\json_editor_page.cpp:7109: progress->setStage(stage.isEmpty() ? QStringLiteral("正在导出点云…") : stage);
+src\ant_ui\src\tool\json_editor_page.cpp:7121: progress->setStage(QStringLiteral("正在写入 PNG…"));
+src\ant_ui\src\tool\json_editor_page.cpp:8236: statusText += QStringLiteral(" · 正在生成点云图…");
+src\ant_ui\src\tool\json_editor_page.cpp:9267: status(QStringLiteral("重连成功，正在补传 %1 个暂存文件…").arg(pending.size()));
+src\ant_ui\src\tool\json_editor_page.cpp:9441: status(QStringLiteral("正在回传车体，请稍候…"));
+src\ant_ui\src\tool\json_editor_page.cpp:9611: *error = QStringLiteral("正在保存，请稍候…");
+src\ant_ui\src\tool\json_editor_page.cpp:9619: *error = QStringLiteral("正在切换/读取车体文件来源，请稍候…");
+src\ant_ui\src\tool\json_editor_page.cpp:9627: *error = QStringLiteral("正在回传车体，请稍候…");
+src\ant_ui\src\tool\json_editor_page.cpp:10085: status(QStringLiteral("正在读取车体目录…"));
+src\ant_ui\src\tool\json_editor_page.cpp:10854: // （资源管理器预览、杀毒扫描、另一个 ANT 实例…），QFile::remove 会失败，
+src\ant_ui\src\tool\json_editor_page.cpp:11072: *error = QStringLiteral("正在保存，请稍候…");
+src\ant_ui\src\tool\json_editor_page.cpp:11080: *error = QStringLiteral("正在切换/读取车体文件来源，请稍候…");
+src\ant_ui\src\tool\json_editor_page.cpp:11088: *error = QStringLiteral("正在回传车体，请稍候…");
+src\ant_ui\src\tool\json_editor_page.cpp:11148: *error = QStringLiteral("正在保存，请稍候…");
+src\ant_ui\src\tool\json_editor_page.cpp:11295: status(QStringLiteral("正在保存地图压缩包到车体 %1…").arg(remotePath));
+src\ant_ui\src\tool\json_editor_page.cpp:11356: page->status(QStringLiteral("正在写入车体地图压缩包 %1…").arg(remotePath));
+src\ant_ui\src\tool\json_editor_page.cpp:11537: progress->setStage(QStringLiteral("正在读取车体点云…"));
+src\ant_ui\src\tool\json_editor_page.cpp:11664: progress->setStage(QStringLiteral("正在读取点云图…"));
+src\ant_ui\src\tool\json_editor_page.cpp:11695: progress->setStage(QStringLiteral("正在读取点云…"));
+src\ant_ui\src\tool\json_editor_page.cpp:11708: progressGuard->setStage(QStringLiteral("正在读取点云…"));
+src\ant_ui\src\tool\json_editor_page.cpp:11769: status(QStringLiteral("正在读取车体点云…"));
+src\ant_ui\src\tool\json_editor_page.cpp:12068: status(QStringLiteral("正在读取车体点云图…"));
+src\ant_ui\src\tool\json_editor_page.cpp:12578: *error = QStringLiteral("正在读取/回传车体，请稍候…");
+src\ant_ui\src\tool\json_editor_page.cpp:12618: status(QStringLiteral("正在读取车体保存目录…"));
+src\ant_ui\src\tool\json_editor_page.cpp:12668: status(QStringLiteral("正在保存，请稍候…"));
+src\ant_ui\src\tool\json_editor_page.cpp:12886: saveTip = QStringLiteral("正在保存地图压缩包…（完成后可再次保存）");
+src\ant_ui\src\ui\deployment_page.cpp:127: QPushButton* openMapButton = new QPushButton(tr("打开地图视图…"), placeholder);
+src\ant_ui\src\ui\deployment_page.cpp:228: liveTopic_ = new QLabel(tr("等待数据…"), panel);
+src\ant_ui\src\ui\deployment_page.cpp:378: liveTopic_->setText(topic.isEmpty() ? tr("等待数据…") : topic);
+src\ant_ui\src\ui\init_vehicle_pose_dialog.cpp:70: setStatus(QStringLiteral("正在读取 ndt_init_pose.yaml…"), false);
+src\ant_ui\src\ui\init_vehicle_pose_dialog.cpp:327: setStatus(QStringLiteral("正在写入…（四元数范数为 %1，不是单位四元数）")
+src\ant_ui\src\ui\init_vehicle_pose_dialog.cpp:333: setStatus(QStringLiteral("正在写入…"), false);
+src\ant_ui\src\ui\log_download_dialog.cpp:278: browseButton_ = new QPushButton(QStringLiteral("浏览…"), optionsGroup);
+src\ant_ui\src\ui\log_download_dialog.cpp:285: "重名时自动追加 (1)、(2)…，不会覆盖已有文件。"),
+src\ant_ui\src\ui\log_download_dialog.cpp:516: "重名时自动追加 (1)、(2)…，不会覆盖已有文件。");
+src\ant_ui\src\ui\log_download_dialog.cpp:617: progressBar_->setFormat(taskIsDirect_ ? QStringLiteral("服务器直存处理中…")
+src\ant_ui\src\ui\log_download_dialog.cpp:618: : QStringLiteral("等待服务器准备…"));
+src\ant_ui\src\ui\log_download_dialog.cpp:657: catalogStatusLabel_->setText(QStringLiteral("正在登录…"));
+src\ant_ui\src\ui\log_download_dialog.cpp:658: setTaskStatus(QStringLiteral("正在以 %1 入口登录日志服务…")
+src\ant_ui\src\ui\log_download_dialog.cpp:832: setTaskStatus(QStringLiteral("登录成功，正在获取可访问的车辆列表（GET /api/devices）…"));
+src\ant_ui\src\ui\log_download_dialog.cpp:938: catalogStatusLabel_->setText(QStringLiteral("正在读取日志目录（GET /api/catalog?device=…）…"));
+src\ant_ui\src\ui\log_download_dialog.cpp:944: setTaskStatus(QStringLiteral("正在读取车辆 %1 的已结束时间包…").arg(deviceId));
+src\ant_ui\src\ui\log_download_dialog.cpp:1472: progressBar_->setFormat(QStringLiteral("正在创建任务…"));
+src\ant_ui\src\ui\log_download_dialog.cpp:1475: "save_to_server=true）…")
+src\ant_ui\src\ui\log_download_dialog.cpp:1476: : QStringLiteral("正在创建本机下载任务（POST /api/download/prepare）…"));
+src\ant_ui\src\ui\log_download_dialog.cpp:1533: progressBar_->setFormat(QStringLiteral("服务器直存处理中…"));
+src\ant_ui\src\ui\log_download_dialog.cpp:1555: progressBar_->setFormat(QStringLiteral("等待服务器准备…"));
+src\ant_ui\src\ui\log_download_dialog.cpp:1701: progressBar_->setFormat(QStringLiteral("等待服务器准备…"));
+src\ant_ui\src\ui\log_download_dialog.cpp:1732: progressBar_->setFormat(QStringLiteral("等待文件响应…"));
+src\ant_ui\src\ui\log_download_dialog.cpp:1807: "（第 %3 次文件请求）…")
+src\ant_ui\src\ui\log_download_dialog.cpp:1815: "保存并核对 Content-Length / ETag）…"));
+src\ant_ui\src\ui\log_download_dialog.cpp:2182: "（下一次为第 %3 次文件请求）…")
+src\ant_ui\src\ui\log_download_dialog.cpp:2403: setTaskStatus(QStringLiteral("正在请求服务器取消任务 %1（POST /api/download/cancel/{id}）…")
+src\ant_ui\src\ui\log_download_dialog.cpp:2406: progressBar_->setFormat(QStringLiteral("正在取消…"));
+src\ant_ui\src\ui\log_retention_dialog.cpp:516: setFormMessage(QStringLiteral("正在读取所选车辆的留存策略…"), false);
+src\ant_ui\src\ui\log_retention_dialog.cpp:832: "GET /api/admin/retention?device=…。"));
+src\ant_ui\src\ui\log_retention_dialog.cpp:937: readinessLabel_->setText(QStringLiteral("正在提交修改（POST /api/admin/retention）…"));
+src\ant_ui\src\ui\log_retention_dialog.cpp:1020: setFormMessage(QStringLiteral("正在以 %1 入口登录（留存配置需要管理员权限）…")
+src\ant_ui\src\ui\log_retention_dialog.cpp:1170: setFormMessage(QStringLiteral("正在获取可访问车辆（GET /api/devices）…"), false);
+src\ant_ui\src\ui\log_retention_dialog.cpp:1221: setFormMessage(QStringLiteral("已获取 %1 辆可访问车辆，正在读取所选车辆的留存策略…")
+src\ant_ui\src\ui\log_retention_dialog.cpp:1290: setFormMessage(QStringLiteral("正在读取当前留存策略（GET /api/admin/retention?device=…）…"), false);
+src\ant_ui\src\ui\log_retention_dialog.cpp:1480: setFormMessage(QStringLiteral("正在提交修改（POST /api/admin/retention）…"), false);
+src\ant_ui\src\ui\log_service_connection_widget.cpp:206: setStatus(QStringLiteral("正在登录…"), false);
+src\ant_ui\src\ui\log_service_connection_widget.cpp:299: loginButton_->setText(loginPending_ ? QStringLiteral("正在登录…")
+src\ant_ui\src\ui\log_service_connection_widget.cpp:335: setStatus(QStringLiteral("正在登录…"), false);
+src\ant_ui\src\ui\operation_log_dialog.cpp:94: searchInput_->setPlaceholderText(QStringLiteral("搜索操作类型、描述或详情…"));
+src\ant_ui\src\ui\point_cloud_export_dialog.cpp:76: auto* browseButton = new QPushButton(QStringLiteral("浏览…"), outputGroup);
+src\ant_ui\src\ui\point_cloud_transfer_progress_dialog.cpp:115: valueLabel_->setText(QStringLiteral("正在处理…"));
+src\ant_ui\src\ui\settings_dialog.cpp:175: /** @brief 把很长的配置路径收成「盘符…\目录\文件名」，完整路径另放 tooltip。 */
+src\ant_ui\src\ui\settings_dialog.cpp:196: return prefix + QStringLiteral("…") + QDir::separator() + tail;
+src\ant_ui\src\ui\settings_dialog.cpp:488: * 在 920 宽最小卡片也不会把六个字的颜色名全部省略成「顶部系…」。
+src\ant_ui\src\ui\shortcut_catalog.cpp:55: entry(QStringLiteral("文件"), QStringLiteral("打开地图…"),
+src\ant_ui\src\ui\shortcut_catalog.cpp:65: entry(QStringLiteral("文件"), QStringLiteral("另存为…"),
+src\ant_ui\src\ui\shortcut_catalog.cpp:92: entry(QStringLiteral("编辑"), QStringLiteral("搜索定位…"),
+src\ant_ui\src\ui\shortcut_overview_dialog.cpp:88: search_->setPlaceholderText(QStringLiteral("搜索动作或按键…"));
+src\ant_ui\src\ui\tool1_debug_page.cpp:163: result = result.left(maxChars) + QStringLiteral("…");
+src\ant_ui\src\ui\tool1_debug_page.cpp:227: lines << QStringLiteral("…（仅显示前 %1 字节，原始 %2 字节）").arg(limit).arg(data.size());
+src\ant_ui\src\ui\tool1_debug_page.cpp:303: QPushButton* listenButton = new QPushButton(QStringLiteral("监听设置…"), bar);
+src\ant_ui\src\ui\tool1_debug_page.cpp:304: QPushButton* connectButton = new QPushButton(QStringLiteral("连接车体…"), bar);
+src\ant_ui\src\ui\tool1_debug_page.cpp:454: contentView_->setPlainText(QStringLiteral("等待 ROS 数据…"));
+src\ant_ui\src\ui\tool1_debug_page.cpp:525: integrationDetailView_->setPlainText(QStringLiteral("选择右侧一行查看整合详情…"));
+src\ant_ui\src\ui\tool1_debug_page.cpp:1097: contentView_->setPlainText(QStringLiteral("等待该话题的数据…"));
+src\ant_ui\src\ui\tool1_debug_page.cpp:1143: integrationDetailView_->setPlainText(QStringLiteral("选择右侧一行查看整合详情…"));
+src\ant_ui\src\ui\tool1_debug_page.cpp:1333: lastFrameLabel_->setText(QStringLiteral("等待数据…"));
+src\ant_ui\src\ui\vehicle_connection_prompt.cpp:218: // 每次弹出前用 provider 刷新地址（设置窗口/「连接IP…」改过之后不用重建控制器）。
+src\ant_ui\src\ui\vehicle_connection_prompt_dialog.cpp:127: const QString text = busy_ ? QStringLiteral("正在连接车体…") : statusText_;
+src\ant_ui\src\ui\vehicle_file_browser_dialog.cpp:135: setStatus(QStringLiteral("正在读取车体目录…"));
+src\ant_ui\src\ui\vehicle_file_browser_dialog.cpp:140: previewButton_ = addActionButton(QStringLiteral("预览…"),
+src\ant_ui\src\ui\vehicle_file_browser_dialog.cpp:363: detailLabel_->setText(loaded_ ? importHint() : QStringLiteral("正在读取车体目录…"));
+src\ant_ui\src\ui\vehicle_file_browser_dialog.cpp:458: setStatus(QStringLiteral("正在读取车体文件…"));
+src\ant_ui\src\ui\vehicle_realtime_info_dialog.cpp:175: nameLabel_->setText(loading ? QStringLiteral("正在读取配置…")
+src\ant_ui\src\ui\vehicle_realtime_info_dialog.cpp:178: loading ? QStringLiteral("正在读取车体声光配置…")
+src\ant_ui\src\ui\zone_station_dialog.cpp:323: search_->setPlaceholderText(QStringLiteral("搜索区域、站点、类型或子类型…"));
+src\ant_ui\src\view\map_view_window.cpp:87: openButton_ = new QPushButton(QStringLiteral("打开地图目录…"), body);
+src\ant_ui\src\view\point_cloud.cpp:452: // 解压结果是「字段优先」布局：先放全部点的 field0，再 field1……
+src\ant_ui\src\view\viewport_image_export_job.cpp:101: emit progressChanged(0, tiles_.size(), QStringLiteral("正在渲染点云…"));
+src\ant_ui\src\view\viewport_image_export_job.cpp:171: emit progressChanged(tiles_.size(), tiles_.size(), QStringLiteral("正在绘制文字与站点标注…"));
+src\ant_ui\src\view\viewport_image_export_job.cpp:209: emit progressChanged(nextTile_, tiles_.size(), QStringLiteral("正在渲染点云…"));
+src\ant_ui\src\view\viewport_image_export_job.cpp:232: emit progressChanged(tiles_.size(), tiles_.size(), QStringLiteral("正在写入 PNG…"));
+src\ant_ui\src\main_window.cpp:173: // "vEthernet (WSL …)" 在 humanReadableName()，所以两处都要比对。
+src\ant_ui\src\main_window.cpp:1377: QStringLiteral("尚未连接车体。\n请先使用「车体文件 → 连接IP…」建立连接。"));
+src\ant_ui\src\main_window.cpp:1566: showStatusMessage(QStringLiteral("正在读取车体文件，请稍候…"), 3000);
+src\ant_ui\src\main_window.cpp:1603: showStatusMessage(QStringLiteral("正在读取车体文件，请稍候…"), 3000);
+src\ant_ui\src\main_window.cpp:1669: showStatusMessage(archive ? QStringLiteral("正在从车体导入地图压缩包…")
+src\ant_ui\src\main_window.cpp:1670: : QStringLiteral("正在从车体导入地图…"),
+src\ant_ui\src\main_window.cpp:1864: // 模型所在车体目录也记下来：下次“导入 → 模型…”直接落在 PARAM（或模型所在子目录）。
+src\ant_ui\src\main_window.cpp:1907: "请用「车体文件 → 导入 → 模型…」重新导入（默认目录 PARAM）")
+src\ant_ui\src\main_window.cpp:2042: QStringLiteral("心跳超时（%1 ms 无应答），正在重连…%2")
+src\ant_ui\src\main_window.cpp:2407: QStringLiteral("未设置车体模型：可用「车体文件 → 导入 → 模型…」"
+src\ant_ui\src\main_window.cpp:2828: const QString text = QStringLiteral("……省略 %1 条通信日志").arg(suppressed);
+src\ant_ui\src\main_window.cpp:4011: QStringLiteral("启动自动连接车体 %1:%2…").arg(host).arg(port));
+src\ant_ui\src\main_window.cpp:4072: showStatusMessage(QStringLiteral("正在连接车体 %1:%2…").arg(trimmed).arg(port), 3000);
+src\ant_ui\src\main_window.cpp:4098: QStringLiteral("正在连接车体 %1:%2…").arg(vehicleHost_).arg(int(vehiclePort_)));
+src\ant_ui\src\main_window.cpp:4213: QAction* listenAction = runMenu->addAction(QStringLiteral("监听设置…"));
+src\ant_ui\src\main_window.cpp:4219: QAction* connectIpAction = vehicleFileMenu->addAction(QStringLiteral("连接IP…"));
+src\ant_ui\src\main_window.cpp:4223: QAction* viewVehicleFilesAction = vehicleFileMenu->addAction(QStringLiteral("查看文件…"));
+src\ant_ui\src\main_window.cpp:4229: QAction* importMapAction = importVehicleMenu->addAction(QStringLiteral("地图…"));
+src\ant_ui\src\main_window.cpp:4233: QAction* importModelAction = importVehicleMenu->addAction(QStringLiteral("模型…"));
+src\ant_ui\src\main_window.cpp:4237: QAction* importPointCloudAction = importVehicleMenu->addAction(QStringLiteral("点云图…"));
+src\ant_ui\src\main_window.cpp:4255: // 地图编辑统一在「部署工具」页内完成：全局菜单不再提供「视图 → 地图视图…」入口。
+src\ant_ui\src\main_window.cpp:5238: // 端点每次弹窗前读 QSettings：设置窗口/「连接IP…」改过之后不用重建控制器。
+src\ant_ui\src\main_window.cpp:5721: stillRunning ? QStringLiteral("正在停止编辑器进程…")
+src\ant_ui\src\main_window.cpp:6096: tooltip += QStringLiteral("本机监听地址可在「%1」页的「监听设置…」中查看")
+src\ant_ui\include\ant_ui\protocol\log_service_api.h:205: /** @brief 在 directory 中为一文件生成不覆盖已有文件的路径（重名时追加 (1)/(2)…）。 */
+src\ant_ui\include\ant_ui\tool\json_editor_page.h:329: * PNG 则按同名 JSON/image 字段配对。主窗口「车体文件 → 导入 → 点云图…」走这里。
+src\ant_ui\include\ant_ui\tool\json_editor_page.h:803: * 只在 UI 入口（顶栏保存/另存为）调用：进行中提示（“正在…请稍候”）、
+src\ant_ui\include\ant_ui\tool\json_editor_page.h:1089: * @brief 地图组「点云对齐…」：把导入点云的显示坐标平移到本层站点区域，
+src\ant_ui\include\ant_ui\tool\json_editor_page.h:1302: /** 地图组「点云对齐…」：显示层平移/旋转，不写 PCD。 */
+src\ant_ui\include\ant_ui\tool\map_property_panel.h:36: QString imported;  ///< "F10 · 152371 点 · X … / Y …"、"本层无（已导入：F1）"、"无"
+src\ant_ui\include\ant_ui\tool\map_property_panel.h:37: QString external;  ///< "无" / "N 点 · X … / Y …"
+src\ant_ui\include\ant_ui\tool\map_property_panel.h:38: QString floor;     ///< "F10 · X … / Y …"、"本层无站点"
+src\ant_ui\include\ant_ui\tool\map_property_panel.h:39: QString transform; ///< "未平移（原始坐标）" / "已平移 dx … / dy …，旋转 …（仅显示）"
+src\ant_ui\include\ant_ui\tool\map_property_panel.h:40: QString verdict;   ///< "与本层地图坐标系一致"、"相距约 172.3 m；更像 F1（相距 0.0 m）"…
+src\ant_ui\include\ant_ui\ui\app_about.h:42: /** @brief 软件名称，显示在顶部主标题和「关于 …」窗口标题中。 */
+src\ant_ui\include\ant_ui\ui\log_download_dialog.h:3: * @brief 「行车日志 → 下载日志…」窗口：主动调用日志 HTTP 下载接口。
+src\ant_ui\include\ant_ui\ui\log_retention_dialog.h:3: * @brief 「行车日志 → 留存配置…」窗口：GET 当前策略 → 校验 → POST → 轮询确认。
+src\ant_ui\include\ant_ui\ui\settings_dialog.h:84: /** @brief describeEndpoint() 的文案（已含「监听 …」/「未监听」）。 */
+src\ant_ui\include\ant_ui\ui\shortcut_overview_dialog.h:3: * @brief 菜单栏「快捷键 → 快捷键一览…」：只读的快捷键清单窗口。
+src\ant_ui\include\ant_ui\ui\status_message_popup.h:37: * 只匹配保存/另存/写回车体成功的文案（例如「已保存地图压缩包：…」
+src\ant_ui\include\ant_ui\ui\status_message_popup.h:38: * 「已保存到车体 …」「已另存为：…」「已另存编辑点云图：…」），
+src\ant_ui\include\ant_ui\ui\vehicle_connection_prompt_dialog.h:47: /** @brief true = 正在连接：禁用「连接车体」并把状态行显示为「正在连接车体…」。 */
+src\ant_ui\include\ant_ui\ui\vehicle_connection_prompt_dialog.h:70: /** 调用方给的状态行原文；busy 期间显示「正在连接车体…」，结束后恢复。 */
+src\ant_ui\include\ant_ui\main_window.h:187: /** @brief 提示窗点「连接车体」：走统一连接链路并显示“正在连接车体…”。 */
+src\ant_ui\include\ant_ui\main_window.h:305: /** @brief 打开「连接IP…」对话框并建立连接。 */
+src\ant_ui\include\ant_ui\main_window.h:310: /** @brief 打开只读车体文件浏览器（查看文件…）。 */
+src\ant_ui\include\ant_ui\main_window.h:320: * 下次「导入 → 模型…」直接落在同一个车体目录。

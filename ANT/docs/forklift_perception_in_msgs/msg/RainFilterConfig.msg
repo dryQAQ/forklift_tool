@@ -1,0 +1,10 @@
+bool enabled
+bool require_intensity
+float64 weak_intensity_threshold
+float64 min_filter_range_m
+float64 max_filter_range_m
+float64 neighbor_radius_m
+uint32 min_spatial_neighbors
+float64 temporal_tolerance_m
+float64 max_removed_ratio
+uint32 max_input_points

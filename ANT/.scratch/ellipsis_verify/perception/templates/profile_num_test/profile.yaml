@@ -1,0 +1,20 @@
+# 基础套件元数据，供 Console 创建路线套件时参考。
+# 目录采用 profiles/<profile_id>_v<version>，路线映射见 runtime.yaml。
+# templates 目录供编辑参考。修改模板不会更新正在运行的套件。
+
+# 配置结构版本，与套件版本分开管理。
+schema_version: 2
+# 套件标识。复制到 profiles 时，与目录名中的标识保持一致。
+profile_id: profile_num_test
+# Console 展示名称，路线选择使用 profile_id。
+display_name: 字段评审模板
+# 套件版本，对应目录名末尾的 _v2。
+version: 2
+# 编制套件时采用的标定版本，下发快照使用当前标定版本。
+calibration_version: 1
+# 是否仅作示例。完成现场标定和评审后再调整发布状态。
+example_only: true
+# 评审状态。design_only 表示设计稿，approved 表示已批准。
+status: design_only
+# 模板用途与现场验收要求。
+description: Non-production design example; field dimensions and coverage require approval.

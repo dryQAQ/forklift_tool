@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro"
+       name="forklift_0829">
+  <xacro:arg name="param_root" default="$(env HOME)/work/PARAM"/>
+  <link name="base_link">
+    <visual name="base_visual">
+      <origin xyz="0.0 0.0 0.0"
+              rpy="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="file://$(arg param_root)/forklift_3.STL"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+    </visual>
+  </link>
+</robot>

@@ -1,0 +1,211 @@
+{
+	"BUILD_DIR" : "/home/wel/work/external_ws/src/windows_bus_gateway/build/windows_bus_gateway_core_autogen",
+	"CMAKE_BINARY_DIR" : "/home/wel/work/external_ws/src/windows_bus_gateway/build",
+	"CMAKE_CURRENT_BINARY_DIR" : "/home/wel/work/external_ws/src/windows_bus_gateway/build",
+	"CMAKE_CURRENT_SOURCE_DIR" : "/home/wel/work/external_ws/src/windows_bus_gateway",
+	"CMAKE_EXECUTABLE" : "/usr/bin/cmake",
+	"CMAKE_SOURCE_DIR" : "/home/wel/work/external_ws/src/windows_bus_gateway",
+	"HEADERS" : 
+	[
+		[
+			"/home/wel/work/external_ws/src/windows_bus_gateway/include/windows_bus_gateway/bus_paths.h",
+			"Mu",
+			"UPCAFRQCKB/moc_bus_paths.cpp"
+		],
+		[
+			"/home/wel/work/external_ws/src/windows_bus_gateway/include/windows_bus_gateway/encoder.h",
+			"Mu",
+			"UPCAFRQCKB/moc_encoder.cpp"
+		],
+		[
+			"/home/wel/work/external_ws/src/windows_bus_gateway/include/windows_bus_gateway/error_code.h",
+			"Mu",
+			"UPCAFRQCKB/moc_error_code.cpp"
+		],
+		[
+			"/home/wel/work/external_ws/src/windows_bus_gateway/include/windows_bus_gateway/file_service.h",
+			"Mu",
+			"UPCAFRQCKB/moc_file_service.cpp"
+		],
+		[
+			"/home/wel/work/external_ws/src/windows_bus_gateway/include/windows_bus_gateway/frame.h",
+			"Mu",
+			"UPCAFRQCKB/moc_frame.cpp"
+		],
+		[
+			"/home/wel/work/external_ws/src/windows_bus_gateway/include/windows_bus_gateway/generic_decoder.h",
+			"Mu",
+			"UPCAFRQCKB/moc_generic_decoder.cpp"
+		],
+		[
+			"/home/wel/work/external_ws/src/windows_bus_gateway/include/windows_bus_gateway/json_util.h",
+			"Mu",
+			"UPCAFRQCKB/moc_json_util.cpp"
+		],
+		[
+			"/home/wel/work/external_ws/src/windows_bus_gateway/include/windows_bus_gateway/keyboard_control_command.h",
+			"Mu",
+			"UPCAFRQCKB/moc_keyboard_control_command.cpp"
+		],
+		[
+			"/home/wel/work/external_ws/src/windows_bus_gateway/include/windows_bus_gateway/keyboard_control_message.h",
+			"Mu",
+			"UPCAFRQCKB/moc_keyboard_control_message.cpp"
+		],
+		[
+			"/home/wel/work/external_ws/src/windows_bus_gateway/include/windows_bus_gateway/msg_definition.h",
+			"Mu",
+			"UPCAFRQCKB/moc_msg_definition.cpp"
+		],
+		[
+			"/home/wel/work/external_ws/src/windows_bus_gateway/include/windows_bus_gateway/projection.h",
+			"Mu",
+			"UPCAFRQCKB/moc_projection.cpp"
+		],
+		[
+			"/home/wel/work/external_ws/src/windows_bus_gateway/include/windows_bus_gateway/protocol_rules.h",
+			"Mu",
+			"UPCAFRQCKB/moc_protocol_rules.cpp"
+		],
+		[
+			"/home/wel/work/external_ws/src/windows_bus_gateway/include/windows_bus_gateway/topic_registry.h",
+			"Mu",
+			"UPCAFRQCKB/moc_topic_registry.cpp"
+		],
+		[
+			"/home/wel/work/external_ws/src/windows_bus_gateway/include/windows_bus_gateway/topic_slot.h",
+			"Mu",
+			"UPCAFRQCKB/moc_topic_slot.cpp"
+		],
+		[
+			"/home/wel/work/external_ws/src/windows_bus_gateway/include/windows_bus_gateway/topic_spec.h",
+			"Mu",
+			"UPCAFRQCKB/moc_topic_spec.cpp"
+		],
+		[
+			"/home/wel/work/external_ws/src/windows_bus_gateway/include/windows_bus_gateway/topic_table.h",
+			"Mu",
+			"UPCAFRQCKB/moc_topic_table.cpp"
+		],
+		[
+			"/home/wel/work/external_ws/src/windows_bus_gateway/include/windows_bus_gateway/twist_command.h",
+			"Mu",
+			"UPCAFRQCKB/moc_twist_command.cpp"
+		]
+	],
+	"HEADER_EXTENSIONS" : [ "h", "hh", "h++", "hm", "hpp", "hxx", "in", "txx" ],
+	"INCLUDE_DIR" : "/home/wel/work/external_ws/src/windows_bus_gateway/build/windows_bus_gateway_core_autogen/include",
+	"MOC_COMPILATION_FILE" : "/home/wel/work/external_ws/src/windows_bus_gateway/build/windows_bus_gateway_core_autogen/mocs_compilation.cpp",
+	"MOC_DEFINITIONS" : 
+	[
+		"QT_CORE_LIB",
+		"QT_NO_DEBUG",
+		"ROSCONSOLE_BACKEND_LOG4CXX",
+		"ROS_BUILD_SHARED_LIBS=1",
+		"ROS_PACKAGE_NAME=\"windows_bus_gateway\""
+	],
+	"MOC_DEPEND_FILTERS" : 
+	[
+		[
+			"Q_PLUGIN_METADATA",
+			"[\n][ \t]*Q_PLUGIN_METADATA[ \t]*\\([^\\)]*FILE[ \t]*\"([^\"]+)\""
+		]
+	],
+	"MOC_INCLUDES" : 
+	[
+		"/home/wel/work/external_ws/src/windows_bus_gateway/include",
+		"/opt/ros/noetic/include",
+		"/opt/ros/noetic/include/xmlrpcpp",
+		"/usr/include/x86_64-linux-gnu/qt5",
+		"/usr/include/x86_64-linux-gnu/qt5/QtCore",
+		"/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++",
+		"/usr/include",
+		"/usr/include/c++/9",
+		"/usr/include/x86_64-linux-gnu/c++/9",
+		"/usr/include/c++/9/backward",
+		"/usr/lib/gcc/x86_64-linux-gnu/9/include",
+		"/usr/local/include",
+		"/usr/include/x86_64-linux-gnu"
+	],
+	"MOC_MACRO_NAMES" : [ "Q_OBJECT", "Q_GADGET", "Q_NAMESPACE" ],
+	"MOC_OPTIONS" : [],
+	"MOC_PATH_PREFIX" : true,
+	"MOC_PREDEFS_CMD" : 
+	[
+		"/usr/bin/c++",
+		"-dM",
+		"-E",
+		"-c",
+		"/usr/share/cmake-3.16/Modules/CMakeCXXCompilerABI.cpp"
+	],
+	"MOC_PREDEFS_FILE" : "/home/wel/work/external_ws/src/windows_bus_gateway/build/windows_bus_gateway_core_autogen/moc_predefs.h",
+	"MOC_RELAXED_MODE" : false,
+	"MOC_SKIP" : [],
+	"MULTI_CONFIG" : false,
+	"PARALLEL" : 4,
+	"PARSE_CACHE_FILE" : "/home/wel/work/external_ws/src/windows_bus_gateway/build/CMakeFiles/windows_bus_gateway_core_autogen.dir/ParseCache.txt",
+	"QT_MOC_EXECUTABLE" : "/usr/lib/qt5/bin/moc",
+	"QT_UIC_EXECUTABLE" : "",
+	"QT_VERSION_MAJOR" : 5,
+	"SETTINGS_FILE" : "/home/wel/work/external_ws/src/windows_bus_gateway/build/CMakeFiles/windows_bus_gateway_core_autogen.dir/AutogenUsed.txt",
+	"SOURCES" : 
+	[
+		[
+			"/home/wel/work/external_ws/src/windows_bus_gateway/src/bus_paths.cpp",
+			"Mu"
+		],
+		[
+			"/home/wel/work/external_ws/src/windows_bus_gateway/src/encoder.cpp",
+			"Mu"
+		],
+		[
+			"/home/wel/work/external_ws/src/windows_bus_gateway/src/file_service.cpp",
+			"Mu"
+		],
+		[
+			"/home/wel/work/external_ws/src/windows_bus_gateway/src/frame.cpp",
+			"Mu"
+		],
+		[
+			"/home/wel/work/external_ws/src/windows_bus_gateway/src/generic_decoder.cpp",
+			"Mu"
+		],
+		[
+			"/home/wel/work/external_ws/src/windows_bus_gateway/src/json_util.cpp",
+			"Mu"
+		],
+		[
+			"/home/wel/work/external_ws/src/windows_bus_gateway/src/keyboard_control_command.cpp",
+			"Mu"
+		],
+		[
+			"/home/wel/work/external_ws/src/windows_bus_gateway/src/keyboard_control_message.cpp",
+			"Mu"
+		],
+		[
+			"/home/wel/work/external_ws/src/windows_bus_gateway/src/msg_definition.cpp",
+			"Mu"
+		],
+		[
+			"/home/wel/work/external_ws/src/windows_bus_gateway/src/projection.cpp",
+			"Mu"
+		],
+		[
+			"/home/wel/work/external_ws/src/windows_bus_gateway/src/topic_registry.cpp",
+			"Mu"
+		],
+		[
+			"/home/wel/work/external_ws/src/windows_bus_gateway/src/topic_slot.cpp",
+			"Mu"
+		],
+		[
+			"/home/wel/work/external_ws/src/windows_bus_gateway/src/topic_table.cpp",
+			"Mu"
+		],
+		[
+			"/home/wel/work/external_ws/src/windows_bus_gateway/src/twist_command.cpp",
+			"Mu"
+		]
+	],
+	"VERBOSITY" : 0
+}

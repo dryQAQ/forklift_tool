@@ -1,0 +1,80 @@
+# ============================================================================
+# ant_ui / forklift_nav_deploy —— 仓库级忽略规则
+#
+# 原则：只纳入「开发时静态资产」（源码、配置模板、文档、测试、随包第三方库）；
+#       不纳入「程序运行后动态产出」（编译中间文件、发布包、日志、缓存）。
+# 说明见 docs/目录规范.md
+# ============================================================================
+
+# ---------------------------------------------------------------- 构建目录 --
+.build/
+build/
+build-*/
+Debug/
+Release/
+dist/
+out/
+# qmake 内联构建：QtCreator 没有设置 shadow build 目录时会在包根生成这两个目录。
+# 用「根锚定」写法，避免误伤源码目录 src/ant_ui/src/debug/。
+/src/ant_ui/release/
+/src/ant_ui/debug/
+# 旧工程路径：若 QtCreator 里还留着已移到 src/ant_ui 的工程，构建会在包根
+# 重建这个目录（只有 qmake 产物，没有源码）。清理后应关闭那个旧工程。
+/ant_ui/
+
+# ------------------------------------------------- qmake / moc / cmake 中间 --
+Makefile
+Makefile.*
+object_script.*
+.qmake.stash
+moc_*.cpp
+moc_*.h
+moc_predefs.h
+qrc_*.cpp
+ui_*.h
+*.pro.user
+*.pro.user.*
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+CTestCostData.txt
+Testing/
+*.ninja
+compile_commands.json
+*.rsp
+
+# ------------------------------------------------------------ 目标与可执行 --
+*.o
+*.obj
+*.exe
+*.pdb
+*.ilk
+*.res
+*.dll.a
+
+# ------------------------------------------------------------ 日志与临时文件 --
+*.log
+*.tmp
+*.err
+*.out
+qtpack-*.log
+# 例外：forklift_nav_deploy/docs 下的构建/复现日志是被文档引用的评审证据，
+# 需要随仓库保留（见 docs/README.md「审计与追溯」）。
+!forklift_nav_deploy/docs/**/*.log
+
+# ------------------------------------------------------------ 打包与发布 --
+*.zip
+*.sha256
+build-win-src/
+build-mingw/
+
+# ------------------------------------------------- 运行期数据（不进仓库） --
+appcache/
+pending-upload.json
+vehicle-save-targets/
+
+# ------------------------------------- 随包第三方二进制必须纳入版本管理 --
+!third_party/**/*.dll
+!third_party/**/*.lib
+!third_party/**/*.a

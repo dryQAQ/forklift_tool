@@ -1,0 +1,8 @@
+schema_version: 2
+profile_id: eight
+display_name: eight
+version: 2
+calibration_version: 1
+example_only: false
+status: approved
+description: Created from default_v2 console baseline.

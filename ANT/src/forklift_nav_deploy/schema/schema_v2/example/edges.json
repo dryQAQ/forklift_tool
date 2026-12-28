@@ -1,0 +1,137 @@
+{
+  "edges": [
+    {
+      "id": 0,
+      "from": "N001",
+      "to": "N002",
+      "name": "主通道1",
+      "type": ["standard"],
+      "maxSpeed": 20,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false,
+      "maxLoad": 2000,
+      "allowedVehicles": ["叉车01号", "叉车02号"]
+    },
+    {
+      "id": 1,
+      "from": "N002",
+      "to": "N003",
+      "name": "窄通道",
+      "type": ["narrow", "tight_turn"],
+      "maxSpeed": 10,
+      "direction": "ONE",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.2,
+        "right": 0.2,
+        "front": 0.8,
+        "rear": 0.2
+      },
+      "rotationAllowed": false,
+      "maxAcceleration": 0.3,
+      "maxDeceleration": 0.5,
+      "perception": {
+        "name": "narrow",
+        "disabledSensors": ["top_radar"]
+      }
+    },
+    {
+      "id": 2,
+      "from": "N003",
+      "to": "N004",
+      "name": "上坡路段",
+      "type": ["slope_up"],
+      "maxSpeed": 15,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false,
+      "maxAcceleration": 0.4,
+      "maxDeceleration": 0.6,
+      "perception": {
+        "name": "slope",
+        "disabledSensors": ["front_radar"]
+      }
+    },
+    {
+      "id": 3,
+      "from": "N004",
+      "to": "N005",
+      "name": "倒车区",
+      "type": ["reverse", "blind_spot"],
+      "maxSpeed": 8,
+      "direction": "ONE",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.5,
+        "right": 0.5,
+        "front": 1.5,
+        "rear": 0.8
+      },
+      "rotationAllowed": true,
+      "maxAcceleration": 0.2,
+      "maxDeceleration": 0.3,
+      "perception": {
+        "name": "standard",
+        "disabledSensors": []
+      }
+    },
+    {
+      "id": 4,
+      "from": "N005",
+      "to": "N006",
+      "name": "交叉路口",
+      "type": ["intersection", "wet"],
+      "maxSpeed": 12,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.4,
+        "right": 0.4,
+        "front": 1.2,
+        "rear": 0.6
+      },
+      "rotationAllowed": false,
+      "maxAcceleration": 0.4,
+      "maxDeceleration": 0.7
+    },
+    {
+      "id": 5,
+      "from": "N006",
+      "to": "N007",
+      "name": "弧形通道",
+      "type": ["standard", "tight_turn"],
+      "maxSpeed": 10,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false,
+      "maxAcceleration": 0.3,
+      "maxDeceleration": 0.5,
+      "curve": {
+        "sampleDistance": 0.2,
+        "points": [
+          {"x": 11.5, "y": 7.5, "z": 0.0},
+          {"x": 13.5, "y": 3.0, "z": 0.0}
+        ]
+      }
+    }
+  ]
+}

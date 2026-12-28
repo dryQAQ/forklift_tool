@@ -1,0 +1,9 @@
+schema_version: 1
+
+# Filtering parameters are intentionally read-only in the current UI.
+# The filtering editor will use this file in a later iteration.
+enabled: true
+voxel_leaf_size: 0.08
+max_points: 50000
+min_range: 0.2
+max_range: 80.0

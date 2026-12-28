@@ -1,0 +1,136 @@
+# RViz Configuration File
+# 用于叉车导航地图编辑器
+
+Panels:
+  - Class: rviz_common/Displays
+    Help Visible: false
+    Name: Displays
+    Property Tree Widget:
+      Expanded:
+        - /Global Options1
+      Splitter Ratio: 0.5
+    Tree Height: 500
+
+  - Class: rviz_common/Selection
+    Name: Selection
+
+  - Class: rviz_common/Tool Properties
+    Expanded:
+      - /Global Options1
+    Name: Tool Properties
+    Splitter Ratio: 0.5
+
+  - Class: rviz_common/Views
+    Expanded:
+      - /Current View1
+    Name: Views
+    Splitter Ratio: 0.5
+
+Visualization Manager:
+  Fixed Frame: map
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+      Hide Inactive Objects: false
+
+  Transformation:
+    TF Prefix: ""
+
+  Tree Root:
+
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 50.0
+      Name: Current View
+      Near Clip Distance: 0.01
+      Orbit Pitch: 0.785398
+      Orbit Yaw: 1.5708
+      Pitch: 0.785398
+      Target Frame: map
+      Value: Orbit (rviz)
+      Yaw: 1.5708
+
+  Added:
+    - Alpha: 1
+      Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: Station Markers
+      Namespaces:
+        stations: true
+      Topic:
+        Depth: 5
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /forklift_nav/station_markers
+      Value: true
+
+    - Alpha: 1
+      Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: Path Markers
+      Namespaces:
+        paths: true
+      Topic:
+        Depth: 5
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /forklift_nav/path_markers
+      Value: true
+
+    - Class: rviz_default_plugins/Grid
+      Color: 160; 160; 160
+      Enabled: true
+      Line Style:
+        Line Width: 0.03
+        Value: Lines
+      Name: Grid
+      Normal Cell Count: 0
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+      Plane: XY
+      Plane Cell Count: 100
+      Reference Frame: map
+      Value: true
+
+    - Alpha: 1
+      Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: Ruler Measure Markers
+      Namespaces:
+        ruler_line: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /forklift_nav_deploy/ruler_measure_markers
+      Value: true
+
+Global Options:
+  Fixed Frame: map
+  Name: Global Options
+  Topic Property History Policy: Keep Last
+  Transform Cache Size: 10
+  Use Fixed Frame: true
+
+Window Geometry:
+  Displays:
+    collapsed: false
+  Height: 800
+  Hide Left Dock: false
+  Hide Right Dock: false
+  QMainWindow Defaults: false
+  Selection:
+    collapsed: false
+  Tool Properties:
+    collapsed: false
+  Views:
+    collapsed: false
+  Width: 1280
+  X: 0
+  Y: 0

@@ -1,0 +1,19 @@
+schema_version: 2
+enabled: true
+base_frame: base_link
+route_work:
+  input_timeout_ms: 2000
+  vehicle_status_timeout_ms: 2000
+  source_timestamp_future_tolerance_ms: 50
+  clear_ms: 200
+  start_offset_m: -0.89999999999999991
+  stop_zone:
+    length: 1.5
+    width: 3.2000000000000015
+    height: 2
+    offset: {y: 0, z: 1.6000000000000005}
+  decel_zone:
+    length: 3.5
+    width: 0.59999999999999998
+    height: 2
+    offset: {y: 0, z: 1}

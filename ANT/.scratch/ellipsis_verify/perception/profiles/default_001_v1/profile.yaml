@@ -1,0 +1,9 @@
+schema_version: 2
+profile_id: default_001
+display_name: default001
+version: 1
+calibration_version: 1
+example_only: false
+status: approved
+description: Created from default_v2 console baseline.
+suite_kind: base

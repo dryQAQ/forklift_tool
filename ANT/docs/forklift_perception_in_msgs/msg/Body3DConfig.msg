@@ -1,0 +1,11 @@
+bool enabled
+string layout
+string hit_policy
+string boundary
+uint32 sensor_receive_timeout_ms
+uint32 source_timestamp_future_tolerance_ms
+uint32 clear_ms
+string requested_action
+bool report_failed_topics
+bool route_work_enabled
+DirectionConfig[] directions

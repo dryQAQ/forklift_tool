@@ -1,0 +1,6 @@
+---
+bool found
+ForkliftPerceptionFilterConfigSnapshot filter
+Forklift3DProtectionConfigSnapshot protection
+ForkliftTrajectoryEvaluatorConfigSnapshot evaluator
+string message

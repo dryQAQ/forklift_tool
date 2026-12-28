@@ -1,0 +1,214 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "边列表",
+  "description": "地图中所有边的定义，描述节点之间的连接关系",
+  "type": "object",
+  "required": ["edges"],
+  "additionalProperties": false,
+  "properties": {
+    "edges": {
+      "type": "array",
+      "description": "边数组",
+      "items": {
+        "$ref": "#/definitions/edge"
+      }
+    }
+  },
+  "definitions": {
+    "edge": {
+      "type": "object",
+      "description": "边定义",
+      "required": ["id", "from", "to", "type", "maxSpeed", "direction", "avoidance", "rotationAllowed"],
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "边序号（从0开始）",
+          "minimum": 0,
+          "example": 0
+        },
+        "from": {
+          "type": "string",
+          "description": "起点节点ID",
+          "example": "N001"
+        },
+        "to": {
+          "type": "string",
+          "description": "终点节点ID",
+          "example": "N002"
+        },
+        "name": {
+          "type": "string",
+          "description": "边名称",
+          "example": "主通道1"
+        },
+        "type": {
+          "type": "array",
+          "description": "边类型（可多个）",
+          "items": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "offset",
+              "charge",
+              "elevator_access",
+              "narrow",
+              "reverse",
+              "slope_up",
+              "slope_down",
+              "tight_turn",
+              "large_turn_right_only",
+              "large_turn_left_only",
+              "turn_angle_forward_reverse",
+              "intersection",
+              "blind_spot",
+              "uneven",
+              "wet"
+            ]
+          },
+          "example": ["narrow", "tight_turn"]
+        },
+        "maxSpeed": {
+          "type": "number",
+          "description": "最大速度（km/h）",
+          "minimum": 0,
+          "example": 20
+        },
+        "direction": {
+          "type": "string",
+          "description": "方向",
+          "enum": ["ONE", "BOTH"],
+          "example": "BOTH"
+        },
+        "avoidance": {
+          "type": "object",
+          "description": "避障参数",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "是否启用避障",
+              "default": true
+            },
+            "left": {
+              "type": "number",
+              "description": "左侧避障距离（米）",
+              "minimum": 0
+            },
+            "right": {
+              "type": "number",
+              "description": "右侧避障距离（米）",
+              "minimum": 0
+            },
+            "front": {
+              "type": "number",
+              "description": "前方避障距离（米）",
+              "minimum": 0
+            },
+            "rear": {
+              "type": "number",
+              "description": "后方避障距离（米）",
+              "minimum": 0
+            }
+          }
+        },
+        "rotationAllowed": {
+          "type": "boolean",
+          "description": "是否允许旋转",
+          "example": false
+        },
+        "maxAcceleration": {
+          "type": "number",
+          "description": "最大加速度（m/s²）",
+          "minimum": 0,
+          "example": 0.5
+        },
+        "maxDeceleration": {
+          "type": "number",
+          "description": "最大减速度（m/s²）",
+          "minimum": 0,
+          "example": 0.8
+        },
+        "curve": {
+          "type": "object",
+          "description": "曲线信息",
+          "$ref": "#/definitions/curve"
+        },
+        "maxLoad": {
+          "type": "number",
+          "description": "最大负载（kg）",
+          "minimum": 0,
+          "example": 2000
+        },
+        "allowedVehicles": {
+          "type": "array",
+          "description": "允许通过的车辆名称列表",
+          "items": {
+            "type": "string"
+          },
+          "example": ["叉车01号", "叉车02号"]
+        },
+        "perception": {
+          "type": "object",
+          "description": "感知参数",
+          "$ref": "#/definitions/perception"
+        }
+      }
+    },
+    "curve": {
+      "type": "object",
+      "description": "曲线定义",
+      "additionalProperties": true,
+      "properties": {
+        "sampleDistance": {
+          "type": "number",
+          "description": "曲线离散采样间距（米）",
+          "exclusiveMinimum": 0,
+          "example": 0.2
+        },
+        "points": {
+          "type": "array",
+          "description": "曲线控制点",
+          "items": {
+            "type": "object",
+            "properties": {
+              "x": {"type": "number"},
+              "y": {"type": "number"},
+              "z": {"type": "number"}
+            }
+          }
+        }
+      }
+    },
+    "perception": {
+      "type": "object",
+      "description": "感知参数定义",
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "参数名称",
+          "enum": ["standard", "narrow", "slope"],
+          "example": "standard"
+        },
+        "disabledSensors": {
+          "type": "array",
+          "description": "禁用的传感器列表",
+          "items": {
+            "type": "string",
+            "enum": [
+              "left_front_sensor",
+              "right_front_sensor",
+              "front_radar",
+              "top_radar",
+              "front_camera",
+              "left_rear_sensor",
+              "right_rear_sensor"
+            ]
+          },
+          "example": ["front_radar", "top_radar"]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+schema_version: 2
+profile_id: warehouse_low_speed
+display_name: 仓库低速模式
+version: 2
+calibration_version: 1
+status: approved
+example_only: false
+description: Non-production design example; field dimensions and coverage require approval.
+suite_kind: base

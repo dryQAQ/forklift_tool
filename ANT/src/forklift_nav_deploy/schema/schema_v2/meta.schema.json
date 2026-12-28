@@ -1,0 +1,108 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "地图元信息",
+  "description": "地图文件的元信息，包含版本、名称、坐标系等基本信息",
+  "type": "object",
+  "required": ["version", "name", "coordinateSystem", "summary"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "地图格式版本",
+      "pattern": "^\\d+\\.\\d+$",
+      "example": "1.0"
+    },
+    "name": {
+      "type": "string",
+      "description": "地图名称",
+      "example": "仓库001"
+    },
+    "map_id": {
+      "type": "string",
+      "description": "地图唯一标识",
+      "example": "0023"
+    },
+    "description": {
+      "type": "string",
+      "description": "地图描述"
+    },
+    "created": {
+      "type": "string",
+      "format": "date",
+      "description": "创建日期",
+      "example": "2024-01-15"
+    },
+    "updated": {
+      "type": "string",
+      "format": "date",
+      "description": "最后更新日期"
+    },
+    "creator": {
+      "type": "string",
+      "description": "创建者/公司",
+      "example": "某某公司"
+    },
+    "coordinateSystem": {
+      "type": "object",
+      "description": "坐标系定义",
+      "required": ["type", "unit"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "坐标系类型",
+          "enum": ["右手坐标系", "左手坐标系"],
+          "default": "右手坐标系"
+        },
+        "unit": {
+          "type": "string",
+          "description": "单位",
+          "enum": ["米", "厘米", "毫米"],
+          "default": "米"
+        },
+        "originX": {
+          "type": "number",
+          "description": "原点X坐标",
+          "default": 0
+        },
+        "originY": {
+          "type": "number",
+          "description": "原点Y坐标",
+          "default": 0
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "description": "地图统计信息",
+      "required": ["nodeCount", "edgeCount", "zoneCount", "landmarkCount"],
+      "additionalProperties": false,
+      "properties": {
+        "nodeCount": {
+          "type": "integer",
+          "description": "节点数量",
+          "minimum": 0,
+          "example": 12
+        },
+        "edgeCount": {
+          "type": "integer",
+          "description": "边数量",
+          "minimum": 0,
+          "example": 5
+        },
+        "zoneCount": {
+          "type": "integer",
+          "description": "区域数量",
+          "minimum": 0,
+          "example": 7
+        },
+        "landmarkCount": {
+          "type": "integer",
+          "description": "地标数量",
+          "minimum": 0,
+          "example": 4
+        }
+      }
+    }
+  }
+}

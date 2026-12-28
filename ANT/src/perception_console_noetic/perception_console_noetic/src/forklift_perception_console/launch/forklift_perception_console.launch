@@ -1,0 +1,28 @@
+<launch>
+  <arg name="config_root" default="$(optenv CONSOLE_CONFIG_ROOT)" />
+  <arg name="vehicle_model_path" default="$(env HOME)/work/PARAM/vehicle_model.yaml" />
+  <arg name="vehicle_model_path_resolved" value="$(eval str(arg('vehicle_model_path')) if str(arg('vehicle_model_path')).startswith('/') else find('forklift_perception_console') + '/' + str(arg('vehicle_model_path')))" />
+  <arg name="robot_model_root" default="$(eval arg('vehicle_model_path_resolved').rsplit('/', 1)[0] or '/')" />
+  <arg name="robot_model_path" default="$(arg robot_model_root)/default.urdf" />
+  <arg name="display_voxel_leaf_size" default="0.15" />
+  <arg name="display_update_hz" default="4.0" />
+  <arg name="display_max_points" default="5000" />
+  <arg name="route_waypoints_topic" default="/task/route/local/path" />
+  <arg name="vehicle_status_topic" default="/vehicle/complete_status" />
+  <arg name="vehicle_status_timeout_ms" default="2000" />
+  <arg name="admin_password" default="pass" />
+  <!-- Local URDF visuals retain their origin, rotation and scale. The dedicated
+       parameter leaves the vehicle server's /robot_description unchanged. -->
+  <param name="/robot_description_console" command="python3 '$(find forklift_perception_console)/scripts/prepare_robot_description.py' '$(arg robot_model_path)' '$(arg robot_model_root)'" />
+  <node pkg="forklift_perception_console" type="forklift_perception_console_node" name="forklift_perception_console" output="screen">
+    <param name="config_root" value="$(arg config_root)" />
+    <param name="vehicle_model_path" value="$(arg vehicle_model_path_resolved)" />
+    <param name="display_voxel_leaf_size" value="$(arg display_voxel_leaf_size)" />
+    <param name="display_update_hz" value="$(arg display_update_hz)" />
+    <param name="display_max_points" value="$(arg display_max_points)" />
+    <param name="route_waypoints_topic" value="$(arg route_waypoints_topic)" />
+    <param name="vehicle_status_topic" value="$(arg vehicle_status_topic)" />
+    <param name="vehicle_status_timeout_ms" value="$(arg vehicle_status_timeout_ms)" type="int" />
+    <param name="admin_password" value="$(arg admin_password)" />
+  </node>
+</launch>

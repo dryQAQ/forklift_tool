@@ -1,0 +1,13 @@
+MultilineSensorConfig[] sensors
+bool ground_filter_enabled
+string ground_filter_fallback
+float64 ground_seed_min_x
+float64 ground_seed_max_x
+float64 ground_seed_min_y
+float64 ground_seed_max_y
+float64 ground_seed_max_z_m
+uint32 ground_min_seed_points
+float64 ground_max_tilt_deg
+float64 ground_distance_threshold_m
+float64 ground_removal_distance_m
+uint32 ground_max_iterations

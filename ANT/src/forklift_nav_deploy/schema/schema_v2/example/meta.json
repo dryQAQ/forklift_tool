@@ -1,0 +1,21 @@
+{
+  "version": "1.0",
+  "name": "仓库001",
+  "map_id": "0023",
+  "description": "一楼仓库布局图",
+  "created": "2024-01-15",
+  "updated": "2024-01-20",
+  "creator": "某某机器人公司",
+  "coordinateSystem": {
+    "type": "右手坐标系",
+    "unit": "米",
+    "originX": 0,
+    "originY": 0
+  },
+  "summary": {
+    "nodeCount": 12,
+    "edgeCount": 5,
+    "zoneCount": 7,
+    "landmarkCount": 4
+  }
+}

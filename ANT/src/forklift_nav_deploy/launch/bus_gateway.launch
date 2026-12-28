@@ -1,0 +1,24 @@
+<launch>
+  <!--
+    车体侧数据接口网关（ROS 隔离层）。
+
+    作用：唯一直接订阅业务话题的进程，把消息转成协议 v1 JSON 帧，
+          通过 TCP 推给 ant_ui（笔记本）。GUI 不直连 ROS master。
+
+    用法：
+      roslaunch forklift_nav_deploy bus_gateway.launch
+      roslaunch forklift_nav_deploy bus_gateway.launch bus_config:=/path/to/bus.yaml
+
+    默认读取包内 config/bus.yaml（监听 0.0.0.0:9100）。
+    注意：该进程与 forklift_nav_editor 相互独立，可单独运行。
+  -->
+  <arg name="bus_config" default="" />
+  <arg name="bus_enabled" default="true" />
+  <arg name="output" default="screen" />
+
+  <node pkg="forklift_nav_deploy" type="forklift_bus_gateway" name="forklift_bus_gateway"
+        output="$(arg output)" required="false">
+    <param name="bus_enabled" value="$(arg bus_enabled)" />
+    <param name="bus_config" value="$(arg bus_config)" />
+  </node>
+</launch>

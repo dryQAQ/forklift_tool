@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.0.2)
+project(forklift_perception_business)
+find_package(catkin REQUIRED COMPONENTS message_generation std_msgs)
+add_message_files(FILES Body3DConfig.msg ConfigIdentity.msg DirectionConfig.msg FilterReadiness.msg Forklift3DProtectionConfigSnapshot.msg ForkliftPerceptionFilterConfigSnapshot.msg ForkliftTrajectoryEvaluatorConfigSnapshot.msg MultilineConfig.msg MultilineSensorConfig.msg RegionGroupConfig.msg RouteAttributeStatus.msg RouteZoneConfig.msg SafetyBox.msg SensorBinding.msg SensorConfig.msg SingleLineConfig.msg PerceptionSuiteMetadata.msg OperatingConditionStatus.msg)
+add_service_files(FILES ApplyPerceptionConfig.srv CreatePerceptionProfile.srv GetPerceptionProfile.srv GetPerceptionTemplate.srv ListPerceptionProfiles.srv ListPerceptionTemplates.srv SavePerceptionSuite.srv DeletePerceptionProfile.srv GetBaseConfig.srv)
+generate_messages(DEPENDENCIES std_msgs)
+catkin_package(INCLUDE_DIRS include CATKIN_DEPENDS message_runtime std_msgs)

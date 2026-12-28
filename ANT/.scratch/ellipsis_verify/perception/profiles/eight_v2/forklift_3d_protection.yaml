@@ -1,0 +1,18 @@
+schema_version: 2
+profile_id: eight
+version: 2
+calibration_version: 1
+status: approved
+example_only: false
+base_frame: base_link
+body_3d:
+  enabled: true
+  layout: parallel_touching
+  detection: {hit_policy: any_valid_point, boundary: inclusive, sensor_receive_timeout_ms: 2000, source_timestamp_future_tolerance_ms: 50, clear_ms: 200}
+  sensor_fault: {requested_action: STOP, report_failed_topics: true}
+  directions:
+    front: {enabled: true, sensors: {main: {enabled: true, required: true}, top: {enabled: true, required: true}, left: {enabled: true, required: true}, right: {enabled: true, required: true}}, groups: {default: {enabled: true, cloud_source: top, decel_box: {id: front_decel, center: {x: 3.0600000000000001, y: 0, z: -0.049999999999999906}, length: 2, width: 7.0099999999999989, height: 1.5, recommended_speed_kmh: 0, enabled: true}, stop_box: {id: front_stop, center: {x: 1.5820000000000001, y: 0, z: 0.75}, length: 0.5, width: 1.2, height: 1.5, enabled: true, recommended_speed_kmh: 1}}}}
+    rear: {enabled: true, sensors: {main: {enabled: true, required: true}, top: {enabled: true, required: true}}, groups: {default: {enabled: true, cloud_source: fused, decel_box: {id: rear_decel, center: {x: -1.8300000000000001, y: 0, z: 0.75}, length: 1.5, width: 1.2, height: 1.5, recommended_speed_kmh: 1, enabled: true}, stop_boxes: [{id: rear_stop, center: {x: -0.53000000000000003, y: 0.25, z: 0.75}, length: 0.20000000000000001, width: 0.20000000000000001, height: 0.20000000000000001, enabled: true, recommended_speed_kmh: 1}, {id: rear_stop2, center: {x: -0.53000000000000003, y: -0.25, z: 0.75}, length: 0.20000000000000001, width: 0.20000000000000001, height: 0.20000000000000001, enabled: true, recommended_speed_kmh: 1}]}}}
+    left: {enabled: true, sensors: {main: {enabled: true, required: true}, top: {enabled: true, required: true}, left: {enabled: true, required: true}}, groups: {default: {enabled: true, cloud_source: top, decel_box: {id: left_decel, center: {x: -0.28000000000000008, y: 0.98999999999999966, z: 0.0500000000000001}, length: 2.4999999999999996, width: 0.79999999999999971, height: 1.5, recommended_speed_kmh: 1, enabled: true}, stop_box: {id: left_stop, enabled: false, center: {x: 0.41599999999999998, y: 0.89000000000000001, z: 0.75}, length: 3, width: 0.5, height: 1.5, recommended_speed_kmh: 1}}}}
+    right: {enabled: true, sensors: {main: {enabled: true, required: true}, top: {enabled: true, required: true}, right: {enabled: true, required: true}}, groups: {default: {enabled: true, cloud_source: top, decel_box: {id: right_decel, center: {x: 0.41599999999999998, y: -1.3899999999999999, z: 0.75}, length: 3, width: 1.5, height: 1.5, recommended_speed_kmh: 1, enabled: true}, stop_box: {id: right_stop, enabled: false, center: {x: 0.41599999999999998, y: -0.89000000000000001, z: 0.75}, length: 3, width: 0.5, height: 1.5, recommended_speed_kmh: 1}}}}
+route_work: {enabled: false}

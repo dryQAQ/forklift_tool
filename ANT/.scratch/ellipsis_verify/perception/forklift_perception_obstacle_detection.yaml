@@ -1,0 +1,105 @@
+# 库位、库区及电梯轿厢占用检测。forklift_perception_obstacle_detection 独立读取本文件。
+# 节点监听本文件及标定文件。热更新成功后重新累计观测，解析失败时保留原配置。
+# 修改话题或坐标系需要重启节点。同批变更中的其他参数也会等到重启后生效。
+
+# 输入话题及 ROS 消息类型。
+topics:
+  maps: /warehouse/maps                         # warehouse_msgs/Maps，区域几何和地图节点。
+  order_goal: /task/order_goal                  # warehouse_msgs/OrderGoal，当前订单目标。
+  local_route: /task/route/local                # warehouse_msgs/NavigationRoute，局部路线与作业点。
+  order_state: /task/state/vehicle              # warehouse_msgs/OrderState，订单状态与终态判断。
+  zone_order: /task/zone_order/planner          # warehouse_msgs/ZoneOrder，库区任务及候选成员。
+  vehicle: /vehicle/complete_status             # autoware_msgs/VehicleStatus，车辆作业状态。
+  execution: /lqr_internal/execution_status     # warehouse_msgs/LqrExecutionStatus，路径执行进度。
+  local_path: /task/route/local/path            # nav_msgs/Path，库区候选与路径匹配。
+  elevator_cmd: /elevator_cmd                   # autoware_msgs/ElevatorCmd，呼梯命令。
+
+  # 四路独立的 sensor_msgs/PointCloud2，已按外参变换到车体系，话题名不可重复。
+  top: /forklift_perception/debug/top/calibration        # 顶部雷达。
+  main: /forklift_perception/debug/main/calibration      # 主雷达。
+  bleft: /forklift_perception/debug/bleft/calibration    # 左后雷达。
+  bright: /forklift_perception/debug/bright/calibration  # 右后雷达。
+
+  # 输出话题。
+  detection_result: /forklift_perception/obstacle_detection/detection_result  # warehouse_msgs/Detection，区域检测结果。
+  markers: /forklift_perception/obstacle_detection/markers  # visualization_msgs/MarkerArray，RViz 可视化。
+
+frames:
+  map: map         # 地图坐标系，用于定位检测区域。
+  base: base_link  # 车体坐标系，应与标定点云一致。
+calibration:
+  # 相对路径以本文件所在目录为基准。启动时显式指定的标定路径优先。
+  # 射线覆盖计算需要有效的雷达原点。缺少标定时仍可检测占用，不能据此确认空闲。
+  file: calibration/sensors.yaml
+
+# 时间参数单位均为秒。接收超时按墙钟计算，消息源时间戳按 ROS 时间检查。
+timing:
+  cloud_timeout_sec: 0.20          # 点云接收超时，[0.001, 60]。
+  cloud_source_max_age_sec: 0.35   # 点云源时间戳允许的最大数据年龄，[0.001, 60]。
+  cloud_sync_sec: 0.08             # 确认空闲时各路点云源时间戳的最大跨度，[0, 60]。
+  future_tolerance_sec: 0.05       # 源时间戳允许领先当前时间的上限，[0, 60]。
+  tf_timeout_sec: 0.03             # 等待 TF 坐标变换的超时，[0, 1]。
+  context_timeout_sec: 1.0         # 车辆状态、局部路线及路径的有效时长，[0.001, 120]。
+  execution_timeout_sec: 3.0       # 路径执行状态的有效时长，[0.001, 120]。
+  watchdog_period_sec: 0.02        # 状态检查与点云处理定时器周期，[0.001, 1]。
+  reload_debounce_sec: 0.15        # 最后一次文件变动后等待多久再重载，[0, 10]。
+
+# 台架和录包初值，需结合现场数据标定。点数、帧数均为 1～1000000 的整数。
+detection:
+  # 相对车头或车尾轴线的最大观测偏角（度），范围 [1, 90]。超出时不累计观测。
+  view_max_angle_deg: 80.0
+  occupied_min_points: 4      # 单帧命中所需的最少点数，主体区和入口区分别统计。
+  occupied_frames: 2          # 确认占用所需的连续命中帧数。
+  empty_frames: 3             # 确认空闲所需的连续有效空闲观测帧数。
+  coverage_cell_m: 0.25       # 射线覆盖网格尺寸（m），[0.001, 50]。
+  min_coverage_fraction: 0.85 # 最低覆盖比例，[1e-9, 1]，0.85 表示 85%。
+  ray_exit_clearance_m: 0.06  # 射线穿出区域后的余量（m），[0, 50]，须小于最大量程。
+  ray_max_range_m: 12.0       # 计算覆盖时使用的射线最大量程（m），[0.001, 500]。
+  # 关闭时无命中也不能确认空闲。开启后还要求区域允许、点云有效同步且覆盖率达标。
+  enable_empty: false
+
+slot:
+  # 去卸货时，距前置点不超过此值才开启新目标的预检窗口（m），[0, 100]。
+  unload_approach_distance_m: 3.5
+  # 从库位入口面向外延伸的距离（m），[0, 50]。0 表示不增加入口区域。
+  entry_extension_m: 1.0
+
+zone:
+  max_distance_m: 10.0         # 库区成员候选距离上限（m），[0.001, 500]。
+  # 库区视角上限（度），[0, 180]。实际取本值和 detection.view_max_angle_deg 中的较小值。
+  max_view_angle_deg: 100.0
+  candidates_per_frame: 8      # 每帧最多处理的候选数，整数 1～1000000。
+  path_match_distance_m: 1.5   # 车辆与路径匹配及候选排序的距离阈值（m），[0, 100]。
+  # 根据订单状态字符串区分成功与失败终态。两个列表都须非空，且不能有相同项。
+  success_states: [FINISHED, ORDER_FINISHED]
+  failure_states: [FAILED, ORDER_FAILED, CANCELLED, CANCELED, ORDER_CANCELLED, ORDER_CANCELED]
+
+elevator:
+  trigger_mode: continuous_call  # 当前仅支持持续呼梯模式。
+  call_command_type: 3           # 梯控协议中的呼梯命令编号，整数 0～255。
+  call_timeout_sec: 1.2          # 呼梯命令有效时长（秒），[0.001, 120]。
+  hall_radius_m: 2.5             # 厅外点附近的判定半径（m），[0.001, 100]。
+
+  # 相对路线轿厢点位姿的默认检测框（m）。六个边界须同时给出，每轴 min < max。
+  x_min: -1.0
+  x_max: 1.0
+  y_min: -1.0
+  y_max: 1.0
+  z_min: 0.0
+  z_max: 1.0
+  # 车辆与轿厢框朝厅外一侧边界的最小间距（m），[0, 10]。不足时取消本次呼梯观测。
+  entry_clearance_m: 1.0
+
+  # 按设备、源楼层和厅外节点联合匹配入口标定。重复的组合无法选出唯一标定。
+  # 以下仅演示格式。使用时以实测值替换示例，并用整个列表替换末行的空列表。
+  # entry_profiles:
+  #   - device_id: 'elevator_01'  # 设备标识。
+  #     source_floor: 1           # 呼梯所在楼层，整数。
+  #     hall_node_id: 'hall_01'   # 厅外地图节点标识。
+  #     entry_face: '-x'          # 轿厢局部入口面，可选 '+x'、'-x'、'+y'、'-y'。
+  #     door_center_y_m: 0.0      # 入口对齐后的门中心横向坐标（m），[-50, 50]。
+  #     door_center_z_m: 1.0      # 门中心高度（m），[-50, 50]。
+  #     door_width_m: 1.2         # 门宽（m），[0.001, 50]。
+  #     door_height_m: 2.0        # 门高（m），[0.001, 50]。
+  #     extension_m: 0.5          # 入口向外延伸长度（m），[0, 50]。
+  entry_profiles: []

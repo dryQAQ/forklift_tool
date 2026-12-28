@@ -1,0 +1,12 @@
+schema_version: 2
+profile_id: special_unloading
+display_name: 卸货防护（预留）
+version: 2
+calibration_version: 1
+example_only: false
+status: approved
+suite_kind: unloading
+condition:
+  enabled: false
+  affected_directions:
+  - rear

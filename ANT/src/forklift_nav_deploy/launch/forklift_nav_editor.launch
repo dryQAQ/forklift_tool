@@ -1,0 +1,47 @@
+<launch>
+    <arg name="map_dir" default="$(env HOME)/work/MAPS/load" />
+    <arg name="pointcloud_dir" default="$(env HOME)/work/MAPS/pointcloud_map" />
+    <!-- <arg name="map_dir" default="/home/autoware/work/MAPS(json)/load" />
+    <arg name="pointcloud_dir" default="/home/ant/lrt/cursor_pro/forklift_nav_deploy_ws/src/forklift_nav_deploy/maps/pointcloud_map" /> -->
+    <arg name="max_backup_count" default="10" />
+    <arg name="enable_log_print" default="true" />
+    <!-- 点云降采样比例: 1表示不降采样, 2表示每隔1个点保留1个点（减半）, 4表示每隔3个点保留1个点（75%减少）等 -->
+    <arg name="pointcloud_decimation" default="5" />
+    <arg name="external_pointcloud_topic" default="/points_map" />
+    <arg name="imported_pointcloud_topic" default="/points_map_deploy_downsampled" />
+    <arg name="pointcloud_display_mode" default="auto" />
+    <arg name="json_marker_render_mode" default="batched" />
+    <arg name="rviz_render_mode" default="adaptive" />
+    <arg name="rviz_idle_timeout_ms" default="250" />
+    <!-- 声光输出按灯光型号分文件：signal_outputs_light_strip.yaml（0-16）或 signal_outputs_ruibote.yaml（1-6）。 -->
+    <arg name="signal_outputs_file" default="$(env HOME)/work/workspace/config/sensor/signal_outputs_light_strip.yaml" />
+    <arg name="state_constraints_file" default="$(env HOME)/work/workspace/config/sensor/legacy_state_constraints.yaml" />
+    <!-- 生产环境默认车体模型：读取 GlobalParam.yaml 的 GLOBAL.vehicle.id，使用同级目录的 xx.STL。
+         vehicle_model_file 非空时直接指定模型文件（优先级最高）。 -->
+    <arg name="vehicle_model_config" default="$(env HOME)/work/PARAM/GlobalParam.yaml" />
+    <arg name="vehicle_model_file" default="" />
+
+    <!-- 启动节点 -->
+    <node pkg="forklift_nav_deploy" type="forklift_nav_editor" name="forklift_nav_deploy"
+          output="screen">
+        <!-- Keep the GUI usable when roslaunch is invoked without shell exports. -->
+        <env name="QT_IM_MODULE" value="ibus" />
+        <env name="XMODIFIERS" value="@im=ibus" />
+        <env name="LANG" value="zh_CN.UTF-8" />
+        <param name="map_dir" value="$(arg map_dir)" />
+        <param name="pointcloud_dir" value="$(arg pointcloud_dir)" />
+        <param name="max_backup_count" value="$(arg max_backup_count)" />
+        <param name="enable_log_print" value="$(arg enable_log_print)" />
+        <param name="pointcloud_decimation" value="$(arg pointcloud_decimation)" />
+        <param name="external_pointcloud_topic" value="$(arg external_pointcloud_topic)" />
+        <param name="imported_pointcloud_topic" value="$(arg imported_pointcloud_topic)" />
+        <param name="pointcloud_display_mode" value="$(arg pointcloud_display_mode)" />
+        <param name="json_marker_render_mode" value="$(arg json_marker_render_mode)" />
+        <param name="rviz_render_mode" value="$(arg rviz_render_mode)" />
+        <param name="rviz_idle_timeout_ms" value="$(arg rviz_idle_timeout_ms)" />
+        <param name="signal_outputs_file" value="$(arg signal_outputs_file)" />
+        <param name="state_constraints_file" value="$(arg state_constraints_file)" />
+        <param name="vehicle_model_config" value="$(arg vehicle_model_config)" />
+        <param name="vehicle_model_file" value="$(arg vehicle_model_file)" />
+    </node>
+</launch>

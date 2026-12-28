@@ -1,0 +1,25 @@
+vehicle_model:
+  vehicle_id: "forklift-01"           # 车辆ID，与 perception.yaml 的 vehicle_id 对应
+  model_name: "fork_agv"            # 车型名称
+  model_version: "1.0.0"            # 模型版本
+
+  length: 1.692                       # 车体总长，单位：米
+  width: 0.98                        # 车体总宽，单位：米
+  height: 2.0                       # 车体总高，单位：米
+  wheelbase: 1.2                    # 轴距，单位：米
+  track_width: 0.7                  # 轮距，单位：米
+  front_overhang: 1.362               # 前悬长度，单位：米
+  rear_overhang: 0.33                # 后悬长度，单位：米
+  ground_clearance: 0.05            # 最小离地间隙，单位：米
+
+  fork_length: 1.22                  # 叉臂长度，单位：米
+  fork_width: 0.12                  # 单根叉臂宽度，单位：米
+  fork_spacing: 0.55                # 两根叉臂中心距，单位：米
+  fork_thickness: 0.05              # 叉臂厚度，单位：米
+  fork_min_height: 0.08             # 叉臂最低高度，单位：米
+  fork_max_height: 1.8               # 叉臂最高高度，单位：米
+
+  lifted_control_offset:            # 抬升时控制中心相对base_link的偏移
+    x: 0.2                          # x方向偏移，车头为正，单位：米
+    y: 0.0                          # y方向偏移，左侧为正，单位：米
+    z: 0.0                          # z方向偏移，向上为正，单位：米

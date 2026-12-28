@@ -1,0 +1,221 @@
+# 车体防护模板。Business 合成后下发给 forklift_3d_protection。
+# 自转只追加所选方向的防护组，取货接近替换所选方向。
+# 本文件的状态标记仅针对本文件，示例框体尺寸仍需按实际车辆核验。
+# templates 目录供编辑参考。修改模板不会更新正在运行的套件。
+
+# 配置结构版本，与套件版本分开管理。
+schema_version: 2
+# 套件标识。复制到 profiles 时，与目录名中的标识保持一致。
+profile_id: profile_num_test
+# 套件版本，对应目录名末尾的 _v2。
+version: 2
+# 编制套件时采用的标定版本，下发快照使用当前标定版本。
+calibration_version: 1
+# 评审状态。design_only 表示设计稿，approved 表示已批准。
+status: approved
+# 是否仅作示例。完成现场标定和评审后再调整发布状态。
+example_only: false
+# 车体坐标系，需与传感器标定一致。
+base_frame: base_link
+
+# 车体三维防护。各方向可独立启用，组内指定用于判定的点云。
+body_3d:
+  enabled: true
+  # 停车框与减速框的布局标识。框位置及尺寸由各方向的配置给出。
+  layout: parallel_touching
+  # 命中和解除判定。以下时间单位均为 ms。
+  detection:
+    # 任一有效点落入框内即命中。
+    hit_policy: any_valid_point
+    # inclusive 表示落在边界上的点也算命中。
+    boundary: inclusive
+    # 传感器数据接收超时，取值 1～10000。
+    sensor_receive_timeout_ms: 2000
+    # 允许源时间戳领先当前 ROS 时间的最大毫秒数。
+    source_timestamp_future_tolerance_ms: 50
+    # 解除障碍状态前需持续满足清除条件的时间，单位 ms。
+    clear_ms: 200
+  # 传感器故障处理。
+  sensor_fault:
+    # 故障时请求的动作，STOP 表示停车。
+    requested_action: STOP
+    # 是否在故障信息中报告异常话题。
+    report_failed_topics: true
+  # 车体系中 X 正向为前，Y 正向为左，Z 正向为上。四个方向的字段含义相同。
+  directions:
+
+    # 车前方，沿 X 正向布置。
+    front:
+      enabled: true
+      # 方向依赖的雷达。enabled 启用绑定，required 标记该方向所需的雷达。
+      sensors:
+        main:
+          enabled: true
+          required: true
+        top:
+          enabled: true
+          required: true
+        left:
+          enabled: true
+          required: true
+        right:
+          enabled: true
+          required: true
+      # 按组设置点云来源与防护框。default 为组标识，rotation__ 前缀留给自转追加组。
+      groups:
+        default:
+          enabled: true
+          # fused 使用融合点云，也可指定提供有效输出的单路雷达 ID。
+          cloud_source: fused
+          # 减速框。中心及尺寸单位为 m，长、宽、高分别沿 X、Y、Z 轴，尺寸须为正。
+          decel_box:
+            id: front_decel
+            center:
+              x: 3.0
+              y: 0.0
+              z: 0.75
+            length: 2.0
+            width: 1.2
+            height: 1.5
+            # 命中减速框时的建议速度，单位 km/h。
+            recommended_speed_kmh: 1.0
+          # 停车框。中心和尺寸与减速框使用相同坐标系和单位。
+          stop_box:
+            id: front_stop
+            center:
+              x: 1.5
+              y: 0.0
+              z: 0.75
+            length: 1.0
+            width: 1.2
+            height: 1.5
+
+    # 车后方，沿 X 负向布置。
+    rear:
+      enabled: true
+      # 方向依赖的雷达。enabled 启用绑定，required 标记该方向所需的雷达。
+      sensors:
+        main:
+          enabled: true
+          required: true
+        top:
+          enabled: true
+          required: true
+      # 按组设置点云来源与防护框。default 为组标识，rotation__ 前缀留给自转追加组。
+      groups:
+        default:
+          enabled: true
+          # fused 使用融合点云，也可指定提供有效输出的单路雷达 ID。
+          cloud_source: fused
+          # 减速框。中心及尺寸单位为 m，长、宽、高分别沿 X、Y、Z 轴，尺寸须为正。
+          decel_box:
+            id: rear_decel
+            center:
+              x: -3.0
+              y: 0.0
+              z: 0.75
+            length: 2.0
+            width: 1.2
+            height: 1.5
+            # 命中减速框时的建议速度，单位 km/h。
+            recommended_speed_kmh: 1.0
+          # 停车框。中心和尺寸与减速框使用相同坐标系和单位。
+          stop_box:
+            id: rear_stop
+            center:
+              x: -1.5
+              y: 0.0
+              z: 0.75
+            length: 1.0
+            width: 1.2
+            height: 1.5
+
+    # 车体左侧，沿 Y 正向布置。
+    left:
+      enabled: true
+      # 方向依赖的雷达。enabled 启用绑定，required 标记该方向所需的雷达。
+      sensors:
+        main:
+          enabled: true
+          required: true
+        top:
+          enabled: true
+          required: true
+        left:
+          enabled: true
+          required: true
+      # 按组设置点云来源与防护框。default 为组标识，rotation__ 前缀留给自转追加组。
+      groups:
+        default:
+          enabled: true
+          # fused 使用融合点云，也可指定提供有效输出的单路雷达 ID。
+          cloud_source: fused
+          # 减速框。中心及尺寸单位为 m，长、宽、高分别沿 X、Y、Z 轴，尺寸须为正。
+          decel_box:
+            id: left_decel
+            center:
+              x: 0.0
+              y: 3.0
+              z: 0.75
+            length: 1.2
+            width: 2.0
+            height: 1.5
+            # 命中减速框时的建议速度，单位 km/h。
+            recommended_speed_kmh: 1.0
+          # 停车框。中心和尺寸与减速框使用相同坐标系和单位。
+          stop_box:
+            id: left_stop
+            center:
+              x: 0.0
+              y: 1.5
+              z: 0.75
+            length: 1.2
+            width: 1.0
+            height: 1.5
+
+    # 车体右侧，沿 Y 负向布置。
+    right:
+      enabled: true
+      # 方向依赖的雷达。enabled 启用绑定，required 标记该方向所需的雷达。
+      sensors:
+        main:
+          enabled: true
+          required: true
+        top:
+          enabled: true
+          required: true
+        right:
+          enabled: true
+          required: true
+      # 按组设置点云来源与防护框。default 为组标识，rotation__ 前缀留给自转追加组。
+      groups:
+        default:
+          enabled: true
+          # fused 使用融合点云，也可指定提供有效输出的单路雷达 ID。
+          cloud_source: fused
+          # 减速框。中心及尺寸单位为 m，长、宽、高分别沿 X、Y、Z 轴，尺寸须为正。
+          decel_box:
+            id: right_decel
+            center:
+              x: 0.0
+              y: -3.0
+              z: 0.75
+            length: 1.2
+            width: 2.0
+            height: 1.5
+            # 命中减速框时的建议速度，单位 km/h。
+            recommended_speed_kmh: 1.0
+          # 停车框。中心和尺寸与减速框使用相同坐标系和单位。
+          stop_box:
+            id: right_stop
+            center:
+              x: 0.0
+              y: -1.5
+              z: 0.75
+            length: 1.2
+            width: 1.0
+            height: 1.5
+
+# 车体防护中保持关闭，路线避障由 op_trajectory_evaluator_v2 单独处理。
+route_work:
+  enabled: false

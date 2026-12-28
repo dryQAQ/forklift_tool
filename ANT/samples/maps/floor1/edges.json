@@ -1,0 +1,42 @@
+{
+    "edges": [
+        {
+            "avoidance": {
+                "enabled": true,
+                "front": 1,
+                "left": 0.3,
+                "rear": 0.5,
+                "right": 0.3
+            },
+            "direction": "BOTH",
+            "from": "N001",
+            "id": 0,
+            "maxSpeed": 6.5,
+            "name": "111",
+            "rotationAllowed": true,
+            "to": "N002",
+            "type": [
+                "standard"
+            ]
+        },
+        {
+            "avoidance": {
+                "enabled": true,
+                "front": 1,
+                "left": 0.3,
+                "rear": 0.5,
+                "right": 0.3
+            },
+            "direction": "BOTH",
+            "from": "N001",
+            "id": 1,
+            "maxSpeed": 6.5,
+            "name": "",
+            "rotationAllowed": true,
+            "to": "N003",
+            "type": [
+                "standard"
+            ]
+        }
+    ]
+}

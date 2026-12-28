@@ -1,0 +1,28 @@
+schema_version: 2
+profile_id: five
+version: 2
+calibration_version: 1
+# Manual promotion after calibration and field validation:
+status: approved
+example_only: false
+# status: design_only
+# example_only: true
+base_frame: base_link
+common: {receive_timeout_ms: 2000, preserve_source_stamp: true}
+fusion: {topic: /forklift_perception/points_fused, rate_hz: 10.0, freshness_timeout_ms: 2000}
+multiline:
+  height_clip: {enabled: true, min_m: -3.0, max_m: 3.0}
+  # Disabled to preserve the previous two_v2 behavior until coverage is approved.
+  range_clip: {enabled: true, min_x: -2.0, max_x: 6.0, min_y: -3.0, max_y: 3.0}
+  ground_filter:
+    enabled: true
+    fallback: retain_ground_stage_input
+    seed_roi: {min_x: -2.0, max_x: 2.0, min_y: -2.0, max_y: 2.0, seed_max_z_m: 0.3}
+    min_seed_points: 3
+    max_tilt_deg: 15.0
+    distance_threshold_m: 0.05
+    removal_distance_m: 0.10
+    max_iterations: 50
+  main: {enabled: true, fusion_enabled: true, voxel_leaf_m: 0.10, minimum_points_per_voxel: 1}
+  top: {enabled: true, fusion_enabled: true, voxel_leaf_m: 0.10, minimum_points_per_voxel: 1}
+single_line: {left: {enabled: true, fusion_enabled: true}, right: {enabled: true, fusion_enabled: true}, bleft: {enabled: true, fusion_enabled: true}, bright: {enabled: true, fusion_enabled: true}}

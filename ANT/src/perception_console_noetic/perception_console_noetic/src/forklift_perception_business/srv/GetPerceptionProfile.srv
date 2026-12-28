@@ -1,0 +1,9 @@
+string profile_id
+uint32 version
+---
+bool found
+ForkliftPerceptionFilterConfigSnapshot filter
+Forklift3DProtectionConfigSnapshot protection
+ForkliftTrajectoryEvaluatorConfigSnapshot evaluator
+PerceptionSuiteMetadata metadata
+string message

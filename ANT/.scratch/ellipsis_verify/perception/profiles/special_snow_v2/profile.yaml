@@ -1,0 +1,8 @@
+schema_version: 2
+profile_id: special_snow
+version: 2
+calibration_version: 1
+display_name: 雪天过滤
+suite_kind: snow
+status: approved
+example_only: false

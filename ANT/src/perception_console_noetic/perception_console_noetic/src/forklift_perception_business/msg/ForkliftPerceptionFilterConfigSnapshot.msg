@@ -1,0 +1,13 @@
+std_msgs/Header header
+ConfigIdentity identity
+uint64 config_revision
+string base_frame
+uint32 sensor_receive_timeout_ms
+uint32 source_timestamp_future_tolerance_ms
+bool preserve_source_stamp
+string fusion_topic
+float64 fusion_rate_hz
+uint32 fusion_freshness_timeout_ms
+SensorConfig[] sensors
+MultilineConfig multiline
+SingleLineConfig[] single_line

@@ -1,0 +1,9 @@
+{
+  // 协议调试台专用：全收车体所有上行话题（工作配置默认是 list）。
+  // 用法：ant_ui.exe --topics-config topics.all.json
+  "topics": {
+    "version": 1,
+    "mode": "all",
+    "topics": []
+  }
+}

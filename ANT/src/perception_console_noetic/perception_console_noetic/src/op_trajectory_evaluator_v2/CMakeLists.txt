@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.0.2)
+project(op_trajectory_evaluator_v2)
+find_package(catkin REQUIRED COMPONENTS message_generation forklift_perception_business std_msgs)
+add_message_files(FILES TrajectoryAvoidanceStatus.msg)
+generate_messages(DEPENDENCIES forklift_perception_business std_msgs)
+catkin_package(CATKIN_DEPENDS message_runtime forklift_perception_business std_msgs)

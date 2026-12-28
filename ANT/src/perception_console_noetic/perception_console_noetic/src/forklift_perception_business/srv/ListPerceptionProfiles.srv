@@ -1,0 +1,5 @@
+---
+string[] profile_ids
+uint32[] versions
+string[] display_names
+string[] suite_kinds

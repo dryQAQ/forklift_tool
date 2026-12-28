@@ -1,0 +1,35 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# cmd.exe：CRLF 是硬要求（scripts/QtPack.bat 内嵌 PowerShell）
+[*.{bat,cmd,ps1}]
+end_of_line = crlf
+
+# Markdown 里的行尾空格可能是刻意换行
+[*.md]
+trim_trailing_whitespace = false
+
+# C++：本项目统一 2 空格缩进（见 docs/目录规范.md）
+[*.{cpp,h,hpp,c}]
+indent_style = space
+indent_size = 2
+
+[*.{json,yaml,yml}]
+indent_style = space
+indent_size = 2
+
+[*.{pro,pri}]
+indent_style = space
+indent_size = 4
+
+[CMakeLists.txt]
+indent_style = space
+indent_size = 2
+
+[Makefile*]
+indent_style = tab

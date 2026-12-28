@@ -1,0 +1,9 @@
+file(REMOVE_RECURSE
+  "CMakeFiles/windows_bus_gateway_autogen"
+  "windows_bus_gateway_autogen/mocs_compilation.cpp"
+)
+
+# Per-language clean rules from dependency scanning.
+foreach(lang )
+  include(CMakeFiles/windows_bus_gateway_autogen.dir/cmake_clean_${lang}.cmake OPTIONAL)
+endforeach()

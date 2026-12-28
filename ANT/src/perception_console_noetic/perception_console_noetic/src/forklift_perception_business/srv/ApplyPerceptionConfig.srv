@@ -1,0 +1,9 @@
+string request_id
+uint64 base_revision
+ForkliftPerceptionFilterConfigSnapshot filter
+Forklift3DProtectionConfigSnapshot protection
+ForkliftTrajectoryEvaluatorConfigSnapshot evaluator
+---
+bool accepted
+uint64 config_revision
+string message

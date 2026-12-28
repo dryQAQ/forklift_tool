@@ -1,0 +1,48 @@
+schema_version: 2
+profile_id: special_rotation
+version: 2
+calibration_version: 1
+body_3d:
+  directions:
+    rear:
+      enabled: false
+      reference_point:
+        mode: custom
+        x: -0.33
+        y: 0.0
+        z: 1.0
+      sensors:
+        main:
+          enabled: true
+          required: true
+        top:
+          enabled: true
+          required: true
+      groups:
+        rear_left_fork:
+          enabled: false
+          cloud_source: bleft
+          decel_box:
+            id: rear_decel
+            center:
+              x: -3.0
+              y: 0.0
+              z: 0.75
+            length: 2.0
+            width: 1.2
+            height: 1.5
+            recommended_speed_kmh: 1.0
+          stop_box:
+            id: rear_stop
+            center:
+              x: -1.5
+              y: 0.0
+              z: 0.75
+            length: 1.0
+            width: 1.2
+            height: 1.5
+        rear_right_fork:
+          enabled: false
+          cloud_source: bright
+          decel_boxes: []
+          stop_boxes: []

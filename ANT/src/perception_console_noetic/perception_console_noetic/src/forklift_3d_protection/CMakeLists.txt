@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.0.2)
+project(forklift_3d_protection)
+find_package(catkin REQUIRED COMPONENTS message_generation forklift_perception_business std_msgs)
+add_message_files(FILES RegionFeedback.msg SafetyFeedback.msg SafetyStatus.msg SensorFeedback.msg)
+generate_messages(DEPENDENCIES forklift_perception_business std_msgs)
+catkin_package(INCLUDE_DIRS include CATKIN_DEPENDS message_runtime forklift_perception_business std_msgs)

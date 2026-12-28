@@ -1,0 +1,30 @@
+schema_version: 2
+version: 1
+# status: draft_not_production
+status: approved
+base_frame: base_link
+sensors:
+  main: {kind: multiline_3d, enabled: true, topic: /points_16, frame: velodyne}
+  top: {kind: multiline_3d, enabled: true, topic: /points_mid, frame: velodyne_mid}
+  left: {kind: single_line, enabled: false, topic: /scan_left, frame: laser_left}
+  right: {kind: single_line, enabled: false, topic: /scan_right, frame: laser_right}
+  bleft: {kind: single_line, enabled: false, topic: /scan_bleft, frame: laser_bleft}
+  bright: {kind: single_line, enabled: false, topic: /scan_bright, frame: laser_bright}
+# Translation and rotation are intentionally placeholders and must be completed by calibration.
+
+extrinsics:
+  main: {translation: {x: 1.0109, y: -0.004, z: 1.95}, rotation_rpy: {roll: 0.0, pitch: 0.0, yaw: 0.0}}
+  top: {translation: {x: 1.185270, y: -0.003017, z: 1.66}, rotation_rpy: {roll: -0.004469, pitch: 2.967381, yaw: 3.126287}}
+  left: {translation: {x: 1.22, y: 0.40, z: 0.50}, rotation_rpy: {roll: 3.141593, pitch: 0.0, yaw: -2.08}}
+  right: {translation: {x: 1.21, y: -0.40, z: 0.50}, rotation_rpy: {roll: 3.141593, pitch: 0.0, yaw: 2.17}}
+  bleft: {translation: {x: -0.20, y: 0.360, z: 0.50}, rotation_rpy: {roll: 3.141593, pitch: 0.0, yaw: 3.141593}}
+  bright: {translation: {x: -0.20, y: -0.240, z: 0.50}, rotation_rpy: {roll: 3.141593, pitch: 0.0, yaw: 3.141593}}
+
+# extrinsics:
+#   main: {translation: {x: 1.0109, y: -0.004, z: 1.95}, rotation_rpy: {roll: 0.0, pitch: 0.0, yaw: 0.0}}
+#   top: {translation: {x: 1.185270, y: -0.003017, z: 1.66}, rotation_rpy: {roll: -0.004469, pitch: 2.967381, yaw: 3.126287}}
+#   left: {translation: {x: 1.22, y: 0.40, z: 0.50}, rotation_rpy: {roll: 3.141593, pitch: 0.0, yaw: -2.08}}
+#   right: {translation: {x: 1.21, y: -0.40, z: 0.50}, rotation_rpy: {roll: 3.141593, pitch: 0.0, yaw: 2.17}}
+#   bleft: {translation: {x: -0.20, y: 0.360, z: 0.50}, rotation_rpy: {roll: 3.141593, pitch: 0.0, yaw: 3.141593}}
+#   bright: {translation: {x: -0.20, y: -0.240, z: 0.50}, rotation_rpy: {roll: 3.141593, pitch: 0.0, yaw: 3.141593}}
+

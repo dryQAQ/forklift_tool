@@ -1,0 +1,155 @@
+﻿
+> src\ant_ui\src\tool\json_editor_page.cpp:4388:void JsonEditorPage::refreshVehiclePerceptionProfiles(bool force)
+  src\ant_ui\src\tool\json_editor_page.cpp:4389:{
+  src\ant_ui\src\tool\json_editor_page.cpp:4390:  if (!vehicleLinked_ || vehicleFs_ == nullptr || editor_ == nullptr)
+  src\ant_ui\src\tool\json_editor_page.cpp:4391:  {
+  src\ant_ui\src\tool\json_editor_page.cpp:4392:    return;
+  src\ant_ui\src\tool\json_editor_page.cpp:4393:  }
+  src\ant_ui\src\tool\json_editor_page.cpp:4394:  if (vehiclePerceptionProfileInFlight_)
+  src\ant_ui\src\tool\json_editor_page.cpp:4395:  {
+  src\ant_ui\src\tool\json_editor_page.cpp:4396:    return;
+  src\ant_ui\src\tool\json_editor_page.cpp:4397:  }
+  src\ant_ui\src\tool\json_editor_page.cpp:4398:  // pong 每秒都会来；非强制时每链路只尝试一次，避免重复请求。
+  src\ant_ui\src\tool\json_editor_page.cpp:4399:  if (!force && (vehiclePerceptionProfileAttempted_ || vehiclePerceptionProfileLoaded_))
+  src\ant_ui\src\tool\json_editor_page.cpp:4400:  {
+  src\ant_ui\src\tool\json_editor_page.cpp:4401:    return;
+  src\ant_ui\src\tool\json_editor_page.cpp:4402:  }
+  src\ant_ui\src\tool\json_editor_page.cpp:4403:  auto* editor = editorWidget();
+  src\ant_ui\src\tool\json_editor_page.cpp:4404:  if (editor == nullptr)
+  src\ant_ui\src\tool\json_editor_page.cpp:4405:  {
+  src\ant_ui\src\tool\json_editor_page.cpp:4406:    return;
+  src\ant_ui\src\tool\json_editor_page.cpp:4407:  }
+  src\ant_ui\src\tool\json_editor_page.cpp:4408:
+  src\ant_ui\src\tool\json_editor_page.cpp:4409:  const QString configuredPath =
+  src\ant_ui\src\tool\json_editor_page.cpp:4410:      view::ConfigStore::value(QStringLiteral("perception_profile_vehicle_path"));
+  src\ant_ui\src\tool\json_editor_page.cpp:4411:  const ant_ui::tool::VehiclePerceptionConfigPlan plan =
+  src\ant_ui\src\tool\json_editor_page.cpp:4412:      ant_ui::tool::planVehiclePerceptionConfig(vehiclePerceptionConfigPath_, configuredPath,
+  src\ant_ui\src\tool\json_editor_page.cpp:4413:                                                vehicleLinked_, vehicleFs_ != nullptr);
+  src\ant_ui\src\tool\json_editor_page.cpp:4414:  if (!plan.remote)
+  src\ant_ui\src\tool\json_editor_page.cpp:4415:  {
+  src\ant_ui\src\tool\json_editor_page.cpp:4416:    return;
+  src\ant_ui\src\tool\json_editor_page.cpp:4417:  }
+  src\ant_ui\src\tool\json_editor_page.cpp:4418:  if (plan.invalidConfigured)
+  src\ant_ui\src\tool\json_editor_page.cpp:4419:  {
+  src\ant_ui\src\tool\json_editor_page.cpp:4420:    logPerceptionProfileResult(
+  src\ant_ui\src\tool\json_editor_page.cpp:4421:        QStringLiteral("配置的 deployment.perception_profile_vehicle_path 无效，已回退默认：%1")
+  src\ant_ui\src\tool\json_editor_page.cpp:4422:            .arg(plan.configuredError),
+  src\ant_ui\src\tool\json_editor_page.cpp:4423:        true);
+  src\ant_ui\src\tool\json_editor_page.cpp:4424:  }
+  src\ant_ui\src\tool\json_editor_page.cpp:4425:
+  src\ant_ui\src\tool\json_editor_page.cpp:4426:  vehiclePerceptionProfileAttempted_ = true;
+  src\ant_ui\src\tool\json_editor_page.cpp:4427:  vehiclePerceptionProfileInFlight_ = true;
+  src\ant_ui\src\tool\json_editor_page.cpp:4428:  const quint64 token = ++vehiclePerceptionProfileToken_;
+  src\ant_ui\src\tool\json_editor_page.cpp:4429:  const QString displayPath = plan.displayPath;
+  src\ant_ui\src\tool\json_editor_page.cpp:4430:  QPointer<JsonEditorPage> guard(this);
+  src\ant_ui\src\tool\json_editor_page.cpp:4431:  vehicleFs_->readAsync(
+  src\ant_ui\src\tool\json_editor_page.cpp:4432:      plan.requestPath,
+  src\ant_ui\src\tool\json_editor_page.cpp:4433:      [guard, token, displayPath](bool ok, const QByteArray& data, const QString& error) {
+  src\ant_ui\src\tool\json_editor_page.cpp:4434:        if (!guard || token != guard->vehiclePerceptionProfileToken_)
+  src\ant_ui\src\tool\json_editor_page.cpp:4435:        {
+  src\ant_ui\src\tool\json_editor_page.cpp:4436:          return;
+  src\ant_ui\src\tool\json_editor_page.cpp:4437:        }
+  src\ant_ui\src\tool\json_editor_page.cpp:4438:        guard->vehiclePerceptionProfileInFlight_ = false;
+  src\ant_ui\src\tool\json_editor_page.cpp:4439:        auto* editor = guard->editorWidget();
+  src\ant_ui\src\tool\json_editor_page.cpp:4440:        if (editor == nullptr)
+  src\ant_ui\src\tool\json_editor_page.cpp:4441:        {
+  src\ant_ui\src\tool\json_editor_page.cpp:4442:          return;
+  src\ant_ui\src\tool\json_editor_page.cpp:4443:        }
+  src\ant_ui\src\tool\json_editor_page.cpp:4444:        if (ok)
+  src\ant_ui\src\tool\json_editor_page.cpp:4445:        {
+  src\ant_ui\src\tool\json_editor_page.cpp:4446:          QString parseError;
+  src\ant_ui\src\tool\json_editor_page.cpp:4447:          const bool parsed = editor->setPerceptionProfileYaml(data, &parseError);
+  src\ant_ui\src\tool\json_editor_page.cpp:4448:          guard->vehiclePerceptionProfileLoaded_ = parsed;
+  src\ant_ui\src\tool\json_editor_page.cpp:4449:          if (parsed)
+  src\ant_ui\src\tool\json_editor_page.cpp:4450:          {
+  src\ant_ui\src\tool\json_editor_page.cpp:4451:            const QStringList ids = editor->perceptionProfileIds();
+  src\ant_ui\src\tool\json_editor_page.cpp:4452:            guard->logPerceptionProfileResult(
+  src\ant_ui\src\tool\json_editor_page.cpp:4453:                QStringLiteral("%1（%2 个：%3）")
+  src\ant_ui\src\tool\json_editor_page.cpp:4454:                    .arg(displayPath)
+  src\ant_ui\src\tool\json_editor_page.cpp:4455:                    .arg(ids.size())
+  src\ant_ui\src\tool\json_editor_page.cpp:4456:                    .arg(ids.join(QStringLiteral("、"))),
+  src\ant_ui\src\tool\json_editor_page.cpp:4457:                false);
+  src\ant_ui\src\tool\json_editor_page.cpp:4458:          }
+  src\ant_ui\src\tool\json_editor_page.cpp:4459:          else
+  src\ant_ui\src\tool\json_editor_page.cpp:4460:          {
+  src\ant_ui\src\tool\json_editor_page.cpp:4461:            guard->logPerceptionProfileResult(
+  src\ant_ui\src\tool\json_editor_page.cpp:4462:                QStringLiteral("%1 解析失败，下拉按 default 显示：%2").arg(displayPath, parseError),
+  src\ant_ui\src\tool\json_editor_page.cpp:4463:                true);
+  src\ant_ui\src\tool\json_editor_page.cpp:4464:          }
+  src\ant_ui\src\tool\json_editor_page.cpp:4465:          return;
+  src\ant_ui\src\tool\json_editor_page.cpp:4466:        }
+  src\ant_ui\src\tool\json_editor_page.cpp:4467:
+  src\ant_ui\src\tool\json_editor_page.cpp:4468:        guard->vehiclePerceptionProfileLoaded_ = false;
+  src\ant_ui\src\tool\json_editor_page.cpp:4469:        QString details = QStringLiteral("%1 读取失败：%2").arg(displayPath, error);
+  src\ant_ui\src\tool\json_editor_page.cpp:4470:        if (ant_ui::view::isNotFoundError(error))
+  src\ant_ui\src\tool\json_editor_page.cpp:4471:        {
+  src\ant_ui\src\tool\json_editor_page.cpp:4472:          details = QStringLiteral("车体上未找到 %1，下拉按 default 显示").arg(displayPath);
+  src\ant_ui\src\tool\json_editor_page.cpp:4473:          if (!guard->vehicleFsRoot_.isEmpty())
+  src\ant_ui\src\tool\json_editor_page.cpp:4474:          {
+  src\ant_ui\src\tool\json_editor_page.cpp:4475:            details += QStringLiteral("（当前 fs_root=%1）").arg(guard->vehicleFsRoot_);
+  src\ant_ui\src\tool\json_editor_page.cpp:4476:          }
+  src\ant_ui\src\tool\json_editor_page.cpp:4477:          else
+  src\ant_ui\src\tool\json_editor_page.cpp:4478:          {
+  src\ant_ui\src\tool\json_editor_page.cpp:4479:            details += QStringLiteral("；可在车体 bus.yaml 配 perception_config，"
+  src\ant_ui\src\tool\json_editor_page.cpp:4480:                                      "或把 fs_root 覆盖 ~/work");
+  src\ant_ui\src\tool\json_editor_page.cpp:4481:          }
+  src\ant_ui\src\tool\json_editor_page.cpp:4482:        }
+  src\ant_ui\src\tool\json_editor_page.cpp:4483:        else if (ant_ui::view::isSandboxError(error) ||
+  src\ant_ui\src\tool\json_editor_page.cpp:4484:                 guard->vehiclePerceptionConfigPath_.isEmpty())
+  src\ant_ui\src\tool\json_editor_page.cpp:4485:        {
+  src\ant_ui\src\tool\json_editor_page.cpp:4486:          details += QStringLiteral("；请确认车体 bus.yaml 的 fs_root 覆盖 ~/work，"
+  src\ant_ui\src\tool\json_editor_page.cpp:4487:                                    "或配置 perception_config / "
+  src\ant_ui\src\tool\json_editor_page.cpp:4488:                                    "deployment.perception_profile_vehicle_path");
+  src\ant_ui\src\tool\json_editor_page.cpp:4489:          if (!guard->vehicleFsRoot_.isEmpty())
+  src\ant_ui\src\tool\json_editor_page.cpp:4490:          {
+  src\ant_ui\src\tool\json_editor_page.cpp:4491:            details += QStringLiteral("（当前 fs_root=%1）").arg(guard->vehicleFsRoot_);
+  src\ant_ui\src\tool\json_editor_page.cpp:4492:          }
+  src\ant_ui\src\tool\json_editor_page.cpp:4493:        }
+  src\ant_ui\src\tool\json_editor_page.cpp:4494:        guard->logPerceptionProfileResult(details, true);
+  src\ant_ui\src\tool\json_editor_page.cpp:4495:      });
+  src\ant_ui\src\tool\json_editor_page.cpp:4496:}
+  src\ant_ui\src\tool\json_editor_page.cpp:4497:
+  src\ant_ui\src\tool\json_editor_page.cpp:4498:void JsonEditorPage::openVehicleConfig()
+  src\ant_ui\src\tool\json_editor_page.cpp:4499:{
+  src\ant_ui\src\tool\json_editor_page.cpp:4500:  const ant_ui::tool::VehicleSignalConfigFiles reported{vehicleSignalOutputs_,
+  src\ant_ui\src\tool\json_editor_page.cpp:4501:                                                        vehicleSignalConstraints_};
+  src\ant_ui\src\tool\json_editor_page.cpp:4502:  const ant_ui::tool::VehicleSignalConfigPlan plan =
+  src\ant_ui\src\tool\json_editor_page.cpp:4503:      ant_ui::tool::planVehicleSignalConfig(reported, vehicleLinked_, vehicleFs_ != nullptr);
+  src\ant_ui\src\tool\json_editor_page.cpp:4504:  if (!plan.remote)
+  src\ant_ui\src\tool\json_editor_page.cpp:4505:  {
+  src\ant_ui\src\tool\json_editor_page.cpp:4506:    // 两份 YAML 在车体上：未连接时不再读写笔记本本机文件，只提示车体路径。
+  src\ant_ui\src\tool\json_editor_page.cpp:4507:    status(QStringLiteral("未连接车体：车体配置位于 ~/work/workspace/config/sensor/"));
+  src\ant_ui\src\tool\json_editor_page.cpp:4508:    QMessageBox::information(
+  src\ant_ui\src\tool\json_editor_page.cpp:4509:        this, QStringLiteral("车体配置"),
+  src\ant_ui\src\tool\json_editor_page.cpp:4510:        QStringLiteral("未连接车体，无法读取车体上的配置：\n%1\n%2\n\n"
+  src\ant_ui\src\tool\json_editor_page.cpp:4511:                       "请先使用「车体文件 → 连接IP…」建立连接。")
+  src\ant_ui\src\tool\json_editor_page.cpp:4512:            .arg(plan.outputs, plan.constraints));
+  src\ant_ui\src\tool\json_editor_page.cpp:4513:    return;
+  src\ant_ui\src\tool\json_editor_page.cpp:4514:  }
+  src\ant_ui\src\tool\json_editor_page.cpp:4515:  if (vehicleConfigLoading_)
+  src\ant_ui\src\tool\json_editor_page.cpp:4516:  {
+  src\ant_ui\src\tool\json_editor_page.cpp:4517:    status(QStringLiteral("正在读取车体配置，请稍候…"));
+  src\ant_ui\src\tool\json_editor_page.cpp:4518:    return;
+  src\ant_ui\src\tool\json_editor_page.cpp:4519:  }
+  src\ant_ui\src\tool\json_editor_page.cpp:4520:
+  src\ant_ui\src\tool\json_editor_page.cpp:4521:  const QString outputs = plan.outputs;
+  src\ant_ui\src\tool\json_editor_page.cpp:4522:  const QString constraints = plan.constraints;
+  src\ant_ui\src\tool\json_editor_page.cpp:4523:  // 网关没上报路径时界面显示 ~/work/...，文件服务按 fs_root 相对路径请求；
+  src\ant_ui\src\tool\json_editor_page.cpp:4524:  // 上报时显示与请求是同一路径，映射为空。
+  src\ant_ui\src\tool\json_editor_page.cpp:4525:  QHash<QString, QString> requestPaths;
+  src\ant_ui\src\tool\json_editor_page.cpp:4526:  if (plan.requestOutputs != outputs)
+  src\ant_ui\src\tool\json_editor_page.cpp:4527:  {
+  src\ant_ui\src\tool\json_editor_page.cpp:4528:    requestPaths.insert(outputs, plan.requestOutputs);
+  src\ant_ui\src\tool\json_editor_page.cpp:4529:  }
+  src\ant_ui\src\tool\json_editor_page.cpp:4530:  if (plan.requestConstraints != constraints)
+  src\ant_ui\src\tool\json_editor_page.cpp:4531:  {
+  src\ant_ui\src\tool\json_editor_page.cpp:4532:    requestPaths.insert(constraints, plan.requestConstraints);
+  src\ant_ui\src\tool\json_editor_page.cpp:4533:  }
+  src\ant_ui\src\tool\json_editor_page.cpp:4534:  const bool gatewayReported = plan.gatewayReported;
+  src\ant_ui\src\tool\json_editor_page.cpp:4535:  // 未上报时文件服务按 fs_root 相对路径落盘；有 fs_root 就把实际目标前缀显示出来，
+  src\ant_ui\src\tool\json_editor_page.cpp:4536:  // 避免现场把“车体上的另一份布局”当成业务节点真正加载的配置。
+  src\ant_ui\src\tool\json_editor_page.cpp:4537:  const QString remoteTargetPrefix =
+  src\ant_ui\src\tool\json_editor_page.cpp:4538:      vehicleFsRoot_.isEmpty() ? QStringLiteral("车体 fs_root/")
+
+
+

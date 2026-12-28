@@ -1,0 +1,61 @@
+# 天气工况选择。forklift_perception_business 通过 inotify 监听本文件和被引用的套件。
+# 修改后自动重读。引用或参数校验失败时，运行中的节点保留上次有效配置。
+# 结构版本 2 将过滤参数和雷达使能放在 profiles/<profile_id>_v<version>/ 下。
+schema_version: 2
+weather:
+  # 雨源优先级可选 rcs 或 rain_sensor。主源不可用时选备用，主源恢复后切回。
+  # 空数组和 0 mm 均是有效的无雨输入。两个来源均不可用时清除雨天状态。
+  primary_source: rcs
+
+  rcs:
+    # 关闭后停止接收 RCS，清除其雨雪状态。传感器只能提供雨量。
+    enabled: true
+    # warehouse_msgs/OrderChargeConfig 的 weather 字段为字符串数组。
+    # [] 晴天，[rain] 雨天，[snow] 雪天，[rain, snow] 雨夹雪。
+    # 重复名称只计一次，未知名称告警并忽略。接收后保持到下次更新、禁用或换话题。
+    topic: /vehicle/config/rcs
+
+    # RCS 只指示是否下雨，默认复用小雨套件，不按传感器读数分档。
+    rain_profile:
+      # 套件标识与版本共同定位 profiles/special_rain_light_v2/，suite_kind 须为 rain。
+      profile_id: special_rain_light
+      version: 2
+
+    # RCS 的 snow 独立于雨源选择。雨夹雪时先应用雨套件，再应用雪套件。
+    # 重叠字段以雪套件为准，路线 disabled_sensors 对融合成员的限制始终有效。
+    snow_profile:
+      # 雪天套件的 suite_kind 须为 snow。
+      profile_id: special_snow
+      version: 2
+
+  rain_sensor:
+    # 是否订阅雨量传感器。禁用时清空读数和采样时间。
+    enabled: true
+    # std_msgs/Float32 的 data 为雨量（mm）。直接比较读数，不做累计差分。
+    # 负值、NaN 或无穷值会清空采样历史。此话题须与 RCS 话题不同。
+    topic: /rain_amount_mm
+    # 最低接收频率（Hz），须为有限正数。连续两帧间隔不超过其倒数才有效。
+    # 0.1 Hz 对应 10 秒。超时、更换话题或修改频率后，重新等待两帧。
+    minimum_frequency_hz: 0.1
+
+  # 每档 name 非空且唯一。min_amount_mm 为正数，按严格递增顺序填写。
+  # 选择达到下限的最高档，仅应用该档的 rain 套件。低于首档时不叠加雨滤。
+  rain_levels:
+    # 小雨，当前范围 [0.1, 1.0) mm。
+    - name: light
+      min_amount_mm: 0.1
+      profile:
+        profile_id: special_rain_light
+        version: 2
+    # 中雨，当前范围 [1.0, 5.0) mm。
+    - name: moderate
+      min_amount_mm: 1.0
+      profile:
+        profile_id: special_rain_moderate
+        version: 2
+    # 大雨，当前下限 5.0 mm，含边界。
+    - name: heavy
+      min_amount_mm: 5.0
+      profile:
+        profile_id: special_rain_heavy
+        version: 2

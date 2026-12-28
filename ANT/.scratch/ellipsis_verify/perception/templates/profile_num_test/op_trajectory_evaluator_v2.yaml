@@ -1,0 +1,43 @@
+# 路线避障模板。Business 将路线套件参数下发给 op_trajectory_evaluator_v2。
+# 路线评估距离为起点偏移、停车区长度和减速区长度之和。
+# templates 目录供编辑参考。修改模板不会更新正在运行的套件。
+
+# 配置结构版本，与套件版本分开管理。
+schema_version: 2
+# 是否启用路线避障评估。
+enabled: true
+# 车体坐标系，需与传感器标定一致。
+base_frame: base_link
+
+# 路线避障的时间约束与检测区域。
+route_work:
+  # 路线评估输入超时，单位 ms，取值 1～10000。
+  input_timeout_ms: 2000
+  # 车辆状态接收超时，单位 ms，取值 1～10000。
+  vehicle_status_timeout_ms: 2000
+  # 允许源时间戳领先当前 ROS 时间的最大毫秒数。
+  source_timestamp_future_tolerance_ms: 50
+  # 解除障碍状态前需持续满足清除条件的时间，单位 ms。
+  clear_ms: 200
+  # 沿路径到停车区起点的偏移，单位 m，须为非负有限值。
+  start_offset_m: 0.0
+
+  # 停车区从 start_offset_m 开始。长、宽、高均为正数，单位 m。
+  stop_zone:
+    length: 1.5
+    width: 0.6
+    height: 2.0
+    # 区域中心的横向偏移 y 和高度 z，单位 m。上下界为 z 加减半高。
+    offset:
+      y: 0.0
+      z: 1.0
+
+  # 减速区紧接停车区末端。length 仅表示减速区本身的长度。
+  decel_zone:
+    length: 3.5
+    width: 0.6
+    height: 2.0
+    # 区域中心的横向偏移 y 和高度 z，单位 m。上下界为 z 加减半高。
+    offset:
+      y: 0.0
+      z: 1.0

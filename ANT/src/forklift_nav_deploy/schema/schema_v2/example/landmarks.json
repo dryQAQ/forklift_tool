@@ -1,0 +1,52 @@
+{
+  "landmarks": [
+    {
+      "id": "LM001",
+      "name": "反光柱1",
+      "type": "REFLECTOR",
+      "nodeId": "N001",
+      "height": 1.8,
+      "zoneId": "ZONE_STORAGE",
+      "properties": {
+        "diameter": 0.06,
+        "accuracy": 0.01
+      }
+    },
+    {
+      "id": "LM002",
+      "name": "反光柱2",
+      "type": "REFLECTOR",
+      "nodeId": "N002",
+      "height": 1.8,
+      "zoneId": "ZONE_STORAGE",
+      "properties": {
+        "diameter": 0.06,
+        "accuracy": 0.01
+      }
+    },
+    {
+      "id": "LM003",
+      "name": "A1库位二维码",
+      "type": "QRCODE",
+      "nodeId": "N011",
+      "theta": 0.0,
+      "zoneId": "ZONE_STORAGE",
+      "properties": {
+        "size": 0.1,
+        "code": "STOCK_A1"
+      }
+    },
+    {
+      "id": "LM004",
+      "name": "入库台二维码",
+      "type": "QRCODE",
+      "nodeId": "N001",
+      "theta": 3.14159,
+      "zoneId": "ZONE_ENTRY",
+      "properties": {
+        "size": 0.1,
+        "code": "ENTRY_01"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+forklift_3d_protection/SafetyStatus status
+forklift_3d_protection/SensorFeedback[] sensors
+forklift_3d_protection/RegionFeedback[] regions
+uint32 processing_time_us

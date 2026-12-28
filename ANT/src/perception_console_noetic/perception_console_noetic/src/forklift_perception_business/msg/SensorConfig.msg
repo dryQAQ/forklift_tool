@@ -1,0 +1,14 @@
+string sensor_id
+string kind
+bool enabled
+bool fusion_enabled
+string input_topic
+string output_topic
+string debug_topic
+string source_frame
+float64 translation_x
+float64 translation_y
+float64 translation_z
+float64 roll
+float64 pitch
+float64 yaw

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="1" failures="0" disabled="0" errors="0" time="50.054" timestamp="2026-10-12T14:26:31" name="AllTests">
+  <testsuite name="BoxSelectionUI" tests="1" failures="0" disabled="0" errors="0" time="50.054" timestamp="2026-10-12T14:26:31">
+    <testcase name="FullTxtAndJsonScreenSelectionWorkflows" status="run" result="completed" time="50.054" timestamp="2026-10-12T14:26:31" classname="BoxSelectionUI" />
+  </testsuite>
+</testsuites>

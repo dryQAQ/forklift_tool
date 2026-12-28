@@ -1,0 +1,11 @@
+std_msgs/Header header
+ConfigIdentity identity
+uint64 config_revision
+string transaction_id
+string apply_state
+uint32 business_heartbeat_timeout_ms
+string base_frame
+uint32 sensor_receive_timeout_ms
+uint32 source_timestamp_future_tolerance_ms
+Body3DConfig body_3d
+DirectionConfig[] directions

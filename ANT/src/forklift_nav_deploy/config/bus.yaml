@@ -1,0 +1,77 @@
+# 独立数据接口网关配置，由 forklift_bus_gateway 进程读取。
+# GUI 只通过 TCP 客户端连接（~bus_host / ~bus_port），不读取本文件的监听配置。
+bus:
+  enabled: true
+  # 默认监听所有网卡：笔记本通过网线/WiFi 连车体取数。
+  # 仅本机调试时可改回 127.0.0.1。
+  bind: 0.0.0.0
+  port: 9100
+  # v2：一个客户端最多三条连接（实时/文件/PCD）。
+  max_clients: 24
+  max_frame_bytes: 4194304
+  drain_interval_ms: 10
+  # 文件服务沙箱：客户端只能读写这个目录之下的路径（~ 会被展开为 $HOME）。
+  # 留空 = 不启用文件服务（所有 fs 请求都会被拒绝）。
+  fs_root: ~/work/MAPS
+  backpressure_bytes: 8388608
+
+# 车体配置（声光输出 / 业务状态约束）两份 YAML 的默认路径。
+# 网关在 pong 里上报（capabilities 含 "signal-config"），并允许文件服务按绝对路径
+# 读写这两个文件；它们可以在 fs_root 之外，但只放行这两个文件本身
+# （list/mkdir/remove/rename 仍只允许 fs_root 内）。备份落在 <fs_root>/backups/。
+# 路径必须是绝对路径或以 ~/ 开头（展开为运行用户的 HOME）；留空/缺段 = 不启用。
+# 注意：现场若使用 ~/.config/forklift_nav_deploy/bus.yaml 整体覆盖，需要把本段一并补上。
+signal_config:
+  outputs: ~/work/workspace/config/sensor/signal_outputs_light_strip.yaml
+  constraints: ~/work/workspace/config/sensor/legacy_state_constraints.yaml
+
+# 感知配置模板（部署工具页「感知配置」下拉的 profile_id 来源）。
+# 网关在 pong 里上报（capabilities 含 "perception-config"），并允许文件服务按绝对路径
+# read/stat 这一个文件；可在 fs_root 之外，但不允许 list/mkdir/remove/rename 其目录。
+# 路径必须是绝对路径或以 ~/ 开头（展开为运行用户的 HOME）；留空/缺段 = 不上报，
+# 客户端回退 ant_ui.json 的 deployment.perception_profile_vehicle_path 或内置相对路径。
+# 注意：现场若使用 ~/.config/forklift_nav_deploy/bus.yaml 整体覆盖，需要把本段一并补上。
+perception_config: ~/work/workspace/config/perception/runtime.yaml
+
+# 感知控制台桥接（op=subscribe）Business 服务在线校验模式：
+#   0 = 严格（默认）：7 个 /forklift_perception/* Business 服务全部在线才声明
+#       perception-console 能力；
+#   1 = 宽松：7 个服务中任意 1 个在线即可声明；
+#   2 = 不检查服务是否在线（仅调试用）：桥接初始化成功就始终声明；
+# 网关后台每 3 秒复核一次；只影响能力位与 op=subscribe 入口。
+perception_service_check_mode: 0
+
+# 点云（PointCloud2）不经过总线：RViz display 直接订阅 ROS 话题。
+topics:
+  - {tid: 1, name: /current_pose, type: geometry_msgs/PoseStamped, rate_hz: 10, retain: true}
+  - {tid: 2, name: /signal_controller/active_code, type: std_msgs/String, rate_hz: 10, retain: true}
+
+  - {tid: 3, name: /task/state/vehicle, type: auto, rate_hz: 5, retain: true,
+     fields: [order_id, order_state, order_type, vehicle_id, speed, angle, pose, floor,
+              odom, current_node_index, vehicle_state, current_node_id,
+              current_action_id, current_action_type, current_action_status,
+              control_mode, error_level, error_description, error_dtc,
+              battery_charge_level, battery_voltage, battery_temperature,
+              safety_state_available, safety_emergency_stop,
+              localization_confidence, localization_status,
+              load_present, load_weight, fork_height, is_collision,
+              obst_safety_type, distance_to_target, timestamp_ms]}
+  - {tid: 4, name: /task/route/progress, type: auto, rate_hz: 5, retain: true}
+  - {tid: 5, name: /task/route/progress/path, type: auto, rate_hz: 2}
+  - {tid: 6, name: /task/route/waypoints, type: auto, rate_hz: 2, retain: true}
+  - {tid: 7, name: /task/route/visualization/markers, type: auto, rate_hz: 2, enabled: false}
+  - {tid: 8, name: /task/route/visualization/nodes, type: auto, rate_hz: 2, enabled: false}
+
+  - {tid: 9, name: /tracked_objects, type: auto, rate_hz: 10}
+  - {tid: 10, name: /tip_dis, type: auto, rate_hz: 10}
+  - {tid: 11, name: /through_waypoints_mark, type: auto, rate_hz: 2, enabled: false}
+
+  - {tid: 12, name: /tf, type: auto, rate_hz: 10, enabled: false}
+  - {tid: 13, name: /tf_static, type: auto, rate_hz: 1, retain: true, enabled: false}
+
+# 允许客户端（ant_ui）下行发布的话题。
+# 本期只支持 std_msgs/String：内容取 content.data，或把 content 整体序列化为 JSON。
+# 未在此声明的话题会被拒绝，并回一条 status 说明原因。
+publish:
+  - /ant_ui/command
+  # - /task/dispatch        # 示例：任务下发（若该话题确是 std_msgs/String）

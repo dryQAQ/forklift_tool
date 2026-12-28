@@ -1,0 +1,15 @@
+{
+    "coordinateSystem": {
+        "type": "右手坐标系",
+        "unit": "米"
+    },
+    "name": "未命名地图",
+    "summary": {
+        "edgeCount": 2,
+        "landmarkCount": 0,
+        "nodeCount": 3,
+        "zoneCount": 0
+    },
+    "updated": "2026-11-19",
+    "version": "1.0"
+}

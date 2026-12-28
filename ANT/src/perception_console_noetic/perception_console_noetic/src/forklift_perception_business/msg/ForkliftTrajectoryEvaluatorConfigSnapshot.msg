@@ -1,0 +1,12 @@
+std_msgs/Header header
+ConfigIdentity identity
+uint64 config_revision
+bool enabled
+string base_frame
+uint32 input_timeout_ms
+uint32 vehicle_status_timeout_ms
+uint32 source_timestamp_future_tolerance_ms
+uint32 clear_ms
+float64 start_offset_m
+RouteZoneConfig stop_zone
+RouteZoneConfig decel_zone

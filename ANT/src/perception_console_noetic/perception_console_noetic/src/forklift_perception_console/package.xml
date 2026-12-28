@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>forklift_perception_console</name>
+  <version>2.1.2</version>
+  <description>Qt and RViz perception UI using the v2.1.0 perception contract.</description>
+  <maintainer email="pro-qing@outlook.com">Forklift Perception Team</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <depend>roscpp</depend>
+  <depend>autoware_msgs</depend>
+  <depend>roslib</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>visualization_msgs</depend>
+  <depend>forklift_3d_protection</depend>
+  <depend>forklift_perception_business</depend>
+  <depend>nav_msgs</depend>
+  <depend>op_trajectory_evaluator_v2</depend>
+  <depend>pcl_conversions</depend>
+  <depend>rviz</depend>
+  <depend>tf</depend>
+  <depend>yaml-cpp</depend>
+
+  <build_depend>qtbase5-dev</build_depend>
+  <exec_depend>qtbase5-dev</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>python3-rospkg</exec_depend>
+  <exec_depend>urdfdom_py</exec_depend>
+  <exec_depend>xacro</exec_depend>
+  <test_depend>gtest</test_depend>
+  <test_depend>python3-nose</test_depend>
+</package>

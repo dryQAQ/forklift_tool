@@ -1,0 +1,10 @@
+schema_version: 2
+profile_id: warehouse_high_speed
+display_name: 仓库高速模式
+version: 2
+calibration_version: 1
+status: approved
+example_only: false
+# example_only: true
+# status: design_only
+description: Non-production design example; field dimensions and coverage require approval.
