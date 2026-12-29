@@ -8,6 +8,7 @@
 #define ANT_UI_PERCEPTION_PERCEPTION_PAGE_H
 
 #include "ant_ui/perception/perception_controller.h"
+#include "ant_ui/perception/perception_cloud_stream.h"
 #include "ant_ui/perception/perception_local_store.h"
 #include "ant_ui/perception/perception_profile_store.h"
 #include "ant_ui/perception/perception_types.h"
@@ -20,6 +21,7 @@
 #include <QWidget>
 
 #include <functional>
+#include <memory>
 
 class QCheckBox;
 class QComboBox;
@@ -72,6 +74,8 @@ public:
   void setGatewayPong(const QJsonObject& pongContent);
   void handleGatewayFrame(const QJsonObject& envelope);
   void handleCloudFrame(const QByteArray& body, int channel);
+  std::shared_ptr<PerceptionCloudStream> cloudStream() const { return cloudStream_; }
+  void clearTopicClouds();
   /** 按 QSettings 中上次导入的车体模型记录刷新三维场景。 */
   void reloadVehicleModelFromSettings();
   PerceptionSceneWidget* scene() const { return scene_; }
@@ -274,6 +278,8 @@ private:
   void onRouteSourceChanged();
   void onRouteBoxesEdited(const QVector<BoxSpec>& decelBoxes,
                           const QVector<BoxSpec>& stopBoxes);
+  void syncCloudDisplay();
+  void refreshTopicClouds();
   void onCloudReceived(const CloudPacket& packet);
   void expireClouds();
   void clearClouds();
@@ -442,6 +448,8 @@ private:
   BundleVehiclePathChooser bundleVehiclePathChooser_;
   BundleLocalDirectoryChooser bundleLocalDirectoryChooser_;
   QTimer* displayDebounce_{nullptr};
+  std::shared_ptr<PerceptionCloudStream> cloudStream_{std::make_shared<PerceptionCloudStream>()};
+  QTimer* cloudRefresh_{nullptr};
   QTimer* cloudWatchdog_{nullptr};
 };
 

@@ -13,6 +13,8 @@ bus:
   # 文件服务沙箱：客户端只能读写这个目录之下的路径（~ 会被展开为 $HOME）。
   # 留空 = 不启用文件服务（所有 fs 请求都会被拒绝）。
   fs_root: ~/work/MAPS
+  # 接收车体日志的只读目录。支持绝对路径或 ~/ 开头，留空则不开放。
+  log_root: ""
   backpressure_bytes: 8388608
 
 # 车体配置（声光输出 / 业务状态约束）两份 YAML 的默认路径。
@@ -41,7 +43,7 @@ perception_config: ~/work/workspace/config/perception/runtime.yaml
 # 网关后台每 3 秒复核一次；只影响能力位与 op=subscribe 入口。
 perception_service_check_mode: 0
 
-# 点云（PointCloud2）不经过总线：RViz display 直接订阅 ROS 话题。
+# RViz display 直接订阅 ROS 点云。下方同时登记感知标定点云供 v2 通道 3 订阅。
 topics:
   - {tid: 1, name: /current_pose, type: geometry_msgs/PoseStamped, rate_hz: 10, retain: true}
   - {tid: 2, name: /signal_controller/active_code, type: std_msgs/String, rate_hz: 10, retain: true}
@@ -68,6 +70,15 @@ topics:
 
   - {tid: 12, name: /tf, type: auto, rate_hz: 10, enabled: false}
   - {tid: 13, name: /tf_static, type: auto, rate_hz: 1, retain: true, enabled: false}
+
+  # ---- 感知控制台标定点云 ----
+  - {tid: 20, name: /forklift_perception/debug/bleft/calibration, type: sensor_msgs/PointCloud2, channel: 3, rate_hz: 10, retain: false, enabled: true}
+  - {tid: 21, name: /forklift_perception/debug/main/calibration, type: sensor_msgs/PointCloud2, channel: 3, rate_hz: 10, retain: false, enabled: true}
+  - {tid: 22, name: /forklift_perception/debug/top/calibration, type: sensor_msgs/PointCloud2, channel: 3, rate_hz: 10, retain: false, enabled: true}
+  - {tid: 23, name: /forklift_perception/debug/bright/calibration, type: sensor_msgs/PointCloud2, channel: 3, rate_hz: 10, retain: false, enabled: true}
+  - {tid: 24, name: /forklift_perception/debug/left/calibration, type: sensor_msgs/PointCloud2, channel: 3, rate_hz: 10, retain: false, enabled: true}
+  - {tid: 25, name: /forklift_perception/debug/right/calibration, type: sensor_msgs/PointCloud2, channel: 3, rate_hz: 10, retain: false, enabled: true}
+  - {tid: 26, name: /forklift_perception/debug/points_fused, type: sensor_msgs/PointCloud2, channel: 3, rate_hz: 10, retain: false, enabled: true}
 
 # 允许客户端（ant_ui）下行发布的话题。
 # 本期只支持 std_msgs/String：内容取 content.data，或把 content 整体序列化为 JSON。

@@ -1,0 +1,23 @@
+<launch>
+  <!--
+    车体侧数据接口网关（windows_bus_gateway）。
+
+    作用：唯一直接订阅业务话题的进程，把 ROS 消息转成协议 v1 JSON 帧，
+          经 TCP 推给 Windows 上的 ant_ui。客户端不直连 ROS master。
+
+    用法：
+      roslaunch windows_bus_gateway windows_bus_gateway.launch
+      roslaunch windows_bus_gateway windows_bus_gateway.launch bus_config:=/path/to/bus.yaml
+
+    也可以用 tools/windows_bus_gateway_ctl.sh start（会自动拉起 roscore）。
+  -->
+  <arg name="bus_config" default="" />
+  <arg name="bus_enabled" default="true" />
+  <arg name="output" default="screen" />
+
+  <node pkg="windows_bus_gateway" type="windows_bus_gateway" name="windows_bus_gateway"
+        output="$(arg output)" required="false">
+    <param name="bus_enabled" value="$(arg bus_enabled)" />
+    <param name="bus_config" value="$(arg bus_config)" />
+  </node>
+</launch>

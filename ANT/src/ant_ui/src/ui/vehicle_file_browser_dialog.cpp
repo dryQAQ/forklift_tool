@@ -45,7 +45,23 @@ QString fileNameOf(const QString& remotePath)
 
 VehicleFileBrowserDialog::VehicleFileBrowserDialog(view::RemoteVehicleFs* fs, Purpose purpose,
                                                    const QString& initialPath, QWidget* parent)
-  : AntDialog(parent), fs_(fs), purpose_(purpose)
+  : VehicleFileBrowserDialog(fs, purpose, initialPath, fs ? ListEntries(
+        [fs](const QString& path, view::IRemoteFs::ListCallback callback) {
+          fs->listEntriesAsync(path, std::move(callback));
+        }) : ListEntries(), parent)
+{
+}
+
+VehicleFileBrowserDialog::VehicleFileBrowserDialog(Purpose purpose, ListEntries listEntries,
+                                                   QWidget* parent)
+  : VehicleFileBrowserDialog(nullptr, purpose, {}, std::move(listEntries), parent)
+{
+}
+
+VehicleFileBrowserDialog::VehicleFileBrowserDialog(view::RemoteVehicleFs* fs, Purpose purpose,
+                                                   const QString& initialPath, ListEntries listEntries,
+                                                   QWidget* parent)
+  : AntDialog(parent), fs_(fs), listEntries_(std::move(listEntries)), purpose_(purpose)
 {
   setObjectName(QStringLiteral("vehicleFileBrowserDialog"));
   setDialogTitle(titleForPurpose(purpose_));
@@ -57,7 +73,7 @@ VehicleFileBrowserDialog::VehicleFileBrowserDialog(view::RemoteVehicleFs* fs, Pu
   buildUi();
   connectSignals();
 
-  if (fs_ == nullptr)
+  if (!listEntries_)
   {
     setStatusError(QStringLiteral("车体文件服务不可用（未连接车体）"));
     updateState();
@@ -94,6 +110,7 @@ void VehicleFileBrowserDialog::buildUi()
 
   auto* pathRow = new QHBoxLayout();
   pathLabel_ = new QLabel(displayRemotePath(QString()), body);
+  pathLabel_->setTextFormat(Qt::PlainText);
   pathLabel_->setObjectName(QStringLiteral("vehicleFilePathLabel"));
   pathLabel_->setTextInteractionFlags(Qt::TextSelectableByMouse);
   pathLabel_->setStyleSheet(QStringLiteral("font-weight:600;"));
@@ -125,11 +142,13 @@ void VehicleFileBrowserDialog::buildUi()
   root->addWidget(table_, 1);
 
   detailLabel_ = new QLabel(body);
+  detailLabel_->setTextFormat(Qt::PlainText);
   detailLabel_->setObjectName(QStringLiteral("vehicleFileDetailLabel"));
   detailLabel_->setWordWrap(true);
   root->addWidget(detailLabel_);
 
   statusLabel_ = new QLabel(body);
+  statusLabel_->setTextFormat(Qt::PlainText);
   statusLabel_->setObjectName(QStringLiteral("vehicleFileStatusLabel"));
   statusLabel_->setWordWrap(true);
   setStatus(QStringLiteral("正在读取车体目录…"));
@@ -188,15 +207,15 @@ void VehicleFileBrowserDialog::connectSignals()
 
 bool VehicleFileBrowserDialog::navigateTo(const QString& path)
 {
-  if (busy_ || fs_ == nullptr)
+  if (busy_ || !listEntries_)
   {
     return false;
   }
 
-  const QString normalized = normalizeRemotePath(path);
+  const QString normalized = purpose_ == Purpose::ReceiveVehicleLogs ? path : normalizeRemotePath(path);
   setBusy(true);
   QPointer<VehicleFileBrowserDialog> guard(this);
-  fs_->listEntriesAsync(
+  listEntries_(
       normalized,
       [guard, normalized](bool ok, const QList<view::FileEntry>& entries,
                           const QString& error) {
@@ -222,11 +241,11 @@ bool VehicleFileBrowserDialog::navigateTo(const QString& path)
         guard->currentPath_ = normalized;
         guard->entries_ = entries;
         guard->populateTable();
-        guard->pathLabel_->setText(displayRemotePath(guard->currentPath_));
+        guard->pathLabel_->setText(guard->displayRemotePath(guard->currentPath_));
         if (guard->entries_.isEmpty())
         {
           guard->setStatus(
-              QStringLiteral("目录为空：%1").arg(displayRemotePath(guard->currentPath_)));
+              QStringLiteral("目录为空：%1").arg(guard->displayRemotePath(guard->currentPath_)));
         }
         else
         {
@@ -239,7 +258,7 @@ bool VehicleFileBrowserDialog::navigateTo(const QString& path)
 
 void VehicleFileBrowserDialog::refresh()
 {
-  if (busy_ || fs_ == nullptr)
+  if (busy_ || !listEntries_)
   {
     return;
   }
@@ -287,12 +306,12 @@ void VehicleFileBrowserDialog::populateTable()
 
 void VehicleFileBrowserDialog::updateState()
 {
-  const bool ready = fs_ != nullptr;
+  const bool ready = static_cast<bool>(listEntries_);
   const bool has = hasSelection();
   upButton_->setEnabled(!busy_ && ready && !currentPath_.isEmpty());
   refreshButton_->setEnabled(!busy_ && ready);
   table_->setEnabled(!busy_ && ready);
-  closeButton_->setEnabled(!busy_);
+  closeButton_->setEnabled(!busy_ || purpose_ == Purpose::ReceiveVehicleLogs);
 
   if (isImportMode())
   {
@@ -318,6 +337,12 @@ void VehicleFileBrowserDialog::updateState()
     {
       importButton_->setText(has ? QStringLiteral("保存到此目录")
                                  : QStringLiteral("保存到当前目录"));
+    }
+    else if (purpose_ == Purpose::ReceiveVehicleLogs)
+    {
+      importButton_->setText(!has ? QStringLiteral("接收当前目录")
+                                : selectedIsDirectory() ? QStringLiteral("接收选中目录")
+                                                        : QStringLiteral("接收选中文件"));
     }
     else if (purpose_ == Purpose::ImportPerceptionBundle)
     {
@@ -447,7 +472,7 @@ void VehicleFileBrowserDialog::setBusy(bool busy)
     return;
   }
   busy_ = busy;
-  setCloseButtonEnabled(!busy_);
+  setCloseButtonEnabled(!busy_ || purpose_ == Purpose::ReceiveVehicleLogs);
   if (busy_)
   {
     QApplication::setOverrideCursor(Qt::WaitCursor);
@@ -568,7 +593,7 @@ bool VehicleFileBrowserDialog::selectedIsDirectory() const
 
 bool VehicleFileBrowserDialog::canImportSelection() const
 {
-  if (!isImportMode() || busy_ || !loaded_ || fs_ == nullptr)
+  if (!isImportMode() || busy_ || !loaded_ || !listEntries_)
   {
     return false;
   }
@@ -580,6 +605,10 @@ bool VehicleFileBrowserDialog::canImportSelection() const
       return true;
     }
     return isImportable(purpose_, selectedPath(), selectedIsDirectory());
+  }
+  if (purpose_ == Purpose::ReceiveVehicleLogs)
+  {
+    return true;
   }
   if (purpose_ == Purpose::ImportPerceptionBundle)
   {
@@ -628,6 +657,8 @@ QString VehicleFileBrowserDialog::importHint() const
   {
     case Purpose::Browse:
       return QStringLiteral("只读浏览：不会修改车体文件；双击文本文件可只读预览。");
+    case Purpose::ReceiveVehicleLogs:
+      return QStringLiteral("选择车体上的日志文件或目录。接收目录时会保留子目录结构。");
     case Purpose::ImportMap:
       if (hasSelection() && !selectedIsDirectory() &&
           !isImportable(purpose_, selectedPath(), false))
@@ -749,7 +780,7 @@ QString VehicleFileBrowserDialog::importHint() const
 
 void VehicleFileBrowserDialog::closeEvent(QCloseEvent* event)
 {
-  if (busy_)
+  if (busy_ && purpose_ != Purpose::ReceiveVehicleLogs)
   {
     event->ignore();
     return;
@@ -759,7 +790,7 @@ void VehicleFileBrowserDialog::closeEvent(QCloseEvent* event)
 
 void VehicleFileBrowserDialog::reject()
 {
-  if (busy_)
+  if (busy_ && purpose_ != Purpose::ReceiveVehicleLogs)
   {
     return;
   }
@@ -772,7 +803,8 @@ QString VehicleFileBrowserDialog::importPath() const
   {
     return {};
   }
-  if (purpose_ == Purpose::ImportMap || purpose_ == Purpose::ImportPerceptionBundle)
+  if (purpose_ == Purpose::ImportMap || purpose_ == Purpose::ImportPerceptionBundle ||
+      purpose_ == Purpose::ReceiveVehicleLogs)
   {
     // 选中 .zip 时返回文件本身，由调用方按文件/文件夹分派导入；否则返回目录。
     if (hasSelection() && !selectedIsDirectory())
@@ -826,6 +858,10 @@ bool VehicleFileBrowserDialog::isImportable(Purpose purpose, const QString& path
   if (purpose == Purpose::Browse)
   {
     return false;
+  }
+  if (purpose == Purpose::ReceiveVehicleLogs)
+  {
+    return isDirectory || !path.isEmpty();
   }
   if (purpose == Purpose::ImportMap)
   {
@@ -901,6 +937,8 @@ QString VehicleFileBrowserDialog::titleForPurpose(Purpose purpose)
       return QStringLiteral("导出感知配置包到车体：选择保存目录");
     case Purpose::SaveLogArchive:
       return QStringLiteral("导出日志到车体：选择保存目录");
+    case Purpose::ReceiveVehicleLogs:
+      return QStringLiteral("接收车体日志：选择车体文件或目录");
     case Purpose::ImportModel:
       return QStringLiteral("从车体导入模型");
     case Purpose::ImportPointCloud:
@@ -909,9 +947,10 @@ QString VehicleFileBrowserDialog::titleForPurpose(Purpose purpose)
   return QStringLiteral("车体文件");
 }
 
-QString VehicleFileBrowserDialog::displayRemotePath(const QString& path)
+QString VehicleFileBrowserDialog::displayRemotePath(const QString& path) const
 {
-  return QStringLiteral("vehicle:/") + path;
+  return (purpose_ == Purpose::ReceiveVehicleLogs ? QStringLiteral("vehicle-log:/")
+                                                 : QStringLiteral("vehicle:/")) + path;
 }
 
 QString VehicleFileBrowserDialog::describeType(const QString& path, bool isDirectory)

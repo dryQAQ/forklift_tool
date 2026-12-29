@@ -144,8 +144,11 @@ void PerceptionController::setGatewayConnected(bool connected)
     resetSessionData(mode_ != ConsoleMode::Training && hasDraft_);
     waitingApply_ = false;
     applyResultUnknown_ = applyResultUnknown_ || wasWaiting;
-    showIntrusions_ = false;
-    showCalibration_ = false;
+    if (!topicCloudsAvailable_)
+    {
+      showIntrusions_ = false;
+      showCalibration_ = false;
+    }
     setLink(LinkState::Disconnected, QStringLiteral("未连接车体网关"));
   }
   else
@@ -1382,6 +1385,8 @@ bool PerceptionController::startTraining(const PerceptionConfig& config)
   waitingApply_ = false;
   applyResultUnknown_ = false;
   applyTargetRevision_.clear();
+  showIntrusions_ = false;
+  showCalibration_ = false;
   setMode(ConsoleMode::Training);
   emit notice(QStringLiteral("info"), QStringLiteral("已进入离线训练；不会应用运行配置"));
   emit stateChanged();
@@ -1479,34 +1484,58 @@ QJsonObject PerceptionController::gateToJson() const
   return object;
 }
 
-void PerceptionController::setIntrusionDisplayEnabled(bool enabled)
+void PerceptionController::setTopicCloudsAvailable(bool available)
 {
-  if (enabled && (!hello_.cloudPreview || linkState_ != LinkState::Ready))
+  if (topicCloudsAvailable_ == available) return;
+  topicCloudsAvailable_ = available;
+  if (!available)
   {
-    failNotice(QStringLiteral("车端未开放点云预览能力"), QStringLiteral("warn"));
-    return;
+    showIntrusions_ = false;
+    showCalibration_ = false;
   }
-  showIntrusions_ = enabled;
   syncDisplay();
   emit stateChanged();
 }
 
+void PerceptionController::setIntrusionDisplayEnabled(bool enabled)
+{
+  setCloudDisplayEnabled(CloudKind::Intrusion, enabled);
+}
+
 void PerceptionController::setCalibrationDisplayEnabled(bool enabled)
 {
-  if (enabled && (!hello_.cloudPreview || linkState_ != LinkState::Ready))
+  setCloudDisplayEnabled(CloudKind::Calibration, enabled);
+}
+
+void PerceptionController::setCloudDisplayEnabled(CloudKind kind, bool enabled)
+{
+  const bool previewAvailable = hello_.cloudPreview && linkState_ == LinkState::Ready;
+  if (enabled && (isTraining() || (!topicCloudsAvailable_ && !previewAvailable)))
   {
-    failNotice(QStringLiteral("车端未开放点云预览能力"), QStringLiteral("warn"));
+    failNotice(isTraining() ? QStringLiteral("离线训练已停止实时点云显示")
+                            : QStringLiteral("车端未开放点云预览能力"), QStringLiteral("warn"));
     return;
   }
-  showCalibration_ = enabled;
+  bool& selected = kind == CloudKind::Intrusion ? showIntrusions_ : showCalibration_;
+  if (selected == enabled) return;
+  if (enabled)
+  {
+    showIntrusions_ = kind == CloudKind::Intrusion;
+    showCalibration_ = kind == CloudKind::Calibration;
+  }
+  else
+  {
+    selected = false;
+  }
   syncDisplay();
   emit stateChanged();
 }
 
 void PerceptionController::syncDisplay()
 {
-  if (mode_ == ConsoleMode::Training || !gatewayConnected_ || linkState_ != LinkState::Ready ||
-      !hello_.cloudPreview || (!showIntrusions_ && !showCalibration_))
+  // 通道 3 已提供原始话题时，页面直接按当前场景筛选，避免叠加旧预览会话。
+  if (topicCloudsAvailable_ || mode_ == ConsoleMode::Training || !gatewayConnected_ ||
+      linkState_ != LinkState::Ready || !hello_.cloudPreview || (!showIntrusions_ && !showCalibration_))
   {
     closeDisplay();
     return;

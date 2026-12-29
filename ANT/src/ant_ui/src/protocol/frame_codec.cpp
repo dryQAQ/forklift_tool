@@ -159,7 +159,7 @@ void FrameDecoder::compact()
 }
 
 bool FrameDecoder::feed(const char* data, std::size_t size, const Handler& handler,
-                        std::string* error)
+                        std::string* error, const CloudHandler& onCloud)
 {
   if (data != nullptr && size > 0)
   {
@@ -234,13 +234,23 @@ bool FrameDecoder::feed(const char* data, std::size_t size, const Handler& handl
       return true;
     }
 
+    const char* body = buffer_.data() + offset_ + headerSize;
+    if (onCloud && channel == Channel::Cloud && length >= 8 &&
+        std::memcmp(body, "ANTROS1\n", 8) == 0)
+    {
+      // 直接使用收包缓冲区，关闭显示时不复制点云，也不生成 raw 调试副本。
+      onCloud(body, length);
+      offset_ += frameBytes;
+      continue;
+    }
+
     Frame frame;
     frame.version = version_;
     frame.channel = channel;
     frame.reserved = version_ == ProtocolVersion::V1 ? readBigEndian16(raw + 6) : 0;
     frame.frameBytes = static_cast<int>(frameBytes);
     frame.raw.assign(buffer_.data() + offset_, frameBytes);
-    frame.body.assign(buffer_.data() + offset_ + headerSize, length);
+    frame.body.assign(body, length);
 
     if (handler)
     {

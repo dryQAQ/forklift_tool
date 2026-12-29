@@ -9,8 +9,10 @@
 
 #include "ant_ui/protocol/error_code.h"
 #include "ant_ui/protocol/frame_queue.h"
+#include "ant_ui/protocol/perception_cloud_topics.h"
 #include "ant_ui/protocol/protocol_config.h"
 
+#include <cstring>
 #include <utility>
 #include <vector>
 
@@ -43,7 +45,8 @@ Channel channelFromIndex(int index)
   }
 }
 
-QByteArray makeSubscribeBody(const QStringList& entries, const QHash<QString, int>& rates)
+QByteArray makeSubscribeBody(const QStringList& entries, const QHash<QString, int>& rates,
+                             bool cloudWindow = false)
 {
   QJsonArray topics;
   for (const auto& entry : entries)
@@ -53,6 +56,7 @@ QByteArray makeSubscribeBody(const QStringList& entries, const QHash<QString, in
 
   QJsonObject content;
   content.insert(QStringLiteral("topics"), topics);
+  if (cloudWindow) content.insert(QStringLiteral("cloud_window"), 4);
   if (!rates.isEmpty())
   {
     QJsonObject rateObject;
@@ -159,6 +163,11 @@ void VehicleClient::installHooks(Link& link)
 
 bool VehicleClient::startLink(Link& link)
 {
+  std::unique_lock<std::mutex> fileLock(link.sendMutex, std::defer_lock);
+  if (link.channel == Channel::File)
+  {
+    fileLock.lock();
+  }
   if (link.channel != Channel::Realtime && !protocolV2_.load())
   {
     return true;
@@ -215,6 +224,7 @@ void VehicleClient::disconnectFromPeer()
 {
   wanted_ = false;
   sessionGeneration_.fetch_add(1);
+  vehicleLogGeneration_.fetch_add(1);
   v2PeerIsV1_.store(false);
   closingByUs_.store(true);
   for (auto& link : links_)
@@ -332,6 +342,35 @@ bool VehicleClient::channelConnected(Channel channel) const
   return link->connected.load();
 }
 
+quint64 VehicleClient::vehicleLogConnection() const
+{
+  const quint64 generation = vehicleLogGeneration_.load();
+  return protocolV2_.load() && connected_.load() && channelConnected(Channel::File) &&
+                 generation == vehicleLogGeneration_.load()
+             ? generation
+             : 0;
+}
+
+bool VehicleClient::sendVehicleLogFrame(quint64 connection, const QByteArray& body)
+{
+  Link* link = linkFor(Channel::File);
+  const auto limit = ProtocolConfig::instance().fileBodyBytes();
+  if (connection == 0 || static_cast<std::size_t>(body.size()) > limit)
+  {
+    return false;
+  }
+  const std::string frame = encodeFrameV2(
+      std::string(body.constData(), static_cast<std::size_t>(body.size())), Channel::File);
+  std::lock_guard<std::mutex> lock(link->sendMutex);
+  if (vehicleLogConnection() != connection ||
+      !link->client->send(frame.data(), static_cast<int>(frame.size())))
+  {
+    return false;
+  }
+  txFrames_.fetch_add(1);
+  return true;
+}
+
 VehicleClient::Link* VehicleClient::linkFor(Channel channel)
 {
   return links_[static_cast<std::size_t>(channelIndex(channel))].get();
@@ -436,7 +475,7 @@ bool VehicleClient::subscribeTopics(const QStringList& entries,
   }
   if (protocolV2_.load())
   {
-    // channel 1 用真实订阅；2/3 已在连接时发空订阅。
+    // 普通话题用通道 1，实时点云由 subscribeCloudTopics 下发。
     const QByteArray body = makeSubscribeBody(entries, rates);
     return sendFrameOnChannel(body, Channel::Realtime, error);
   }
@@ -445,8 +484,19 @@ bool VehicleClient::subscribeTopics(const QStringList& entries,
   return sendFrame(body, 0, error);
 }
 
+bool VehicleClient::subscribeCloudTopics(const QStringList& topics, QString* error, bool cloudWindow)
+{
+  cloudWindow_.store(cloudWindow);
+  return sendFrameOnChannel(makeSubscribeBody(topics, {}, cloudWindow), Channel::Cloud, error);
+}
+
 void VehicleClient::onConnected(Link& link)
 {
+  if (link.channel != Channel::Cloud)
+  {
+    vehicleLogGeneration_.fetch_add(1);
+  }
+  if (link.channel == Channel::Cloud) cloudWindow_.store(false);
   link.connected.store(true);
   link.attemptConnected.store(true);
   link.reconnectDelayMs.store(link.channel == Channel::Realtime ? 200 : 500);
@@ -478,6 +528,10 @@ void VehicleClient::onConnected(Link& link)
   QMetaObject::invokeMethod(
       this,
       [this, channel, channelValue = link.channel]() {
+        if (channelValue != Channel::Realtime)
+        {
+          sendChannelSubscribe(channelValue, QStringList(), QHash<QString, int>());
+        }
         emit channelConnectedChanged(channel, true);
         if (channelValue == Channel::Realtime)
         {
@@ -490,16 +544,6 @@ void VehicleClient::onConnected(Link& link)
         }
       },
       Qt::QueuedConnection);
-
-  if (link.channel != Channel::Realtime)
-  {
-    // 旧网关 accept 即全话题推送；先发空订阅，避免 file/cloud 连接被话题流淹没。
-    QMetaObject::invokeMethod(
-        this, [this, channelValue = link.channel]() {
-          sendChannelSubscribe(channelValue, QStringList(), QHash<QString, int>());
-        },
-        Qt::QueuedConnection);
-  }
 }
 
 hp::HandleResult VehicleClient::onReceive(Link& link, const unsigned char* data, int length)
@@ -510,12 +554,40 @@ hp::HandleResult VehicleClient::onReceive(Link& link, const unsigned char* data,
   }
 
   std::vector<Frame> frames;
-  bool fatal = false;
+  std::vector<QByteArray> logFrames;
   std::string errorCode;
-  fatal = !link.decoder->feed(reinterpret_cast<const char*>(data),
-                              static_cast<std::size_t>(length),
-                              [&frames](const Frame& frame) { frames.push_back(frame); },
-                              &errorCode);
+  const auto collectFrame = [&frames, &logFrames, &link](const Frame& frame) {
+    if (link.channel == Channel::File && frame.channel == Channel::File &&
+        frame.body.compare(0, 4, "VLG1") == 0)
+    {
+      logFrames.emplace_back(frame.body.data(), static_cast<int>(frame.body.size()));
+    }
+    else
+    {
+      frames.push_back(frame);
+    }
+  };
+  int receivedClouds = 0;
+  const auto onCloud = [this, &link, &frames, &receivedClouds](const char* body, std::size_t length) {
+    if (link.channel != Channel::Cloud) return;
+    ++receivedClouds;
+    if (!perceptionCloudDisplay_.load())
+    {
+      const char* topic = body + 8;
+      const auto* end = static_cast<const char*>(std::memchr(topic, 0, qMin<std::size_t>(256, length - 8)));
+      if (end && isPerceptionCloudTopic(QString::fromUtf8(topic, static_cast<int>(end - topic))))
+        return;
+    }
+    frames.emplace_back();
+    auto& frame = frames.back();
+    frame.version = ProtocolVersion::V2;
+    frame.channel = Channel::Cloud;
+    frame.frameBytes = static_cast<int>(kHeaderSizeV2 + length);
+    frame.body.assign(body, length);
+  };
+  const bool fatal = !link.decoder->feed(reinterpret_cast<const char*>(data),
+                                         static_cast<std::size_t>(length), collectFrame, &errorCode,
+                                         onCloud);
 
   if (fatal)
   {
@@ -533,7 +605,7 @@ hp::HandleResult VehicleClient::onReceive(Link& link, const unsigned char* data,
     return hp::HandleResult::Error;
   }
 
-  if (!frames.empty())
+  if (!frames.empty() || !logFrames.empty() || receivedClouds > 0)
   {
     link.sawValidFrame.store(true);
     if (protocolV2_.load())
@@ -545,10 +617,21 @@ hp::HandleResult VehicleClient::onReceive(Link& link, const unsigned char* data,
   }
 
   const int channel = static_cast<int>(link.channel);
+  const quint64 logConnection = logFrames.empty() ? 0 : vehicleLogConnection();
+  rxFrames_.fetch_add(logFrames.size());
+  if (logConnection != 0)
+  {
+    for (const auto& frame : logFrames)
+    {
+      emit vehicleLogFrame(logConnection, frame);
+    }
+  }
   FrameQueue* inboundQueue = inboundQueueRaw_.load();
+  rxFrames_.fetch_add(receivedClouds);
   for (const Frame& frame : frames)
   {
-    rxFrames_.fetch_add(1);
+    if (frame.channel != Channel::Cloud || frame.body.compare(0, 8, "ANTROS1\n") != 0)
+      rxFrames_.fetch_add(1);
     if (inboundQueue != nullptr)
     {
       InboundFrame inbound;
@@ -581,12 +664,23 @@ hp::HandleResult VehicleClient::onReceive(Link& link, const unsigned char* data,
         },
         Qt::QueuedConnection);
   }
+  // 按完整帧确认，只在网关协商了窗口时启用，避免 TCP 积压历史点云。
+  if (receivedClouds && cloudWindow_.load() && protocolV2_.load())
+  {
+    const QByteArray ack = QByteArrayLiteral("{\"op\":\"cloud_ack\",\"content\":{\"frames\":") +
+        QByteArray::number(receivedClouds) + QByteArrayLiteral("}}");
+    if (!sendFrameOnChannel(ack, Channel::Cloud, nullptr)) return hp::HandleResult::Error;
+  }
   return hp::HandleResult::Ok;
 }
 
 void VehicleClient::onClosed(Link& link, int errorCode)
 {
   link.connected.store(false);
+  if (link.channel != Channel::Cloud)
+  {
+    vehicleLogGeneration_.fetch_add(1);
+  }
   lastCloseErrorCode_.store(errorCode);
 
   const bool primary = link.channel == Channel::Realtime;

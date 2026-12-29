@@ -29,8 +29,7 @@
   // =========================================================================
   //  日志导出（全局菜单「日志 → 导出日志」）
   // -------------------------------------------------------------------------
-  //  enabled：日志功能总开关，默认开启。false 时停止采集后台输出并隐藏全局
-  //           「日志」菜单；操作日志窗口本身不受影响。
+  //  enabled：本机日志采集与「导出日志」开关，默认开启。
   //  file_name_format：导出保存对话框里的默认文件名（不含目录），最终自动补
   //           .zip。含 % 时使用 strftime 风格占位符：%Y 年 / %m 月 / %d 日 /
   //           %H 时 / %M 分 / %S 秒 / %f 毫秒 / %% 百分号；不含 % 时按 Qt 日期
@@ -103,6 +102,9 @@
     },
 
     // 文件服务（车体 fs）：按块传输
+    // 接收车体日志的独立速率上限（MiB/s），在低速链路上可按现场带宽下调。
+    "vehicle_log": { "rate_mib_s": 64 },
+
     // 高延迟现场：256 KiB 块、单块 15 s、整文件 180 s，避免 Wi-Fi 尖峰误超时。
     "file": {
       "chunk_bytes": 262144,        // 每块字节数（256 KiB）
@@ -172,23 +174,27 @@
       "run": false,          // 运行（默认隐藏）
       "vehicle_file": true,  // 车体文件
       "window": false,        // 窗口
-      "log": true,            // 日志（默认开启；点开只有「导出日志」）
+      "log": true,            // 日志总入口，子项见下方 log_menu
       "settings": false,      // 设置（菜单栏上的直接按钮）
       "shortcuts": true,     // 快捷键（菜单栏上的直接按钮）
       "help": true            // 版本帮助（点击直接打开）
     },
 
-    // ===== 「日志 → 日志服务器」入口及留存配置页签显示 =====
-    // show_entry：true（默认）= 在「日志」菜单中显示「日志服务器」按钮；
-    //   false = 隐藏该入口（只隐藏菜单入口，action/功能保留；若同时关闭导出日志，
-    //   空的「日志」菜单也隐藏）。接受 true/false、1/0、on/off、yes/no。
+    // 「日志」下拉菜单。true 显示，false 隐藏，修改后重启程序生效。
+    // 三项都隐藏时收起整个菜单。隐藏导出入口仍会采集本机日志。
+    "log_menu": {
+      "log_server": true,           // 日志服务器
+      "receive_vehicle_log": true,  // 接收车体日志
+      "export_log": true            // 导出日志，还需 logging.enabled 为 true
+    },
+
+    // ===== 日志服务器窗口的留存配置页签 =====
     // show_retention：true = 显示「留存配置」页签；false（默认）= 隐藏：
     //   不创建留存页对象、不添加页签、不暴露入口（留存代码和接口保留）。
     // 接受 true/false、1/0、on/off、yes/no；非法值告警并按 false 处理。
     // 查找顺序同其它 display 键（--display-config > --config > ant_ui.json）；
     // 改完重启程序生效。当前交付默认为 false（隐藏）。
     "log_server": {
-      "show_entry": true,
       "show_retention": false
     },
 
@@ -580,7 +586,15 @@
       { "name": "/current_pose" },
       // 车体活动错误码（std_msgs/String）：状态栏显示；超时判定见
       // active_code_timeout_ms（旧工具默认 2000 ms）。外部输入。
-      { "name": "/signal_controller/active_code" }
+      { "name": "/signal_controller/active_code" },
+      // 感知控制台标定点云（v2 通道 3，列表模式下也保留订阅）。
+      { "name": "/forklift_perception/debug/bleft/calibration" },
+      { "name": "/forklift_perception/debug/main/calibration" },
+      { "name": "/forklift_perception/debug/top/calibration" },
+      { "name": "/forklift_perception/debug/bright/calibration" },
+      { "name": "/forklift_perception/debug/left/calibration" },
+      { "name": "/forklift_perception/debug/right/calibration" },
+      { "name": "/forklift_perception/debug/points_fused" }
     ]
 
     // ---------------------------------------------------------------------

@@ -1,18 +1,16 @@
 /**
  * @file log_server_settings.h
- * @brief 「日志 → 日志服务器」的入口/页签显示开关：ant_ui.json 的
- *        display.log_server.show_entry / show_retention。
+ * @brief 日志菜单入口和日志服务器留存配置页签的显示开关。
  *
  * 示例（统一配置的 display 段内）：
  *
  *   "display": {
- *     "log_server": { "show_entry": true, "show_retention": true }
+ *     "log_menu": { "log_server": true, "receive_vehicle_log": true, "export_log": true },
+ *     "log_server": { "show_retention": true }
  *   }
  *
- * show_entry：
- * - true（默认）= 在菜单栏「日志」下拉菜单里显示「日志服务器」按钮；
- * - false = 隐藏「日志 → 日志服务器」按钮（只隐藏该入口，不删除 action：
- *   程序内部触发/测试仍可访问；网络与日志功能本身不受影响）。
+ * log_menu 三项默认显示，缺少 log_server 时兼容 display.log_server.show_entry。
+ * 隐藏菜单项仅影响入口，导出还需要 logging.enabled 开启。
  *
  * show_retention：
  * - true  = 显示「留存配置」页签（与「日志下载」一起）；
@@ -21,7 +19,7 @@
  * - 接受 true/false、1/0、on/off、yes/no；非法值只告警并按 false；
  * - 查找顺序同其它 display 键：--display-config > --config >
  *   程序目录/当前目录/用户配置目录的 ant_ui.json > 内置默认；
- * - 改完重启程序生效（show_entry 在主窗口创建菜单时读取；show_retention 在
+ * - 改完重启程序生效（log_menu 在主窗口创建菜单时读取；show_retention 在
  *   LogServerDialog 构造时读取）；
  * - 兼容扁平别名 display.show_log_retention（未写嵌套键时读取）。
  *
@@ -75,7 +73,7 @@ inline bool parseLogServerSettingBool(const QJsonValue& value, bool fallback,
     }
   }
   qWarning().noquote()
-      << QStringLiteral("日志服务器配置 %1：布尔开关值无效，使用默认 %2")
+      << QStringLiteral("日志显示配置 %1：布尔开关值无效，使用默认 %2")
              .arg(label, fallback ? QStringLiteral("true") : QStringLiteral("false"));
   return fallback;
 }
@@ -145,14 +143,17 @@ inline bool resolveLogServerShowRetention(
   return false;
 }
 
-/**
- * @brief 读 display.log_server.show_entry：是否显示「日志 → 日志服务器」菜单按钮。
- * @return 默认 true（未写/配置缺失/读取失败/非法值时保持显示，不阻断入口）。
- * @param arguments 命令行参数，默认取 QCoreApplication::arguments()；测试可注入。
- */
-inline bool resolveLogServerShowEntry(
+struct LogMenuSettings
+{
+  bool logServer{true};
+  bool receiveVehicleLog{true};
+  bool exportLog{true};
+};
+
+inline LogMenuSettings resolveLogMenuSettings(
     const QStringList& arguments = QCoreApplication::arguments())
 {
+  LogMenuSettings settings;
   QString path = protocol::configArgumentValue(arguments, QStringLiteral("--display-config"));
   if (path.isEmpty())
   {
@@ -164,7 +165,7 @@ inline bool resolveLogServerShowEntry(
   }
   if (path.isEmpty())
   {
-    return true;
+    return settings;
   }
 
   QJsonObject display;
@@ -174,32 +175,43 @@ inline bool resolveLogServerShowEntry(
   if (result == protocol::ConfigSectionResult::Failed)
   {
     qWarning().noquote()
-        << QStringLiteral("日志服务器配置读取失败，保留默认显示入口：%1").arg(error);
-    return true;
+        << QStringLiteral("日志菜单配置读取失败，保留默认显示入口：%1").arg(error);
   }
   if (result != protocol::ConfigSectionResult::Loaded)
   {
-    return true;
+    return settings;
   }
 
-  const QJsonValue logServerValue = display.value(QStringLiteral("log_server"));
-  if (logServerValue.isObject())
+  const QJsonValue menuValue = display.value(QStringLiteral("log_menu"));
+  if (!menuValue.isUndefined() && !menuValue.isNull() && !menuValue.isObject())
   {
-    const QJsonObject logServer = logServerValue.toObject();
-    if (logServer.contains(QStringLiteral("show_entry")))
-    {
-      return parseLogServerSettingBool(
-          logServer.value(QStringLiteral("show_entry")), true,
-          QStringLiteral("%1: display.log_server.show_entry").arg(path));
-    }
+    qWarning().noquote() << QStringLiteral("显示配置 %1：display.log_menu 应为对象").arg(path);
   }
-  else if (!logServerValue.isUndefined() && !logServerValue.isNull())
+  const QJsonObject menu = menuValue.toObject();
+  const auto visible = [&](const QString& key) {
+    return parseLogServerSettingBool(menu.value(key), true,
+                                     QStringLiteral("%1: display.log_menu.%2").arg(path, key));
+  };
+  if (menu.contains(QStringLiteral("log_server")))
   {
-    qWarning().noquote()
-        << QStringLiteral("日志服务器配置 %1：display.log_server 不是对象，使用默认 true（显示入口）")
-               .arg(path);
+    settings.logServer = visible(QStringLiteral("log_server"));
   }
-  return true;
+  else
+  {
+    const QJsonObject legacy = display.value(QStringLiteral("log_server")).toObject();
+    settings.logServer = parseLogServerSettingBool(
+        legacy.value(QStringLiteral("show_entry")), true,
+        QStringLiteral("%1: display.log_server.show_entry").arg(path));
+  }
+  settings.receiveVehicleLog = visible(QStringLiteral("receive_vehicle_log"));
+  settings.exportLog = visible(QStringLiteral("export_log"));
+  return settings;
+}
+
+inline bool resolveLogServerShowEntry(
+    const QStringList& arguments = QCoreApplication::arguments())
+{
+  return resolveLogMenuSettings(arguments).logServer;
 }
 
 }  // namespace ui

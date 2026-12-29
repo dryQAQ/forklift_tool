@@ -827,6 +827,39 @@ void testLogServerRetentionVisibilitySetting()
   check(resolveEntry(QStringLiteral("--display-config"), truePath) &&
             !resolveEntry(QStringLiteral("--config"), entryFalsePath),
         QStringLiteral("show_entry 缺省 true，--config 路径同样生效"));
+
+  const auto menuSettings = [](const QString& path) {
+    return ant_ui::ui::resolveLogMenuSettings(
+        {QStringLiteral("ant_ui_smoke"), QStringLiteral("--config"), path});
+  };
+  const auto defaults = menuSettings(missingPath);
+  check(defaults.logServer && defaults.receiveVehicleLog && defaults.exportLog,
+        QStringLiteral("日志菜单缺省显示三项"));
+  const auto partial = menuSettings(writeConfig(
+      QStringLiteral("log_partial.json"),
+      R"({"display":{"log_menu":{"receive_vehicle_log":false}}})"));
+  check(partial.logServer && !partial.receiveVehicleLog && partial.exportLog,
+        QStringLiteral("单独隐藏接收车体日志"));
+  const auto legacy = menuSettings(writeConfig(
+      QStringLiteral("log_legacy.json"),
+      R"({"display":{"log_server":{"show_entry":false},"log_menu":{"export_log":"off"}}})"));
+  check(!legacy.logServer && legacy.receiveVehicleLog && !legacy.exportLog,
+        QStringLiteral("未配置新服务器开关时沿用 show_entry"));
+  const QString logMenuPath = writeConfig(
+      QStringLiteral("log_menu.json"),
+      R"({"display":{"log_server":{"show_entry":true,"show_retention":true},)"
+      R"("log_menu":{"log_server":false,"receive_vehicle_log":0,"export_log":false}}})");
+  const auto hidden = ant_ui::ui::resolveLogMenuSettings(
+      {QStringLiteral("ant_ui_smoke"), QStringLiteral("--display-config"), logMenuPath,
+       QStringLiteral("--config"), entryTruePath});
+  check(!hidden.logServer && !hidden.receiveVehicleLog && !hidden.exportLog &&
+            resolve(QStringLiteral("--config"), logMenuPath),
+        QStringLiteral("显示配置优先且三个入口可全部隐藏，保留留存页签设置"));
+  const auto invalid = menuSettings(writeConfig(
+      QStringLiteral("log_invalid.json"),
+      R"({"display":{"log_menu":{"log_server":"off","receive_vehicle_log":"?","export_log":[]}}})"));
+  check(!invalid.logServer && invalid.receiveVehicleLog && invalid.exportLog,
+        QStringLiteral("非法值按项回退，不影响其他开关"));
 }
 
 }  // namespace

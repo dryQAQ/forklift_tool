@@ -362,6 +362,34 @@ TEST(MockGateway, ThreeChannelsCanConnectInParallel)
   }
 }
 
+TEST(FrameCodecV2, CloudCallbackSkipsHistoryAndLeavesOtherFramesIntact)
+{
+  const std::string cloud = "ANTROS1\n/forklift_perception/debug/points_fused" +
+                            std::string(1, '\0') + std::string(65536, 'x');
+  const auto frame = encodeFrameV2(cloud, Channel::Cloud);
+  const auto status = encodeFrameV2("status", Channel::Cloud);
+  const auto data = frame + status + frame;
+  FrameDecoder decoder;
+  decoder.setVersion(ProtocolVersion::V2);
+  int clouds = 0, ordinary = 0;
+  const auto receive = [&](const Frame& item) {
+    ++ordinary;
+    EXPECT_EQ(item.raw, status);
+    EXPECT_EQ(item.body, "status");
+  };
+  const auto receiveCloud = [&](const char* ptr, std::size_t size) {
+    ++clouds;
+    EXPECT_EQ(std::string(ptr, size), cloud);
+  };
+  std::string error;
+  ASSERT_TRUE(decoder.feed(data.data(), 21, receive, &error, receiveCloud));
+  EXPECT_EQ(clouds, 0);
+  ASSERT_TRUE(decoder.feed(data.data() + 21, data.size() - 21, receive, &error, receiveCloud));
+  EXPECT_EQ(clouds, 2);
+  EXPECT_EQ(ordinary, 1);
+  EXPECT_EQ(decoder.bufferedBytes(), 0u);
+}
+
 int main(int argc, char** argv)
 {
   QCoreApplication app(argc, argv);

@@ -26,6 +26,7 @@
 #include <ros/node_handle.h>
 
 #include "forklift_nav_deploy/bus/file_service.h"
+#include "forklift_nav_deploy/bus/vehicle_log_service.h"
 #include "forklift_nav_deploy/bus/frame.h"
 #include "forklift_nav_deploy/bus/ros_bridge.h"
 #include "forklift_nav_deploy/bus/topic_slot.h"
@@ -174,6 +175,7 @@ class BusRuntime : public QObject {
   std::map<BusConnId, std::set<std::uint16_t>> subscriptions_;
   std::map<BusConnId, FrameMeta> connectionMeta_;
   FileService fileService_;
+  ant_vehicle_logs::Service vehicleLogService_;
   /** @brief 车体配置（声光输出/业务约束）绝对路径；空 = 未配置/未启用。 */
   QString signalOutputs_;
   QString signalConstraints_;

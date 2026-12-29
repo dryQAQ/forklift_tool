@@ -1,10 +1,13 @@
 #include "ant_ui/protocol/frame_dispatcher.h"
 
+#include "ant_ui/protocol/frame_codec.h"
+
 #include "ant_ui/perception/perception_protocol.h"
 
 #include <QDateTime>
 #include <QElapsedTimer>
 #include <QJsonDocument>
+#include <QMetaMethod>
 #include <QJsonParseError>
 #include <QJsonValue>
 #include <QMetaObject>
@@ -300,6 +303,43 @@ bool FrameDispatcher::handleCloud(const InboundFrame&, const QJsonObject& envelo
 void FrameDispatcher::process(const InboundFrame& frame)
 {
   const qint64 receivedAtMs = QDateTime::currentMSecsSinceEpoch();
+  if (frame.body.startsWith("ANTROS1\n"))
+  {
+    constexpr int topicStart = 8;
+    const int topicEnd = frame.body.indexOf('\0', topicStart);
+    if (!frame.fromClient || frame.channel != static_cast<int>(Channel::Cloud) ||
+        topicEnd <= topicStart || topicEnd - topicStart > 255 ||
+        frame.body.at(topicStart) != '/' || topicEnd == frame.body.size() - 1)
+    {
+      parseErrors_.fetch_add(1);
+      emitIssue(QStringLiteral("实时点云帧格式或通道错误"));
+      return;
+    }
+    const QString topic = QString::fromUtf8(frame.body.constData() + topicStart,
+                                           topicEnd - topicStart);
+    const int messageOffset = topicEnd + 1;
+    const int messageBytes = frame.body.size() - messageOffset;
+    if (isSignalConnected(QMetaMethod::fromSignal(&FrameDispatcher::pointCloudTopicFrame)))
+    {
+      emit pointCloudTopicFrame(topic, frame.body.mid(messageOffset), receivedAtMs);
+    }
+    if (debugCaptureEnabled_.load())
+    {
+      debug::IncomingFrame debugFrame = makeDebugFrame(frame, nullptr);
+      const QJsonObject envelope{
+          {QStringLiteral("topic"), topic},
+          {QStringLiteral("op"), QStringLiteral("publish")},
+          {QStringLiteral("msg_type"), QStringLiteral("sensor_msgs/PointCloud2")},
+          {QStringLiteral("content"),
+           QJsonObject{{QStringLiteral("mode"), QStringLiteral("cloud")},
+                       {QStringLiteral("bytes"), messageBytes}}}};
+      debugFrame.body.clear();
+      debugFrame.rawPreview.clear();
+      pushDebug(debugFrame, envelope, true, QString(), receivedAtMs);
+    }
+    framesParsed_.fetch_add(1);
+    return;
+  }
   // 显示点云是通道 3 的专用二进制帧，刻意不经过 JSON 解析。只有感知页
   // 启用时才转发；旧页面/页面禁用时与原协议解析完全隔离。
   if (!frame.fromClient && perceptionEnabled_.load() &&

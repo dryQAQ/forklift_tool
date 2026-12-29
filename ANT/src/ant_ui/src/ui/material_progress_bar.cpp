@@ -3,6 +3,7 @@
 #include "ant_ui/ui/app_theme.h"
 
 #include <QAbstractAnimation>
+#include <QLinearGradient>
 #include <QPainter>
 #include <QPainterPath>
 #include <QPen>
@@ -56,6 +57,15 @@ void MaterialProgressBar::reloadTheme()
   background_ = palette.raised;
   chunk_ = themeAccent();
   success_ = QColor(QStringLiteral("#52c41a"));
+  update();
+}
+
+void MaterialProgressBar::setGradientColors(const QColor& track, const QColor& start,
+                                           const QColor& end)
+{
+  background_ = track;
+  chunk_ = start;
+  gradientEnd_ = end;
   update();
 }
 
@@ -120,6 +130,21 @@ void MaterialProgressBar::paintEvent(QPaintEvent*)
   painter.setBrush(background_);
   painter.drawRoundedRect(rect, radius, radius);
 
+  const auto drawChunk = [&](const QRectF& chunk, const QColor& solidColor) {
+    if (gradientEnd_.isValid())
+    {
+      QLinearGradient gradient(chunk.topLeft(), chunk.topRight());
+      gradient.setColorAt(0.0, chunk_);
+      gradient.setColorAt(1.0, gradientEnd_);
+      painter.setBrush(gradient);
+    }
+    else
+    {
+      painter.setBrush(solidColor);
+    }
+    painter.drawRoundedRect(chunk, radius, radius);
+  };
+
   QPainterPath clip;
   clip.addRoundedRect(rect, radius, radius);
   painter.setClipPath(clip);
@@ -129,9 +154,7 @@ void MaterialProgressBar::paintEvent(QPaintEvent*)
     const qreal start =
         rect.left() + (rect.width() + widthRatio * rect.width()) * indeterminatePosition_ -
         widthRatio * rect.width();
-    painter.setBrush(chunk_);
-    painter.drawRoundedRect(
-        QRectF(start, rect.top(), widthRatio * rect.width(), rect.height()), radius, radius);
+    drawChunk(QRectF(start, rect.top(), widthRatio * rect.width(), rect.height()), chunk_);
     return;
   }
 
@@ -142,9 +165,8 @@ void MaterialProgressBar::paintEvent(QPaintEvent*)
   {
     return;
   }
-  painter.setBrush(progress > 0.5 ? success_ : chunk_);
-  painter.drawRoundedRect(QRectF(rect.left(), rect.top(), chunkWidth, rect.height()), radius,
-                          radius);
+  drawChunk(QRectF(rect.left(), rect.top(), chunkWidth, rect.height()),
+            progress > 0.5 ? success_ : chunk_);
 }
 
 }  // namespace ui

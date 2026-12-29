@@ -348,6 +348,7 @@ bool BusRuntime::reloadFromText(const std::string& yamlText, QString* error,
 }
 
 void BusRuntime::applyFileServiceConfig() {
+  vehicleLogService_.setRoot(QString::fromStdString(table_.config().logRoot));
   std::string fsRoot = table_.config().fsRoot;
   if (!fsRoot.empty() && fsRoot.rfind("~/", 0) == 0) {
     const char* home = std::getenv("HOME");
@@ -453,6 +454,7 @@ void BusRuntime::stop() {
   tick_.stop();
   bridge_.stop();
   filePool_.waitForDone();
+  vehicleLogService_.stop();
   server_->stop();
   subscriptions_.clear();
   slots_.clear();
@@ -518,9 +520,19 @@ void BusRuntime::publishDue(std::int64_t nowNs) {
     // seq/flags 只服务于旧的帧头语义，信封里不带，这里不再需要。
     if (!slot->poll(nowNs, periodNs, &payload, nullptr, nullptr)) continue;
 
-    const std::string body = wrapEnvelopeBody(spec.name, spec.type, payload);
+    const std::string body = spec.cloudChannel
+                                 ? std::move(payload)
+                                 : wrapEnvelopeBody(spec.name, spec.type, payload);
     for (auto& entry : subscriptions_) {
       if (entry.second.count(spec.tid) == 0) continue;
+      const FrameMeta& meta = connectionMeta_.at(entry.first);
+      const bool cloudConnection =
+          meta.version == ProtocolVersion::V2 && meta.channel == Channel::Cloud;
+      if (cloudConnection != spec.cloudChannel) continue;
+      if (spec.cloudChannel && body.size() > table_.config().maxFrameBytes) {
+        ++droppedFrames_;
+        continue;
+      }
       if (server_->pendingBytes(entry.first) > table_.config().backpressureBytes) {
         ++droppedFrames_;
         continue;  // 慢客户端丢帧，latest 语义天然可丢
@@ -579,12 +591,13 @@ void BusRuntime::handleAccepted(BusConnId connId) {
     if (subscriptions_.find(connId) == subscriptions_.end()) return;
     connectionMeta_[connId] = FrameMeta{ProtocolVersion::V1, Channel::None};
     for (const auto& slot : slots_) {
-      subscriptions_[connId].insert(slot->spec().tid);
+      if (!slot->spec().cloudChannel) subscriptions_[connId].insert(slot->spec().tid);
     }
   });
 }
 
 void BusRuntime::handleClosed(BusConnId connId) {
+  vehicleLogService_.disconnected(static_cast<quint64>(connId));
   if (perceptionBridge_) perceptionBridge_->connectionClosed(static_cast<quint64>(connId));
   subscriptions_.erase(connId);
   connectionMeta_.erase(connId);
@@ -597,7 +610,7 @@ void BusRuntime::handleFrame(BusConnId connId, const FrameMeta& meta, std::strin
     // v1 兼容：首帧后全推；v2：只有 channel 1 推话题，2/3 保持空。
     if (meta.version == ProtocolVersion::V1 || meta.channel == Channel::Realtime) {
       for (const auto& slot : slots_) {
-        subscriptions_[connId].insert(slot->spec().tid);
+        if (!slot->spec().cloudChannel) subscriptions_[connId].insert(slot->spec().tid);
       }
     } else {
       subscriptions_[connId].clear();
@@ -611,6 +624,19 @@ void BusRuntime::handleFrame(BusConnId connId, const FrameMeta& meta, std::strin
   // 上行控制帧。协议 v1.1 定义三类：ping / subscribe / publish。
   // 不认识的 op 只记日志并回一条 status，绝不静默丢弃——
   // 否则现场排查时"发了没反应"是最难定位的故障。
+  if (body.compare(0, 4, "VLG1") == 0) {
+    if (meta.version != ProtocolVersion::V2 || meta.channel != Channel::File) {
+      sendStatus(connId, "channel-mismatch", "vehicle logs require the v2 file channel");
+      return;
+    }
+    vehicleLogService_.request(static_cast<quint64>(connId), QByteArray::fromStdString(body),
+                               static_cast<int>(kMaxFileBodyBytes), [this, connId](const QByteArray& reply) {
+      if (server_->pendingBytes(connId) >= 8 * 1024 * 1024) return false;
+      return server_->sendFrame(connId, std::string_view(reply.constData(), reply.size()));
+    });
+    return;
+  }
+
   QJsonParseError parseError{};
   const QJsonDocument document =
       QJsonDocument::fromJson(QByteArray::fromStdString(body), &parseError);
@@ -741,11 +767,15 @@ void BusRuntime::replyPong(BusConnId connId, const QJsonObject& pingContent) {
   content.insert(QStringLiteral("clients"), server_ ? static_cast<int>(server_->connectionCount()) : 0);
 
   QJsonArray caps;
+  content.insert(QStringLiteral("vehicle_log_state"),
+                 vehicleLogService_.ready() ? QStringLiteral("ready") : QStringLiteral("unconfigured"));
+  if (vehicleLogService_.ready()) caps.append(QStringLiteral("vehicle-log-download"));
   if (fileService_.ready()) caps.append(QStringLiteral("file-service"));
   const auto metaIt = connectionMeta_.find(connId);
   if (metaIt != connectionMeta_.end() &&
       metaIt->second.version == ProtocolVersion::V2) {
     caps.append(QStringLiteral("v2-multichannel"));
+    caps.append(QStringLiteral("cloud-topics"));
     if (perceptionBridgeEnabled()) caps.append(QStringLiteral("perception-console"));
   }
   // 车体配置：只有文件服务可用时才上报（客户端据此把「车体配置」切到车体侧）。
@@ -773,6 +803,7 @@ void BusRuntime::replyPong(BusConnId connId, const QJsonObject& pingContent) {
     item.insert(QStringLiteral("topic"), QString::fromStdString(spec.name));
     item.insert(QStringLiteral("tid"), spec.tid);
     item.insert(QStringLiteral("rate_hz"), spec.rateHz);
+    if (spec.cloudChannel) item.insert(QStringLiteral("channel"), 3);
     topics.append(item);
   }
   content.insert(QStringLiteral("topics"), topics);
@@ -788,10 +819,24 @@ void BusRuntime::replyPong(BusConnId connId, const QJsonObject& pingContent) {
 
 void BusRuntime::applySubscription(BusConnId connId, const QJsonObject& content) {
   const QJsonArray topics = content.value(QStringLiteral("topics")).toArray();
+  const FrameMeta& meta = connectionMeta_.at(connId);
+  const bool cloudConnection =
+      meta.version == ProtocolVersion::V2 && meta.channel == Channel::Cloud;
+  if (meta.version == ProtocolVersion::V2 && meta.channel == Channel::File) {
+    subscriptions_[connId].clear();
+    if (!topics.isEmpty()) sendStatus(connId, "channel-mismatch", "文件通道不接受话题订阅");
+    return;
+  }
   if (topics.isEmpty()) {
-    // 空列表 = 恢复全推（与"从未发过 subscribe"等价，便于客户端复位）。
-    handleAccepted(connId);
-    sendStatus(connId, "subscribe-all", std::string());
+    auto& wanted = subscriptions_[connId];
+    wanted.clear();
+    if (!cloudConnection) {
+      for (const auto& slot : slots_) {
+        if (!slot->spec().cloudChannel) wanted.insert(slot->spec().tid);
+      }
+    }
+    sendStatus(connId, cloudConnection ? "subscribed" : "subscribe-all",
+               cloudConnection ? "0" : "");
     return;
   }
 
@@ -802,7 +847,7 @@ void BusRuntime::applySubscription(BusConnId connId, const QJsonObject& content)
     bool found = false;
     for (const auto& slot : slots_) {
       if (slot->spec().name == name) {
-        wanted.insert(slot->spec().tid);
+        if (slot->spec().cloudChannel == cloudConnection) wanted.insert(slot->spec().tid);
         found = true;
         break;
       }
@@ -820,6 +865,7 @@ void BusRuntime::applySubscription(BusConnId connId, const QJsonObject& content)
     }
     sendStatus(connId, "unknown-topic", joined);
   }
+  if (cloudConnection) sendStatus(connId, "subscribed", std::to_string(wanted.size()));
 }
 
 void BusRuntime::publishFromClient(BusConnId connId, const QJsonObject& object) {

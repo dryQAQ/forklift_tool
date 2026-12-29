@@ -29,6 +29,7 @@
 #include <QHBoxLayout>
 #include <QHeaderView>
 #include <QInputDialog>
+#include <QJsonArray>
 #include <QLabel>
 #include <QLineEdit>
 #include <QListWidget>
@@ -1384,6 +1385,9 @@ void PerceptionPage::buildUi()
   displayDebounce_ = new QTimer(this);
   displayDebounce_->setSingleShot(true);
   displayDebounce_->setInterval(300);
+  cloudRefresh_ = new QTimer(this);
+  cloudRefresh_->setTimerType(Qt::PreciseTimer);
+  cloudRefresh_->setInterval(16);
   cloudWatchdog_ = new QTimer(this);
   cloudWatchdog_->setInterval(250);
 }
@@ -1511,8 +1515,10 @@ void PerceptionPage::connectSignals()
   });
   connect(controller_, &PerceptionController::cloudReceived, this,
           &PerceptionPage::onCloudReceived);
-  connect(controller_, &PerceptionController::cloudsCleared, this,
-          &PerceptionPage::clearClouds);
+  connect(controller_, &PerceptionController::cloudsCleared, this, [this]() {
+    if (!controller_->topicCloudsAvailable()) clearClouds();
+  });
+  connect(cloudRefresh_, &QTimer::timeout, this, &PerceptionPage::refreshTopicClouds);
   connect(displayDebounce_, &QTimer::timeout, this,
           [this]() { controller_->syncDisplay(); });
   connect(cloudWatchdog_, &QTimer::timeout, this, &PerceptionPage::expireClouds);
@@ -1658,9 +1664,7 @@ void PerceptionPage::connectSignals()
       return;
     }
     controller_->setCalibrationDisplayEnabled(checked);
-    QSignalBlocker blocker(calibrationCheck_);
-    calibrationCheck_->setChecked(controller_->calibrationDisplayEnabled());
-    scene_->setShowCalibrationCloud(controller_->calibrationDisplayEnabled());
+    syncCloudDisplay();
   });
   connect(intrusionCheck_, &QCheckBox::toggled, this, [this](bool checked) {
     if (populating_)
@@ -1668,9 +1672,7 @@ void PerceptionPage::connectSignals()
       return;
     }
     controller_->setIntrusionDisplayEnabled(checked);
-    QSignalBlocker blocker(intrusionCheck_);
-    intrusionCheck_->setChecked(controller_->intrusionDisplayEnabled());
-    scene_->setShowIntrusionCloud(controller_->intrusionDisplayEnabled());
+    syncCloudDisplay();
   });
 }
 
@@ -1681,6 +1683,19 @@ void PerceptionPage::setGatewayConnected(bool connected)
 
 void PerceptionPage::setGatewayPong(const QJsonObject& pongContent)
 {
+  bool available = false;
+  for (const auto& value : pongContent.value(QStringLiteral("topics")).toArray())
+  {
+    const auto item = value.toObject();
+    if (item.value(QStringLiteral("channel")).toInt() == kPerceptionDisplayChannel &&
+        PerceptionCloudStream::accepts(item.value(QStringLiteral("topic")).toString()))
+    {
+      available = true;
+      break;
+    }
+  }
+  if (!available && controller_->topicCloudsAvailable()) clearTopicClouds();
+  controller_->setTopicCloudsAvailable(available);
   controller_->setGatewayPong(pongContent);
 }
 
@@ -1720,6 +1735,8 @@ void PerceptionPage::setVehicleLinkState(bool connected)
   {
     fileReady_ = false;
     runtimeSaveAsRoot_.clear();
+    clearTopicClouds();
+    controller_->setTopicCloudsAvailable(false);
   }
   syncWeatherFileScope();
   if (controller_->mode() != ConsoleMode::FollowRuntime) syncModeButtons();
@@ -1883,16 +1900,7 @@ void PerceptionPage::syncHeader()
     }
   }
 
-  {
-    const QSignalBlocker blocker(intrusionCheck_);
-    intrusionCheck_->setChecked(controller_->intrusionDisplayEnabled());
-  }
-  {
-    const QSignalBlocker blocker(calibrationCheck_);
-    calibrationCheck_->setChecked(controller_->calibrationDisplayEnabled());
-  }
-  scene_->setShowIntrusionCloud(controller_->intrusionDisplayEnabled());
-  scene_->setShowCalibrationCloud(controller_->calibrationDisplayEnabled());
+  syncCloudDisplay();
 
   if (adminButton_ != nullptr)
   {
@@ -4756,8 +4764,54 @@ void PerceptionPage::onRouteBoxesEdited(const QVector<BoxSpec>& decelBoxes,
   }
 }
 
+void PerceptionPage::syncCloudDisplay()
+{
+  const bool intrusion = controller_->intrusionDisplayEnabled();
+  const bool calibration = controller_->calibrationDisplayEnabled();
+  const QSignalBlocker intrusionBlocker(intrusionCheck_);
+  const QSignalBlocker calibrationBlocker(calibrationCheck_);
+  intrusionCheck_->setChecked(intrusion);
+  calibrationCheck_->setChecked(calibration);
+  scene_->setShowIntrusionCloud(intrusion);
+  scene_->setShowCalibrationCloud(calibration);
+
+  using Mode = PerceptionCloudStream::Mode;
+  Mode mode = Mode::Off;
+  if (controller_->topicCloudsAvailable())
+  {
+    if (intrusion) mode = Mode::Intrusion;
+    if (calibration) mode = Mode::Calibration;
+  }
+  cloudStream_->setMode(mode);
+  if (mode == Mode::Off)
+  {
+    if (cloudRefresh_->isActive())
+    {
+      cloudRefresh_->stop();
+      clearClouds();
+    }
+    return;
+  }
+  if (!cloudRefresh_->isActive()) cloudRefresh_->start();
+  refreshTopicClouds();
+}
+
+void PerceptionPage::refreshTopicClouds()
+{
+  QHash<QString, QVector<Point3f>> clouds;
+  if (!cloudStream_->poll(scene_->config(), &clouds)) return;
+  scene_->setLiveClouds(clouds, controller_->intrusionDisplayEnabled());
+}
+
+void PerceptionPage::clearTopicClouds()
+{
+  cloudStream_->clear();
+  clearClouds();
+}
+
 void PerceptionPage::onCloudReceived(const CloudPacket& packet)
 {
+  if (controller_->topicCloudsAvailable()) return;
   const qint64 now = monotonicNowMs();
   if (packet.kind == CloudKind::Intrusion)
   {
@@ -4794,6 +4848,7 @@ void PerceptionPage::expireClouds()
 
 void PerceptionPage::clearClouds()
 {
+  scene_->setLiveClouds({}, false);
   scene_->clearIntrusionCloud();
   scene_->clearCalibrationCloud();
   intrusionDeadlineMs_ = 0;

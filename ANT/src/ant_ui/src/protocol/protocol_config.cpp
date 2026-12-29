@@ -300,6 +300,8 @@ bool ProtocolConfig::load(const QStringList& arguments, QString* error)
   {
     config.totalTimeoutMs_ = config.requestTimeoutMs_;
   }
+  config.vehicleLogRateMiB_ = positiveInt(root.value(QStringLiteral("vehicle_log")).toObject(),
+                                         QStringLiteral("rate_mib_s"), config.vehicleLogRateMiB_, 1024);
 
   const QJsonObject limits = root.value(QStringLiteral("limits")).toObject();
   config.realtimeBodyBytes_ =

@@ -22,6 +22,7 @@ endif()
 find_package(catkin REQUIRED COMPONENTS
   roscpp
   roslib
+  topic_tools
   std_msgs
   geometry_msgs
   nav_msgs
@@ -163,7 +164,7 @@ set(Qt5_LIBRARIES ${Qt5Core_LIBRARIES} ${Qt5Gui_LIBRARIES} ${Qt5Widgets_LIBRARIE
 catkin_package(
   INCLUDE_DIRS include
   LIBRARIES data_lib txt_loader_lib map_manager_lib shared_ui_lib rviz_embed_lib ui_lib point_cloud_lib
-  CATKIN_DEPENDS roscpp roslib std_msgs geometry_msgs nav_msgs visualization_msgs rviz sensor_msgs tf
+  CATKIN_DEPENDS roscpp roslib topic_tools std_msgs geometry_msgs nav_msgs visualization_msgs rviz sensor_msgs tf
   DEPENDS Qt5 PCL
 )
 
@@ -198,6 +199,17 @@ if(FORKLIFT_ENABLE_BUS)
     include/forklift_nav_deploy/bus/generic_decoder.h
     include/forklift_nav_deploy/bus/file_service.h
   )
+  # 随包提供 SQLite 公共头文件。Ubuntu 的运行库只有版本化文件名。
+  set(VEHICLE_LOG_SQLITE_INCLUDE "${CMAKE_CURRENT_SOURCE_DIR}/third_party/sqlite3/include")
+  if(NOT EXISTS "${VEHICLE_LOG_SQLITE_INCLUDE}/sqlite3.h")
+    message(FATAL_ERROR "网关源码包缺少 third_party/sqlite3/include/sqlite3.h，请完整复制 third_party 目录")
+  endif()
+  unset(VEHICLE_LOG_SQLITE_LIBRARY CACHE)
+  find_library(VEHICLE_LOG_SQLITE_LIBRARY NAMES libsqlite3.so.0 sqlite3)
+  if(NOT VEHICLE_LOG_SQLITE_LIBRARY)
+    message(FATAL_ERROR "车体日志在线快照需要 SQLite 3 运行库 libsqlite3.so.0，请检查车体系统的库路径")
+  endif()
+  message(STATUS "SQLite 3: ${VEHICLE_LOG_SQLITE_LIBRARY}")
   add_library(bus_core_lib STATIC
     src/bus/frame.cpp
     src/bus/bus_paths.cpp
@@ -209,14 +221,17 @@ if(FORKLIFT_ENABLE_BUS)
     src/bus/msg_definition.cpp
     src/bus/generic_decoder.cpp
     src/bus/file_service.cpp
+    src/bus/vehicle_log_service.cpp
     ${BUS_CORE_HEADERS}
   )
   target_include_directories(bus_core_lib PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include
     ${HPSOCKET_INCLUDE_DIR}
     ${YAML_CPP_INCLUDE_DIR}
+    PRIVATE ${VEHICLE_LOG_SQLITE_INCLUDE}
   )
   target_link_libraries(bus_core_lib
+    ${VEHICLE_LOG_SQLITE_LIBRARY}
     ${Qt5Core_LIBRARIES}
     ${roslib_LIBRARIES}
     ${catkin_LIBRARIES}

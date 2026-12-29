@@ -197,6 +197,7 @@ bool TopicTable::loadFromText(const std::string& yamlText, QString* error) {
         config_.backpressureBytes = static_cast<std::size_t>(node.as<unsigned long long>());
       }
       if (const YAML::Node node = bus["fs_root"]) config_.fsRoot = node.as<std::string>();
+      if (const YAML::Node node = bus["log_root"]) config_.logRoot = node.as<std::string>();
       if (const YAML::Node node = bus["config_file"]) {
         config_.configFile = node.as<std::string>();
       }
@@ -268,6 +269,14 @@ bool TopicTable::loadFromText(const std::string& yamlText, QString* error) {
       if (node["retain"]) spec.retain = node["retain"].as<bool>();
       if (node["enabled"]) spec.enabled = node["enabled"].as<bool>();
       if (node["fields"]) spec.fields = node["fields"].as<std::vector<std::string>>();
+      if (const YAML::Node nodeChannel = node["channel"]) {
+        const int channel = nodeChannel.as<int>();
+        if (channel != 1 && channel != 3) {
+          if (error) *error = QStringLiteral("topics[%1].channel 必须是 1 或 3").arg(index);
+          return false;
+        }
+        spec.cloudChannel = channel == 3;
+      }
     } catch (const std::exception& exception) {
       if (error) {
         *error = QStringLiteral("topics[%1] 字段类型错误：%2")
@@ -297,6 +306,13 @@ bool TopicTable::loadFromText(const std::string& yamlText, QString* error) {
     }
     if (!usedNames.insert(spec.name).second) {
       if (error) *error = QStringLiteral("topics[%1] 话题 %2 重复").arg(index).arg(fromStd(spec.name));
+      return false;
+    }
+    if (spec.cloudChannel && (spec.type != "sensor_msgs/PointCloud2" ||
+                              !spec.fields.empty())) {
+      if (error) {
+        *error = QStringLiteral("topics[%1] 通道 3 需要完整的 sensor_msgs/PointCloud2").arg(index);
+      }
       return false;
     }
     if (!validateFieldPaths(spec.fields, error)) {
@@ -345,6 +361,7 @@ std::string TopicTable::toYamlText() const {
         << ", rate_hz: " << spec.rateHz
         << ", retain: " << (spec.retain ? "true" : "false")
         << ", enabled: " << (spec.enabled ? "true" : "false");
+    if (spec.cloudChannel) out << ", channel: 3";
     if (!spec.fields.empty()) {
       out << ", fields: [";
       for (std::size_t i = 0; i < spec.fields.size(); ++i) {

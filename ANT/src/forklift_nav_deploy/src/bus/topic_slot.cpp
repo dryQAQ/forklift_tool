@@ -10,6 +10,7 @@ void TopicSlot::configure(const TopicSpec& spec) {
   spec_ = spec;
   latest_.clear();
   hasValue_ = false;
+  hasUnpublishedValue_ = false;
   seq_ = 0;
   published_ = 0;
   lastPublishNs_ = 0;
@@ -21,6 +22,7 @@ void TopicSlot::update(std::string payload) {
   std::lock_guard<std::mutex> lock(mutex_);
   latest_ = std::move(payload);
   hasValue_ = true;
+  hasUnpublishedValue_ = true;
   lastUpdateMs_ = static_cast<std::int64_t>(QDateTime::currentMSecsSinceEpoch());
 }
 
@@ -32,13 +34,14 @@ bool TopicSlot::hasValue() const {
 bool TopicSlot::poll(std::int64_t nowNs, std::int64_t periodNs, std::string* payload,
                      std::uint32_t* seq, std::uint8_t* flags) {
   std::lock_guard<std::mutex> lock(mutex_);
-  if (!hasValue_) return false;
+  if (!hasValue_ || (spec_.cloudChannel && !hasUnpublishedValue_)) return false;
   if (hasPublished_ && periodNs > 0 && nowNs - lastPublishNs_ < periodNs) return false;
 
   if (payload != nullptr) *payload = latest_;
   ++seq_;
   if (seq == 0) seq_ = 1;  // 0 保留给“尚无数据”，避免回绕后客户端误判
   ++published_;
+  hasUnpublishedValue_ = false;
   lastPublishNs_ = nowNs;
   hasPublished_ = true;
   if (seq != nullptr) *seq = seq_;

@@ -20,6 +20,7 @@ struct TopicSpec {
   bool retain{false};               // 订阅瞬间回放最新值
   bool enabled{true};
   std::vector<std::string> fields;  // 空 = 全量；"*" = 全量
+  bool cloudChannel{false};          // 通道 3 的 ROS PointCloud2 二进制流
 };
 
 struct BusConfig {
@@ -59,6 +60,7 @@ struct BusConfig {
    * 所有路径都必须落在此目录之下，越界返回 sandbox-violation。
    */
   std::string fsRoot;
+  std::string logRoot;
   /**
    * @brief 感知桥接 Business 服务在线校验模式（bus.yaml 顶层的
    * perception_service_check_mode）。

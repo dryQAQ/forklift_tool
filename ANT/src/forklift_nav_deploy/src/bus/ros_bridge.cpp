@@ -96,6 +96,26 @@ bool RosBridge::subscribeGeneric(const TopicSpec& spec, QString* error) {
           std::lock_guard<std::mutex> lock(state->mutex);
           if (state->failed) return;
 
+          if (state->spec.cloudChannel) {
+            if (message->getDataType() != state->spec.type) {
+              ++decodeErrorCount_;
+              ROS_WARN_STREAM_THROTTLE(10.0, "bus: " << state->spec.name
+                                                     << " 需要 sensor_msgs/PointCloud2");
+              return;
+            }
+            // 通道 3 直接传 ROS 消息字节，保留点字段、时间戳与坐标系。
+            std::string body = "ANTROS1\n" + state->spec.name;
+            body.push_back('\0');
+            const std::size_t headerSize = body.size();
+            body.resize(headerSize + message->size());
+            ros::serialization::OStream stream(
+                reinterpret_cast<std::uint8_t*>(&body[headerSize]), message->size());
+            message->write(stream);
+            if (sink_) sink_(state->spec.tid, std::move(body));
+            ++messageCount_;
+            return;
+          }
+
           if (!state->decoder) {
             MsgDefinition definition;
             std::string parseError;

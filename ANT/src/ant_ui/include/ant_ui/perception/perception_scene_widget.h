@@ -10,6 +10,7 @@
 
 #include "ant_ui/perception/perception_types.h"
 
+#include <QHash>
 #include <QMatrix4x4>
 #include <QOpenGLFunctions_3_3_Core>
 #include <QOpenGLShaderProgram>
@@ -34,6 +35,7 @@ public:
 
   void setConfig(const PerceptionConfig& config);
   const PerceptionConfig& config() const { return config_; }
+  void setLiveClouds(const QHash<QString, QVector<Point3f>>& clouds, bool intrusion);
   void setIntrusionCloud(const QVector<Point3f>& points);
   void setCalibrationCloud(const QVector<Point3f>& points);
   void clearIntrusionCloud();
@@ -56,8 +58,8 @@ public:
   void resetView();
   bool isOpenGLAvailable() const { return glReady_; }
   QString openGLMessage() const { return glMessage_; }
-  int intrusionPointCount() const { return intrusionCloud_.size(); }
-  int calibrationPointCount() const { return calibrationCloud_.size(); }
+  int intrusionPointCount() const { return intrusionCloud_.size() + (liveIntrusion_ ? liveCount_ : 0); }
+  int calibrationPointCount() const { return calibrationCloud_.size() + (liveIntrusion_ ? 0 : liveCount_); }
 
 signals:
   void renderInfoChanged();
@@ -87,6 +89,11 @@ private:
   void drawBatch(const Batch& batch, unsigned int mode);
   void rebuildGeometry();
   void rebuildCloudGeometry();
+  void rebuildLiveGeometry();
+  QHash<QString, QVector<Point3f>> liveClouds_;
+  QHash<QString, Batch> liveBatches_;
+  bool liveIntrusion_{false};
+  int liveCount_{0};
   void rebuildVehicleGeometry();
   void rebuildGrid(QVector<float>* lines) const;
   QMatrix4x4 viewProjection() const;

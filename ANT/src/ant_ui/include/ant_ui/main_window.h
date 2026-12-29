@@ -52,6 +52,7 @@ namespace protocol
 {
 class VehicleServer;
 class VehicleClient;
+class VehicleLogReceiver;
 class TopicRouter;
 class FrameQueue;
 class FrameDispatcher;
@@ -70,6 +71,7 @@ class AntMessageManager;
 class ShortcutOverviewDialog;
 class StatusMessagePopup;
 class WindowTitleBar;
+class VehicleLogProgressDialog;
 /** @brief 设置窗口的编辑结果与链路快照（定义见 ui/settings_dialog.h）。 */
 struct SettingsValues;
 struct SettingsLinkSnapshot;
@@ -129,6 +131,7 @@ private:
   void createMenus();
   /** @brief 全局菜单「日志 → 导出日志」：将后台输出和操作日志保存到本机或车体。 */
   void exportLogs();
+  void receiveVehicleLogs();
   void exportLogsToVehicle(const QString& suggestedName, const QString& toolPage);
   QString logToolPageTitle(int pageIndex) const;
   void recordMouseClick(QWidget* widget, const QMouseEvent& event);
@@ -380,6 +383,8 @@ private:
   protocol::TopicFilter effectiveTopicFilter() const;
   /** @brief 网关支持动态订阅时下发一次有效订阅（两处 pong 路径共用）。 */
   void sendPendingTopicSubscription();
+  void updateCloudTopicSubscriptions(const QJsonObject& pong);
+  void sendCloudTopicSubscription();
   /** @brief 低频控制帧（pong/status/subscribe）；在 GUI 线程执行。 */
   void onControlFrame(const QJsonObject& envelope);
   /** @brief IO 线程已解码的 fs 响应：转交文件服务，不再解析 base64。 */
@@ -492,6 +497,9 @@ private:
   /** @brief 正在做车体文件同步读取：阻止菜单重复进入嵌套请求。 */
   bool vehicleFileBusy_{false};
   bool vehicleLogExportInProgress_{false};
+  QString vehicleLogState_;
+  std::unique_ptr<protocol::VehicleLogReceiver> vehicleLogReceiver_;
+  QPointer<ui::VehicleLogProgressDialog> vehicleLogProgress_;
   QMenuBar* menuBar_{nullptr};
   ui::WindowTitleBar* titleBar_{nullptr};
   QMenu* windowMenu_;
@@ -578,6 +586,9 @@ private:
   /** @brief 正在自动升级 v2：升级会主动重建链路，断开日志要写清楚原因。 */
   bool protocolUpgradeInFlight_{false};
   bool subscribeSent_{false};
+  bool cloudWindowSupported_{false};
+  QStringList cloudTopics_;
+  QStringList subscribedCloudTopics_;
   /** @brief 网关是否启用文件服务（bus.yaml 的 fs_root 有效）。 */
   bool gatewaySupportsFileService_{false};
   /** @brief 已提示过“未设置车体模型”：只在首条 pong 后说一次，避免每 2 s 刷日志。 */

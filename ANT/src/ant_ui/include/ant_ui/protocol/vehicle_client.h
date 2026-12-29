@@ -118,8 +118,15 @@ public:
   /** @brief 最近一次连接关闭时 HP-Socket 上报的错误码（0 通常是我们主动关闭）。 */
   int lastCloseError() const { return lastCloseErrorCode_.load(); }
 
+  /** @brief 只控制七路实时点云在接收端的过滤，保持车端订阅。 */
+  void setPerceptionCloudDisplay(bool enabled) { perceptionCloudDisplay_.store(enabled); }
+  /** @brief 更新通道 3 订阅列表及网关支持的接收窗口。 */
+  bool subscribeCloudTopics(const QStringList& topics, QString* error, bool cloudWindow = false);
+
   /** @brief 指定通道是否已连接（v1 下只有 Realtime 有效）。 */
   bool channelConnected(Channel channel) const;
+  quint64 vehicleLogConnection() const;
+  bool sendVehicleLogFrame(quint64 connection, const QByteArray& body);
 
 signals:
   void connectedToPeer(const QString& host, quint16 port);
@@ -130,6 +137,7 @@ signals:
   void protocolError(const QString& error);
   void statusChanged(const QString& text);
   void channelConnectedChanged(int channel, bool connected);
+  void vehicleLogFrame(quint64 connection, const QByteArray& body);
   /** @brief v2 不可用、自动回退到 v1 单连接（reason 可直接展示给用户）。 */
   void protocolDowngraded(const QString& reason);
 
@@ -178,6 +186,8 @@ private:
   quint16 port_{0};
   bool wanted_{false};
   std::atomic<bool> protocolV2_{false};
+  std::atomic<bool> cloudWindow_{false};
+  std::atomic<bool> perceptionCloudDisplay_{false};
   std::atomic<bool> v2ProbeTried_{false};
   std::atomic<bool> v2FallbackEnabled_{true};
   std::atomic<int> v2FallbackFailures_{3};
@@ -190,6 +200,7 @@ private:
   std::atomic<bool> closingByUs_{false};
   /** @brief 每次新会话/换址递增；排队的回退请求靠它丢弃过期请求。 */
   std::atomic<quint64> sessionGeneration_{0};
+  std::atomic<quint64> vehicleLogGeneration_{1};
 };
 
 }  // namespace protocol

@@ -101,6 +101,8 @@ signals:
   void perceptionFrame(const QJsonObject& envelope, qint64 receivedAtMs);
   /** @brief 感知显示点云二进制帧；只在页面启用时转发。 */
   void perceptionCloudFrame(const QByteArray& body, int channel, qint64 receivedAtMs);
+  /** @brief 通道 3 上收到的 ROS1 序列化 sensor_msgs/PointCloud2。 */
+  void pointCloudTopicFrame(const QString& topic, const QByteArray& message, qint64 receivedAtMs);
   /** @brief 协议问题，最多 1 次/秒。 */
   void protocolIssue(const QString& text);
 

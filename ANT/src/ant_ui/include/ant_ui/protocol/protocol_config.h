@@ -75,6 +75,7 @@ public:
   int fileWindow() const { return fileWindow_; }
   int requestTimeoutMs() const { return requestTimeoutMs_; }
   int totalTimeoutMs() const { return totalTimeoutMs_; }
+  int vehicleLogRateMiB() const { return vehicleLogRateMiB_; }
 
   std::size_t realtimeBodyBytes() const { return realtimeBodyBytes_; }
   std::size_t fileBodyBytes() const { return fileBodyBytes_; }
@@ -101,6 +102,7 @@ private:
   int fileWindow_{4};
   int requestTimeoutMs_{5000};
   int totalTimeoutMs_{30000};
+  int vehicleLogRateMiB_{64};
   std::size_t realtimeBodyBytes_{64 * 1024};
   std::size_t fileBodyBytes_{1024 * 1024};
   std::size_t cloudBodyBytes_{4 * 1024 * 1024};

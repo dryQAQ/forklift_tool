@@ -3,10 +3,12 @@
 #include "ant_ui/view/map_view_window.h"
 
 #include "ant_ui/ui/menu_settings.h"
+#include "ant_ui/ui/log_server_settings.h"
 
 #if defined(ANT_UI_HAVE_TOOL)
 #if defined(ANT_UI_DEPLOY_PAGE)
 #include "forklift_nav_deploy/ui/editor_log_widget.h"
+#include "ant_ui/ui/operation_log_dialog.h"
 #include "ant_ui/tool/json_editor_page.h"
 #include "ant_ui/tool/vehicle_perception_config_io.h"
 #include "ant_ui/tool/vehicle_signal_config_io.h"
@@ -25,6 +27,7 @@
 #include "ant_ui/protocol/protocol_config.h"
 #include "ant_ui/protocol/topic_router.h"
 #include "ant_ui/protocol/vehicle_client.h"
+#include "ant_ui/protocol/vehicle_log_receiver.h"
 #include "ant_ui/teleop/teleop_controller.h"
 #include "ant_ui/ui/debug_mailbox.h"
 #include "ant_ui/ui/ui_lag_monitor.h"
@@ -55,6 +58,7 @@
 #include "ant_ui/ui/vehicle_file_browser_dialog.h"
 #include "ant_ui/ui/vehicle_connection_prompt.h"
 #include "ant_ui/ui/log_server_dialog.h"
+#include "ant_ui/ui/vehicle_log_progress_dialog.h"
 #include "ant_ui/perception/perception_page.h"
 // 站点名标签颜色的默认值在 config_store.h 里是 header-only 函数；纯壳构建也用它，
 // 因此不放在 ANT_UI_HAVE_TOOL 分支里（不引用 ConfigStore 的链接符号）。
@@ -695,8 +699,12 @@ MainWindow::MainWindow(quint16 autoListenPort, QWidget* parent)
             linkHealth_.reset();
             pendingPings_.clear();
             subscribeSent_ = false;
+            cloudTopics_.clear();
+            cloudWindowSupported_ = false;
+            subscribedCloudTopics_.clear();
             gatewaySupportsDynamicTopics_ = false;
             gatewaySupportsFileService_ = false;
+            vehicleLogState_.clear();
             if (perceptionPage_ != nullptr)
             {
               // 感知控制走通道 2，不能只凭通道 1 已连接就认为控制链路就绪。
@@ -786,6 +794,7 @@ MainWindow::MainWindow(quint16 autoListenPort, QWidget* parent)
     linkHealth_.reset();
     gatewaySupportsDynamicTopics_ = false;
     gatewaySupportsFileService_ = false;
+    vehicleLogState_.clear();
     subscribeSent_ = false;
     if (perceptionPage_ != nullptr)
     {
@@ -849,10 +858,16 @@ MainWindow::MainWindow(quint16 autoListenPort, QWidget* parent)
   // 感知控制 JSON 走通道 2。通道 2 会独立断开/重连（connId 随之改变），
   // 必须让感知控制器同步清理旧会话并重新 hello；只看通道 1 的连接状态不够。
   connect(client_, &protocol::VehicleClient::channelConnectedChanged, this,
-          [this](int channel, bool) {
+          [this](int channel, bool connected) {
             if (channel == static_cast<int>(protocol::Channel::File))
             {
               refreshPerceptionControlConnected();
+            }
+            else if (channel == static_cast<int>(protocol::Channel::Cloud))
+            {
+              subscribedCloudTopics_.clear();
+              if (!connected && perceptionPage_) perceptionPage_->clearTopicClouds();
+              if (connected) sendCloudTopicSubscription();
             }
           });
 
@@ -1128,6 +1143,14 @@ void MainWindow::closeEvent(QCloseEvent* event)
   // 置位后在 eventFilter 中不再拦截 Dock 的 Close，避免退出过程中
   // 对正在销毁的窗口调用 raise/activateWindow。
   shuttingDown_ = true;
+  if (vehicleLogProgress_)
+  {
+    if (vehicleLogProgress_->isActive())
+    {
+      vehicleLogReceiver_->cancel();
+    }
+    vehicleLogProgress_->hide();
+  }
 
   // 日志服务器窗口是独立顶层窗口且 WA_DeleteOnClose：不显式关它，主窗口关闭后
   // 它仍是最后一个可见窗口，QApplication 不会退出（用户感知为“关闭程序卡住”），
@@ -1158,6 +1181,7 @@ void MainWindow::closeEvent(QCloseEvent* event)
 
 MainWindow::~MainWindow()
 {
+  vehicleLogReceiver_.reset();
   // 先等缓存 worker 结束：worker 完成时会 queued 回窗口。此时事件循环已不再处理，
   // waitForDone 返回后由 Qt 在对象销毁时清理这些事件，避免 post 到半析构对象。
   fileCachePool_.waitForDone();
@@ -1956,6 +1980,7 @@ void MainWindow::disconnectFromVehicleInternal(const QString& statusText)
   pendingPings_.clear();
   gatewaySupportsDynamicTopics_ = false;
   gatewaySupportsFileService_ = false;
+  vehicleLogState_.clear();
   subscribeSent_ = false;
   vehicleHost_.clear();
   vehiclePort_ = 0;
@@ -2197,6 +2222,7 @@ void MainWindow::handleClientFrame(const QByteArray& body, quint16 reserved, int
     gatewaySupportsFileService_ = false;
     bool supportsV2 = false;
     const QJsonArray capabilities = content.value(QStringLiteral("capabilities")).toArray();
+    vehicleLogState_ = content.value(QStringLiteral("vehicle_log_state")).toString();
     for (const QJsonValue& capability : capabilities)
     {
       if (capability.toString() == QStringLiteral("dynamic-topics"))
@@ -2237,6 +2263,7 @@ void MainWindow::handleClientFrame(const QByteArray& body, quint16 reserved, int
     applyVehiclePerceptionConfig(ant_ui::tool::parseVehiclePerceptionConfig(content));
     refreshPerceptionControlConnected();
     sendPendingTopicSubscription();
+    updateCloudTopicSubscriptions(content);
 #if defined(ANT_UI_DEPLOY_PAGE)
     // 文件服务能力可用且部署页仍空白时，自动读取车体默认地图/点云。
     // 同一链路只会真正启动一次；重复 pong 不再写通信日志。
@@ -2379,6 +2406,7 @@ void MainWindow::onControlFrame(const QJsonObject& envelope)
     gatewaySupportsFileService_ = false;
     bool supportsV2 = false;
     const QJsonArray capabilities = content.value(QStringLiteral("capabilities")).toArray();
+    vehicleLogState_ = content.value(QStringLiteral("vehicle_log_state")).toString();
     for (const QJsonValue& capability : capabilities)
     {
       if (capability.toString() == QStringLiteral("dynamic-topics"))
@@ -2437,6 +2465,7 @@ void MainWindow::onControlFrame(const QJsonObject& envelope)
     applyVehiclePerceptionConfig(ant_ui::tool::parseVehiclePerceptionConfig(content));
     refreshPerceptionControlConnected();
     sendPendingTopicSubscription();
+    updateCloudTopicSubscriptions(content);
 #if defined(ANT_UI_DEPLOY_PAGE)
     // 文件服务能力可用且部署页仍空白时，自动读取车体默认地图/点云。
     if (gatewaySupportsFileService_ && jsonDeployPage_ != nullptr)
@@ -4305,10 +4334,6 @@ void MainWindow::createMenus()
   // 「日志 / 快捷键 / 版本帮助」接在「窗口」之后，全部左置、从左到右顺序排列。
   QMenu* logMenu = menuBar_->addMenu(QStringLiteral("日志"));
   logMenu->setObjectName(QStringLiteral("logMenu"));
-  // 「日志服务器」菜单按钮是否显示由 ant_ui.json 的
-  // display.log_server.show_entry 控制（默认 true=显示；false=只隐藏此入口，
-  // action 仍保留、程序内触发/测试仍可访问）。改完重启生效。
-  const bool showLogServerEntry = ui::resolveLogServerShowEntry();
   // 用户要求的入口：菜单栏「日志 → 日志服务器」。选择后在弹出的窗口里填写
   // 服务器/车辆 IP（完整 Base URL）、选择入口并用账号密码登录；窗口内含
   // 「日志下载」与「留存配置」两个页签。主动调用 HTTP 接口，不经过 HP-Socket
@@ -4318,6 +4343,9 @@ void MainWindow::createMenus()
   logServerAction->setToolTip(
       QStringLiteral("连接日志服务器 IP：填写中央服务器或车端局域网入口，登录后下载行车日志或配置留存"));
   connect(logServerAction, &QAction::triggered, this, &MainWindow::openLogServerDialog);
+  QAction* receiveLogAction = logMenu->addAction(QStringLiteral("接收车体日志"));
+  receiveLogAction->setObjectName(QStringLiteral("receiveVehicleLogAction"));
+  connect(receiveLogAction, &QAction::triggered, this, &MainWindow::receiveVehicleLogs);
   QAction* logSeparator = logMenu->addSeparator();
   QAction* exportLogAction = logMenu->addAction(QStringLiteral("导出日志"));
   exportLogAction->setObjectName(QStringLiteral("exportLogAction"));
@@ -4350,14 +4378,16 @@ void MainWindow::createMenus()
   runMenu->menuAction()->setVisible(menuItemVisible(ui::MenuBarItem::Run));
   vehicleFileMenu->menuAction()->setVisible(menuItemVisible(ui::MenuBarItem::VehicleFile));
   windowMenu_->menuAction()->setVisible(menuItemVisible(ui::MenuBarItem::Window));
-  // 「日志」菜单本身保留（里面有「日志服务器」入口）；logging.enabled 只控制本机
-  // 运行日志采集/「导出日志」，不再让整个菜单消失。若「日志服务器」入口被配置
-  // 隐藏且「导出日志」也关闭，则整个「日志」菜单没有可见项，直接隐藏空菜单。
+  // display.log_menu 只控制菜单入口。隐藏导出入口时保留本机日志采集。
+  const auto logItems = ui::resolveLogMenuSettings();
+  const bool showExport = logItems.exportLog && logSettings_.enabled;
+  const bool showBeforeSeparator = logItems.logServer || logItems.receiveVehicleLog;
+  logServerAction->setVisible(logItems.logServer);
+  receiveLogAction->setVisible(logItems.receiveVehicleLog);
+  exportLogAction->setVisible(showExport);
+  logSeparator->setVisible(showBeforeSeparator && showExport);
   logMenu->menuAction()->setVisible(menuItemVisible(ui::MenuBarItem::Log) &&
-                                    (showLogServerEntry || logSettings_.enabled));
-  logServerAction->setVisible(showLogServerEntry);
-  exportLogAction->setVisible(logSettings_.enabled);
-  logSeparator->setVisible(logSettings_.enabled && showLogServerEntry);
+                                    (showBeforeSeparator || showExport));
   settingsAction->setVisible(menuItemVisible(ui::MenuBarItem::Settings));
   shortcutAction->setVisible(menuItemVisible(ui::MenuBarItem::Shortcuts));
   versionHelp->setVisible(menuItemVisible(ui::MenuBarItem::Help));
@@ -4376,7 +4406,7 @@ void MainWindow::createMenus()
     // 允许展示机/定制界面把整个菜单栏藏掉；全隐藏时不留下一条空菜单栏。
     menuBar_->setVisible(false);
     qWarning().noquote()
-        << QStringLiteral("显示配置：全部菜单不可见（display.menus 隐藏或日志功能关闭），"
+        << QStringLiteral("显示配置：display.menus 隐藏了全部菜单，"
                           "菜单栏整体隐藏");
   }
 }
@@ -4534,6 +4564,125 @@ void MainWindow::recordMouseClick(QWidget* widget, const QMouseEvent& event)
       QStringLiteral("鼠标点击"),
       QStringLiteral("[%1] %2").arg(
           logToolPageTitle(pageIndex), name.isEmpty() ? QStringLiteral("未命名按钮") : name));
+}
+
+void MainWindow::receiveVehicleLogs()
+{
+  if (vehicleLogProgress_ && vehicleLogProgress_->isActive())
+  {
+    vehicleLogProgress_->showDetails();
+    return;
+  }
+  if (!ensureVehicleConnected())
+  {
+    return;
+  }
+  const QString title = QStringLiteral("接收车体日志");
+  if (!client_->protocolV2())
+  {
+    QMessageBox::information(this, title, QStringLiteral("接收车体日志需要 v2 文件通道，请检查车体网关版本和协议配置。"));
+    return;
+  }
+  const quint64 connection = client_->vehicleLogConnection();
+  if (connection == 0)
+  {
+    QMessageBox::information(this, title, QStringLiteral("车体文件通道尚未连接，请稍后重试。"));
+    return;
+  }
+  if (vehicleLogState_ != QLatin1String("ready"))
+  {
+    QString text;
+    if (vehicleLogState_ == QLatin1String("unconfigured"))
+    {
+      text = QStringLiteral("车体日志目录不可用，请检查车体网关 bus.yaml 的 bus.log_root。");
+    }
+    else if (!protocol::ProtocolConfig::instance().heartbeatEnabled())
+    {
+      text = QStringLiteral("请开启协议心跳，以获取车体日志接收能力。");
+    }
+    else if (linkHealth_.pongs() == 0)
+    {
+      text = QStringLiteral("正在等待车体网关报告日志接收能力，请稍后重试。");
+    }
+    else
+    {
+      text = QStringLiteral("当前车体网关不支持接收车体日志，请升级网关。");
+    }
+    QMessageBox::information(this, title, text);
+    return;
+  }
+  if (!vehicleLogReceiver_)
+  {
+    vehicleLogReceiver_ = std::make_unique<protocol::VehicleLogReceiver>(client_);
+    connect(vehicleLogReceiver_.get(), &protocol::VehicleLogReceiver::progress, this,
+            [this](qint64 completed, qint64 total, double bytesPerSecond) {
+      if (vehicleLogProgress_ && !shuttingDown_)
+      {
+        vehicleLogProgress_->setProgress(completed, total, bytesPerSecond);
+      }
+    });
+    connect(vehicleLogReceiver_.get(), &protocol::VehicleLogReceiver::finished, this,
+            [this](const QString& path, const QString& error) {
+      if (vehicleLogProgress_ && !shuttingDown_)
+      {
+        vehicleLogProgress_->setFinished(path, error);
+      }
+    });
+  }
+
+  ui::VehicleFileBrowserDialog browser(ui::VehicleFileBrowserDialog::Purpose::ReceiveVehicleLogs,
+      [this, connection](const QString& path, view::IRemoteFs::ListCallback callback) {
+        vehicleLogReceiver_->list(connection, path, std::move(callback));
+      }, this);
+  const bool selected = browser.exec() == QDialog::Accepted;
+  vehicleLogReceiver_->abandonList();
+  if (!selected || shuttingDown_) return;
+
+  QSettings settings;
+  const QString directoryKey = QStringLiteral("vehicleLogReceive/localDirectory");
+  const QString destination = QFileDialog::getExistingDirectory(
+      this, QStringLiteral("选择车体日志的本机保存位置"),
+      settings.value(directoryKey, QDir::homePath()).toString());
+  if (destination.isEmpty() || shuttingDown_) return;
+  if (client_->vehicleLogConnection() != connection)
+  {
+    QMessageBox::warning(this, title, QStringLiteral("车体文件连接已断开或切换，请重新选择车体日志。"));
+    return;
+  }
+  settings.setValue(directoryKey, destination);
+  if (vehicleLogProgress_)
+  {
+    vehicleLogProgress_->hide();
+    vehicleLogProgress_->deleteLater();
+  }
+  vehicleLogProgress_ = new ui::VehicleLogProgressDialog(this);
+  connect(vehicleLogProgress_.data(), &ui::VehicleLogProgressDialog::cancelRequested,
+          vehicleLogReceiver_.get(), &protocol::VehicleLogReceiver::cancel);
+  const QString source = browser.importPath();
+#if defined(ANT_UI_DEPLOY_PAGE)
+  auto* operationLog = jsonDeployPage_ ? jsonDeployPage_->findChild<ui::OperationLogDialog*>() : nullptr;
+  if (operationLog)
+  {
+    const QString displaySource = source.isEmpty() ? QStringLiteral("车体日志根目录") : source;
+    auto* summary = vehicleLogProgress_->createSummary(operationLog->bodyWidget(), displaySource);
+    operationLog->contentLayout()->insertWidget(0, summary);
+    if (auto* log = operationLog->logWidget())
+    {
+      log->log(forklift_nav::ELogOperation::OTHER, QStringLiteral("开始接收车体日志"), displaySource);
+      connect(vehicleLogReceiver_.get(), &protocol::VehicleLogReceiver::finished, summary,
+              [log, displaySource](const QString& path, const QString& error) {
+        const QString result = !path.isEmpty() ? QStringLiteral("车体日志接收完成")
+                             : error.isEmpty() ? QStringLiteral("车体日志接收已取消")
+                                               : QStringLiteral("车体日志接收失败");
+        const QString detail = path.isEmpty() ? error : QDir::toNativeSeparators(path);
+        log->log(forklift_nav::ELogOperation::OTHER, result,
+                 detail.isEmpty() ? displaySource : displaySource + QLatin1Char('\n') + detail);
+      });
+    }
+  }
+#endif
+  vehicleLogProgress_->show();
+  vehicleLogReceiver_->start(connection, source, destination);
 }
 
 void MainWindow::exportLogs()
@@ -4834,6 +4983,15 @@ void MainWindow::setupProtocolPipeline()
               perceptionPage_->handleGatewayFrame(envelope);
             }
           });
+  if (perceptionPage_ != nullptr)
+  {
+    // 在 IO 线程更新每一路的最新帧，避免将多兆字节的历史消息排进 GUI 事件队列。
+    connect(frameDispatcher_, &protocol::FrameDispatcher::pointCloudTopicFrame,
+            frameDispatcher_, [stream = perceptionPage_->cloudStream()](
+                const QString& topic, const QByteArray& message, qint64) {
+              stream->receive(topic, message);
+            }, Qt::DirectConnection);
+  }
   connect(frameDispatcher_, &protocol::FrameDispatcher::perceptionCloudFrame, this,
           [this](const QByteArray& body, int channel, qint64) {
             if (perceptionPage_ != nullptr)
@@ -4896,8 +5054,13 @@ void MainWindow::setupProtocolPipeline()
 
 void MainWindow::shutdownProtocolPipeline()
 {
+  heartbeatTimer_->stop();
   if (client_ != nullptr)
   {
+    // HP-Socket 在停止 Windows 客户端时可以处理已排队的通道关闭通知。
+    // 先断开主窗口订阅，再在 Qt 销毁页面和套接字之前主动停掉连接。
+    disconnect(client_, nullptr, this, nullptr);
+    client_->disconnectFromPeer();
     client_->setInboundQueue(nullptr);
   }
   if (server_ != nullptr)
@@ -5050,12 +5213,19 @@ void MainWindow::setupModuleDocks()
         addModuleDock(tool2Index, tool2Title, createBlankModulePage(tool2Title));
   }
 
-  // 感知控制台：独立握手和专用控制契约，不订阅通用 /forklift_perception/*
-  // 话题。页面禁用时不创建控制器/场景/定时器，FrameDispatcher 同样不转发。
+  // 感知控制走独立握手，通道 3 的七路实时点云可独立显示。
+  // 页面禁用时不创建控制器、场景、定时器或点云解码任务。
   const int perceptionIndex = ui::modulePageIndex(ui::ModulePage::Perception);
   if (isModulePageEnabled(ui::ModulePage::Perception))
   {
     perceptionPage_ = new perception::PerceptionPage(this);
+    // 开关只控制接收侧，切换显示时保持通道 3 的订阅和流量确认。
+    connect(perceptionPage_->controller(), &perception::PerceptionController::stateChanged,
+            this, [this]() {
+              const auto* controller = perceptionPage_->controller();
+              client_->setPerceptionCloudDisplay(controller->topicCloudsAvailable() &&
+                  (controller->intrusionDisplayEnabled() || controller->calibrationDisplayEnabled()));
+            });
     perceptionPage_->applyUiTheme(ui::stationRoutePalette(), ui::toolSidebarPalette(),
                                   ui::toolActionBarPalette());
     // 「解锁编辑」的管理员密码只读本项目 ant_ui.json 的 deployment 段
@@ -5240,6 +5410,59 @@ protocol::TopicFilter MainWindow::effectiveTopicFilter() const
       });
 }
 
+void MainWindow::updateCloudTopicSubscriptions(const QJsonObject& pong)
+{
+  if (client_ == nullptr || !client_->protocolV2() ||
+      !pong.value(QStringLiteral("capabilities")).toArray().contains(QStringLiteral("cloud-topics")))
+  {
+    return;
+  }
+
+  const auto filter = effectiveTopicFilter();
+  QStringList topics;
+  for (const QJsonValue& value : pong.value(QStringLiteral("topics")).toArray())
+  {
+    const QJsonObject item = value.toObject();
+    if (item.value(QStringLiteral("channel")).toInt() != static_cast<int>(protocol::Channel::Cloud))
+    {
+      continue;
+    }
+    const QString topic = item.value(QStringLiteral("topic")).toString();
+    if (topic.isEmpty()) continue;
+    const auto& rules = filter.rules();
+    const bool wanted = !filter.isList() ||
+        std::any_of(rules.cbegin(), rules.cend(), [&topic](const protocol::TopicRule& rule) {
+          return rule.name.endsWith(QLatin1Char('*'))
+                     ? topic.startsWith(rule.name.left(rule.name.size() - 1))
+                     : topic == rule.name;
+        });
+    if (wanted) topics.append(topic);
+  }
+  topics.removeDuplicates();
+  topics.sort();
+  cloudWindowSupported_ = pong.value(QStringLiteral("capabilities")).toArray()
+                              .contains(QStringLiteral("cloud-window"));
+  cloudTopics_ = topics;
+  sendCloudTopicSubscription();
+}
+
+void MainWindow::sendCloudTopicSubscription()
+{
+  if (!client_ || !client_->connected() || !client_->protocolV2() ||
+      !client_->channelConnected(protocol::Channel::Cloud)) return;
+
+  if (cloudTopics_ == subscribedCloudTopics_) return;
+  QString error;
+  if (client_->subscribeCloudTopics(cloudTopics_, &error, cloudWindowSupported_))
+  {
+    subscribedCloudTopics_ = cloudTopics_;
+  }
+  else
+  {
+    qWarning().noquote() << QStringLiteral("下发实时点云订阅失败：%1").arg(error);
+  }
+}
+
 void MainWindow::sendPendingTopicSubscription()
 {
   if (subscribeSent_ || client_ == nullptr || !gatewaySupportsDynamicTopics_ ||
@@ -5248,7 +5471,11 @@ void MainWindow::sendPendingTopicSubscription()
     return;
   }
 
-  const protocol::TopicFilter activeFilter = effectiveTopicFilter();
+  // 七路实时点云始终经通道 3 请求，不能再经普通通道重复订阅。
+  const protocol::TopicFilter activeFilter = effectiveTopicFilter().filtered(
+      [](const protocol::TopicRule& rule) {
+        return !perception::PerceptionCloudStream::accepts(rule.name);
+      });
   QString subscribeError;
   if (client_->subscribeTopics(activeFilter.entries(), activeFilter.rates(), &subscribeError))
   {

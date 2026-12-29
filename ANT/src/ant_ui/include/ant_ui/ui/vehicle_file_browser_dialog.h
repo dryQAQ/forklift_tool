@@ -14,6 +14,8 @@
 #include <QList>
 #include <QString>
 
+#include <functional>
+
 #include "ant_ui/storage/remote_fs.h"
 #include "ant_ui/ui/ant_dialog.h"
 
@@ -63,8 +65,10 @@ public:
     SavePerceptionBundle,
     /** 导出日志到车体：只选保存目录，文件名由调用方另问。 */
     SaveLogArchive,
+    ReceiveVehicleLogs,
   };
 
+  using ListEntries = std::function<void(const QString&, view::IRemoteFs::ListCallback)>;
   /**
    * @param fs 已连接的车体文件系统（不接管所有权）。
    * @param purpose 浏览或某一种导入；决定标题、可选文件类型与底部按钮。
@@ -73,6 +77,7 @@ public:
   explicit VehicleFileBrowserDialog(view::RemoteVehicleFs* fs, Purpose purpose,
                                     const QString& initialPath = QString(),
                                     QWidget* parent = nullptr);
+  VehicleFileBrowserDialog(Purpose purpose, ListEntries listEntries, QWidget* parent = nullptr);
   ~VehicleFileBrowserDialog() override;
 
   Purpose purpose() const { return purpose_; }
@@ -113,6 +118,8 @@ protected:
   void reject() override;
 
 private:
+  VehicleFileBrowserDialog(view::RemoteVehicleFs* fs, Purpose purpose,
+                           const QString& initialPath, ListEntries listEntries, QWidget* parent);
   void buildUi();
   void connectSignals();
   bool navigateTo(const QString& path);
@@ -139,12 +146,13 @@ private:
   QString importHint() const;
 
   static QString titleForPurpose(Purpose purpose);
-  static QString displayRemotePath(const QString& path);
+  QString displayRemotePath(const QString& path) const;
   static QString describeType(const QString& path, bool isDirectory);
   static QString formatSize(qint64 bytes);
   static QString formatTime(const QDateTime& time);
 
   view::RemoteVehicleFs* fs_{nullptr};
+  ListEntries listEntries_;
   Purpose purpose_{Purpose::Browse};
   QString currentPath_;
   QString lastListError_;

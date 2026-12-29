@@ -27,6 +27,7 @@ public:
   void setRealProgress(int targetValue);
   void setIndeterminate(bool enabled);
   bool isIndeterminate() const { return indeterminate_; }
+  void setGradientColors(const QColor& track, const QColor& start, const QColor& end);
   /** @brief 按当前界面主题重建底色、进度色和成功色。 */
   void reloadTheme();
 
@@ -37,6 +38,7 @@ private:
   QColor background_;
   QColor chunk_;
   QColor success_;
+  QColor gradientEnd_;
   QVariantAnimation* animation_{nullptr};
   QVariantAnimation* indeterminateAnimation_{nullptr};
   bool indeterminate_{false};

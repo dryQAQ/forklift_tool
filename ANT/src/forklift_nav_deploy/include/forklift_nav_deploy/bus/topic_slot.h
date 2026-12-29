@@ -55,6 +55,7 @@ class TopicSlot {
   TopicSpec spec_;
   std::string latest_;
   bool hasValue_{false};
+  bool hasUnpublishedValue_{false};
   std::uint32_t seq_{0};
   std::uint64_t published_{0};
   std::int64_t lastPublishNs_{0};

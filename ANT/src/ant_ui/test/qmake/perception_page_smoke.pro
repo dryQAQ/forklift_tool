@@ -16,6 +16,7 @@ SOURCES += \
     $$PKG/src/perception/perception_local_store.cpp \
     $$PKG/src/perception/perception_config_bundle.cpp \
     $$PKG/src/perception/perception_profile_store.cpp \
+    $$PKG/src/perception/perception_cloud_stream.cpp \
     $$PKG/src/perception/perception_scene_widget.cpp \
     $$PKG/src/perception/perception_box_editor.cpp \
     $$PKG/src/perception/perception_preview.cpp \

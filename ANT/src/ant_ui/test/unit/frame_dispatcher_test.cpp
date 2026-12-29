@@ -211,6 +211,39 @@ TEST(FrameDispatcher, DisabledCloudSkipsDecode)
   dispatcher.stop();
 }
 
+TEST(FrameDispatcher, RosPointCloudTopicRequiresCloudChannel)
+{
+  auto queue = std::make_shared<ant_ui::protocol::FrameQueue>();
+  ant_ui::protocol::FrameDispatcher dispatcher;
+  dispatcher.setQueue(queue);
+  dispatcher.setCloudIngestEnabled(false);
+
+  QString receivedTopic;
+  QVector<QByteArray> received;
+  QObject::connect(&dispatcher, &ant_ui::protocol::FrameDispatcher::pointCloudTopicFrame,
+                   [&](const QString& topic, const QByteArray& body, qint64) {
+                     receivedTopic = topic;
+                     received.append(body);
+                   });
+  dispatcher.start();
+
+  const QString topic = QStringLiteral("/forklift_perception/debug/points_fused");
+  const QByteArray message(1024 * 1024, '\0');
+  const QByteArray body = QByteArrayLiteral("ANTROS1\n") + topic.toUtf8() + '\0' + message;
+  auto wrongChannel = makeFrame(body);
+  wrongChannel.channel = 1;
+  auto cloudChannel = makeFrame(body);
+  cloudChannel.channel = 3;
+  ASSERT_TRUE(queue->push(wrongChannel));
+  ASSERT_TRUE(queue->push(cloudChannel));
+  ASSERT_TRUE(waitUntil([&dispatcher, &received]() {
+    return dispatcher.stats().parseErrors == 1 && received.size() == 1;
+  }));
+  EXPECT_EQ(receivedTopic, topic);
+  EXPECT_EQ(received.first(), message);
+  dispatcher.stop();
+}
+
 int main(int argc, char** argv)
 {
   ::testing::InitGoogleTest(&argc, argv);

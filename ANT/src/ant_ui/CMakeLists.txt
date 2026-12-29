@@ -327,6 +327,7 @@ set(ANT_UI_PROTOCOL_SOURCES
   src/protocol/tcp_socket.cpp
   src/protocol/vehicle_server.cpp
   src/protocol/vehicle_client.cpp
+  src/protocol/vehicle_log_receiver.cpp
   src/protocol/link_health.cpp
   src/protocol/topic_filter.cpp
   src/protocol/remote_file_cache.cpp
@@ -357,6 +358,7 @@ set(ANT_UI_UI_SOURCES
   src/ui/status_message_popup.cpp
   src/ui/material_progress_bar.cpp
   src/ui/point_cloud_transfer_progress_dialog.cpp
+  src/ui/vehicle_log_progress_dialog.cpp
   # 主窗口自绘标题栏（系统无边框窗口）。
   src/ui/window_title_bar.cpp
   # 操作日志窗口（AntDialog 浅色卡片 + 搜索/过滤/复制/清空）。
@@ -424,6 +426,7 @@ set(ANT_UI_PERCEPTION_SOURCES
   src/perception/perception_types.cpp
   src/perception/perception_protocol.cpp
   src/perception/perception_controller.cpp
+  src/perception/perception_cloud_stream.cpp
   src/perception/perception_scene_widget.cpp
   src/perception/perception_box_editor.cpp
   src/perception/perception_preview.cpp
@@ -929,6 +932,8 @@ if(ANT_UI_BUILD_TESTS)
   # ---- 协议解析线程：一次解析、fs 解码、UI/调试投递 ----
   set(ANT_UI_FRAME_DISPATCHER_TEST_SOURCES
     test/unit/frame_dispatcher_test.cpp
+    src/perception/perception_protocol.cpp
+    src/perception/perception_types.cpp
     src/protocol/frame_queue.cpp
     src/protocol/frame_dispatcher.cpp
     src/protocol/topic_router.cpp

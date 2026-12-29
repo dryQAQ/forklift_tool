@@ -50,6 +50,11 @@ bool GatewayServer::sendFrame(ConnId connId, const FrameMeta& meta,
                               std::string_view body) {
   if (!running_.load()) return false;
 
+  const std::string frame = meta.version == ProtocolVersion::V2
+                                ? encodeFrameV2(body, meta.channel)
+                                : encodeFrame(body);
+  if (frame.empty()) return false;
+
   std::lock_guard<std::mutex> mapLock(mutex_);
   const auto it = conns_.find(connId);
   if (it == conns_.end()) return false;
@@ -57,11 +62,6 @@ bool GatewayServer::sendFrame(ConnId connId, const FrameMeta& meta,
   state.version = meta.version;
   state.channel = meta.channel;
   state.metaKnown = true;
-
-  const std::string frame = meta.version == ProtocolVersion::V2
-                                ? encodeFrameV2(body, meta.channel)
-                                : encodeFrame(body);
-  if (frame.empty()) return false;
 
   std::lock_guard<std::mutex> sendLock(state.sendMutex);
   return server_->Send(connId,

@@ -1,0 +1,281 @@
+# ============================================================================
+# windows_bus_gateway 配置：车体侧唯一对外 TCP 端口的进程。
+# Windows 端的 ant_ui 通过网线/WiFi 连这里的 bind:port 取数。
+# ----------------------------------------------------------------------------
+# 配置优先级（高 → 低）：
+#   1. rosrun/roslaunch 参数 _bus_config:=/path/to/bus.yaml
+#   2. ~/.config/windows_bus_gateway/bus.yaml（现场推荐改这里）
+#   3. ~/.config/forklift_nav_deploy/bus.yaml（旧位置，只读兼容）
+#   4. <包目录>/config/bus.yaml（本文件，包内默认）
+#
+# 注意：用户目录只要存在同名配置，就会**整体覆盖**本文件；改本文件前先确认
+# 实际生效的是哪一份（./start.sh status 会打印路径）。
+#
+# 模块索引：
+#   [1] bus              监听、连接数、帧上限、协议版本、文件服务沙箱
+# ----------------------------------------------------------------------------
+# 帧格式默认 v2（16 字节头 + channel 1/2/3），旧客户端仍可用 v1（8 字节头）。
+# 网关按每条连接的首帧自动判定版本；v2 的 file/cloud 连接不订阅话题。
+#   [2] signal_config    车体上两份业务配置的路径（声光/状态约束）
+#   [3] discovery        自动发现 ROS 话题与限流
+#   [4] topics           静态话题表（tid/类型/频率/启用/字段裁剪）
+#   [5] topic_allowlist  话题通行白名单（开关；关闭时不限制）
+#   [6] publish          允许 Windows 下行发布的话题
+#
+# 修改后需重启网关（独立进程没有 CLI 热重载入口）。
+# ============================================================================
+
+# ============================================================================
+# [1] 监听与运行参数（bus:）
+# ============================================================================
+bus:
+  # 总开关：false = 网关不启动（进程退出）。
+  enabled: true
+  # 监听地址：
+  #   0.0.0.0          → 所有网卡（默认；笔记本通过网线/WiFi 连车体取数）
+  #   192.168.1.185    → 只监听这一块网卡（车体多网卡、只想在一个网段暴露时用）
+  #   127.0.0.1        → 仅本机调试
+  bind: 0.0.0.0
+  # 自身 IP：车体上供 Windows 连接的那块网卡地址。
+  # 仅用于启动日志、gw status 与 pong 的告知/诊断，**不参与监听**（监听仍看 bind）。
+  # 车体有多块网卡时建议填写，避免脚本靠 hostname -I 猜错；
+  # 留空 = 不指定（pong 不含该字段，脚本自动探测本机地址）。
+  self_ip: ""
+  # TCP 端口：Windows 端 ant_ui --connect <车体IP>:9100 使用；必须在 1024..65535。
+  port: 9100
+  # 最大同时连接数：v2 客户端一台会开 3 条连接（实时/文件/点云），
+  # 默认 24 约等于 8 台客户端；旧 v1 客户端只占 1 条。
+  max_clients: 24
+  # v1（8 字节头）单帧 body 上限（字节）：入站超限断链，出站数据超限丢弃。
+  # v2 的单帧上限看下面的 limits（按 channel 分档）。
+  max_frame_bytes: 1048576
+  # 新连接首帧等待时间（毫秒）：网关靠首帧判定 v1/v2；超时仍无首帧时
+  # 按 v1 兼容处理并全推话题（照顾“只收不发”的旧客户端）。
+  # 0 = 关闭该兜底；范围 0..5000。
+  first_frame_timeout_ms: 500
+  # v2 各通道单帧 body 上限（字节）：channel 1 实时、2 文件、3 点云。
+  # 必须满足 realtime <= file <= cloud；入站超限断链，出站数据超限丢弃。
+  limits:
+    realtime_body_bytes: 65536
+    file_body_bytes: 1048576
+    cloud_body_bytes: 4194304
+  # 主线程排空/推送节拍（毫秒），必须在 1..200。
+  drain_interval_ms: 10
+  # 文件服务沙箱：客户端（Windows 端 ant_ui）只能读写这个目录之下的路径。
+  # ~ 会被展开为运行用户的 $HOME。
+  #   留空 / 目录不存在 → 所有 fs 请求都被拒绝（能看实时数据，但
+  #                        「从车体打开地图」「保存回车体」会失败）
+  #   ~/work           → 就是 /home/<用户>/work，地图可放在它下面
+  #                        （例如 ~/work/MAPS/load 是一个 JSON v2 地图目录）
+  fs_root: ~/work
+  # 接收车体日志的只读目录。支持绝对路径或 ~/ 开头，留空则不开放。
+  log_root: ~/work
+  # 单连接待发字节超过此值时丢帧（慢客户端只影响自己，见 publishDue）。
+  backpressure_bytes: 8388608
+
+# ============================================================================
+# 感知控制台桥接（op=perception）Business 服务在线校验
+# ----------------------------------------------------------------------------
+# 网关据此决定 pong 是否声明 perception-console 能力（后台每 3 秒复核）：
+#   0 = 严格（默认）：7 个 /forklift_perception/* Business 服务全部在线才宣告；
+#   1 = 宽松：7 个服务里任意 1 个在线即可宣告；
+#   2 = 不检查服务是否在线（仅调试用）：桥接自身初始化成功就始终宣告；
+#       感知程序没运行时客户端会先握手成功，随后请求得到 service-unavailable。
+# 只影响 perception-console 能力位与 op=perception 入口，不影响普通话题总线。
+# ============================================================================
+perception_service_check_mode: 2
+
+# ============================================================================
+# [2] 车体配置路径（signal_config:）
+# ----------------------------------------------------------------------------
+# 车体配置（声光输出 / 业务状态约束）两份 YAML 在**车体上**的路径。
+# 配置后网关在 pong 里上报绝对路径（并声明 signal-config 能力），Windows 端
+# 「配置 → 车体配置」就直接编辑这两份车体文件，经文件服务读写、覆盖前备份、
+# 带 expect_sha256 冲突检测；不配则不上报，客户端回退本机
+# ~/work/workspace/config/sensor/ 布局（笔记本上看不到车体的配置）。
+# 规则：两条必须成对、不相同、绝对路径或 ~/ 开头；fs_root 不可用时整组不生效。
+# ============================================================================
+signal_config:
+  outputs: ~/work/workspace/config/sensor/signal_outputs_light_strip.yaml
+  constraints: ~/work/workspace/config/sensor/legacy_state_constraints.yaml
+
+# ============================================================================
+# [3] 自动发现（discovery:）
+# ----------------------------------------------------------------------------
+# 网关自己发现并订阅 ROS 话题，客户端用 ant_ui.json / subscribe 决定收哪些。
+# 关掉 enabled 即回到"只订阅 topics: 里静态声明的话题"的旧行为。
+# ============================================================================
+discovery:
+  enabled: true
+  interval_ms: 3000            # 目录刷新周期
+  default_rate_hz: 1           # 动态话题默认推送频率
+  max_topics: 0                # 动态话题上限；0 = 不限，正数 = 上限
+  lazy: false                  # true = 有人要才订阅；false = 发现即订阅
+  idle_unsubscribe_ms: 30000   # lazy 模式下无人订阅多久后释放
+  # 自动发现阶段的**前缀**白名单；空 = 全部允许。它只影响 discovery，
+  # 与下方 topic_allowlist（全局精确名）同时生效时取交集。
+  allow: []
+  deny: ["/rosout", "/rosout_agg"]   # 前缀黑名单，优先级高于 allow
+  deny_types:                  # 大消息类型默认不转发
+    - sensor_msgs/PointCloud2
+    - sensor_msgs/Image
+    - sensor_msgs/CompressedImage
+    - sensor_msgs/CameraInfo
+    - tf2_msgs/TFMessage
+  budget_fps: 60               # 每连接每秒帧数预算（静态话题不受限）
+  budget_bytes_per_s: 524288   # 每连接每秒字节预算
+
+# ============================================================================
+# [4] 静态话题表（topics:）
+# ----------------------------------------------------------------------------
+# 登记旧版地图编辑器 forklift_nav_deploy v2.2.14 的完整 ROS 话题面（19 条）：
+#   · 2 条默认启用的上行数据（Windows 端 ant_ui 直接消费）
+#   · 2 条旧工具的外部输入（/points_map、/tf）
+#   · 15 条旧工具发布的可视化话题（13 个 MarkerArray + 2 个 PointCloud2）
+# 旧工具话题默认只启用前 2 条，其余登记为 enabled: false。下方另登记 7 条感知标定点云。
+# 静态话题配置改动后重启网关（独立进程没有 CLI 热重载入口）。
+#
+# 话题名：旧工具里 10 个 marker 话题是相对名（无前导 /），节点在默认命名空间下
+# 解析为根命名空间；本表统一写绝对名。JSON 专用与点云话题本来就是绝对名。
+#
+# 点云：自动发现仍排除 sensor_msgs/PointCloud2；下方显式启用感知标定点云。
+# 静态标定点云在 v2 通道 3 传输，单帧上限由 bus.limits.cloud_body_bytes 控制。
+# 外部地图点云走 /ant_ui/pointcloud 的文件模式。
+#
+# /tf_static：旧工具 rosnode info 中 RViz 的 TF display 也会订阅它，本清单按
+# 旧工具话题清单的去重口径归入 /tf，未单列；需要时按 /tf 同样处理。
+#
+# 说明：
+#   - 只有 enabled: true 的话题才建槽、出现在 pong 和输出中。
+#   - type 写死为旧工具的实际类型，用于信封与排障；解码以 ROS 连接头为准。
+#   - rate_hz 是按周期重发最新值的上限，不是原工具的发布频率。
+#   - retain 记录原话题的 latch 语义；当前只解析/回写，不产生额外补发。
+#   - fields 是字段裁剪列表；本表未使用，空列表或 ["*"] = 全量。
+#   - tid 仅作配置内部键，不上线缆。
+# ============================================================================
+topics:
+  # ---- 上行数据（2 条，默认启用）----
+  # Windows 端 ant_ui 直接消费：/current_pose 驱动车体图标与“基于车辆位姿添加站点”；
+  # /signal_controller/active_code 在状态栏显示车体活动错误码（空串 = 无活动错误）。
+  - {tid: 1, name: /current_pose, type: geometry_msgs/PoseStamped, rate_hz: 10, retain: true, enabled: true}
+  - {tid: 2, name: /signal_controller/active_code, type: std_msgs/String, rate_hz: 10, retain: true, enabled: true}
+
+  # ---- 旧工具的外部输入（2 条，登记但不启用）----
+  # 旧工具对外部 ROS 的依赖只有 /current_pose、/signal_controller/active_code、
+  # /tf、/points_map 四个；前两个已在上面启用，这里登记另两个。
+  # 外部点云地图：供旧工具 RViz 的“External PointCloud Map”显示；PointCloud2 默认不经总线。
+  - {tid: 3, name: /points_map, type: sensor_msgs/PointCloud2, rate_hz: 1, retain: true, enabled: false}
+  # TF 树：旧工具只订阅、不广播，仅用于 RViz 的 TF/车体模型显示；
+  # Windows 端车体图标由 /current_pose 驱动，不需要 TF；启用后 10 Hz 占用带宽。
+  - {tid: 4, name: /tf, type: tf2_msgs/TFMessage, rate_hz: 10, retain: false, enabled: false}
+
+  # ---- 旧工具发布的 MarkerArray（13 条，登记但不启用）----
+  # 这些话题由旧编辑器发布给同机 RViz；Windows 端 ant_ui 由本机 marker sink 渲染
+  # （compat/ros/marker_array_sink.h），不消费网关帧，因此默认全部关闭。
+  # 保留条目用于新旧对照/临时观察：改 enabled: true 后重启即可上行。
+  # 注意：关闭只表示“不建静态槽”；若车体同时运行旧编辑器，discovery 仍可能把它们
+  # 当动态话题订阅（见 README“话题通行白名单”），不需要时用客户端 topics 过滤，
+  # 或在 discovery.deny 里精确加上话题名。
+  # 例外：/curve_preview_markers 在 JSON 模式下是 1 Hz 非 latch；
+  #       /forklift_nav_editor/json/overlay_markers 非 latch（retain 已写 false）。
+  - {tid: 5, name: /map_markers, type: visualization_msgs/MarkerArray, rate_hz: 2, retain: true, enabled: false}  # 主地图：站点/路线/朝向箭头
+  - {tid: 6, name: /selection_rect_markers, type: visualization_msgs/MarkerArray, rate_hz: 2, retain: true, enabled: false}  # 框选矩形（通常为空）
+  - {tid: 7, name: /selection_highlight_markers, type: visualization_msgs/MarkerArray, rate_hz: 2, retain: true, enabled: false}  # 选中站点高亮
+  - {tid: 8, name: /virtual_path_markers, type: visualization_msgs/MarkerArray, rate_hz: 2, retain: true, enabled: false}  # 虚拟推荐路径
+  - {tid: 9, name: /curve_preview_markers, type: visualization_msgs/MarkerArray, rate_hz: 2, retain: true, enabled: false}  # 曲线工具预览
+  - {tid: 10, name: /curve_control_point_markers, type: visualization_msgs/MarkerArray, rate_hz: 2, retain: true, enabled: false}  # 曲线控制点
+  - {tid: 11, name: /ruler_measure_markers, type: visualization_msgs/MarkerArray, rate_hz: 2, retain: true, enabled: false}  # 测距线段
+  - {tid: 12, name: /multi_select_preview, type: visualization_msgs/MarkerArray, rate_hz: 2, retain: true, enabled: false}  # 多选中间站点预览
+  - {tid: 13, name: /move_info_markers, type: visualization_msgs/MarkerArray, rate_hz: 2, retain: true, enabled: false}  # 站点拖动提示
+  - {tid: 14, name: /group_rotate_origin_markers, type: visualization_msgs/MarkerArray, rate_hz: 2, retain: true, enabled: false}  # 框选旋转的“原位置”幽灵标记
+  - {tid: 15, name: /station_module/preview_markers, type: visualization_msgs/MarkerArray, rate_hz: 2, retain: true, enabled: false}  # 批量添加站点的预览
+  - {tid: 16, name: /forklift_nav_editor/json/map_markers, type: visualization_msgs/MarkerArray, rate_hz: 2, retain: true, enabled: false}  # JSON 地图全部标记
+  - {tid: 17, name: /forklift_nav_editor/json/overlay_markers, type: visualization_msgs/MarkerArray, rate_hz: 2, retain: false, enabled: false}  # JSON 选中/框选浮层
+
+  # ---- 旧工具发布的 PointCloud2（2 条，登记但不启用）----
+  # 仅旧工具/外部 RViz 使用；点云默认不经总线（单帧上限 + deny_types），
+  # Windows 端外部点云走 /ant_ui/pointcloud 的文件模式。
+  - {tid: 18, name: /points_map_deploy, type: sensor_msgs/PointCloud2, rate_hz: 1, retain: true, enabled: false}  # 原始合并点云（供外部工具）
+  - {tid: 19, name: /points_map_deploy_downsampled, type: sensor_msgs/PointCloud2, rate_hz: 1, retain: true, enabled: false}  # 降采样点云（旧 RViz 默认显示）
+
+  # ---- 感知控制台标定点云（7 条，通道 3，按最新帧推送）----
+  - {tid: 20, name: /forklift_perception/debug/bleft/calibration, type: sensor_msgs/PointCloud2, channel: 3, rate_hz: 10, retain: false, enabled: true}
+  - {tid: 21, name: /forklift_perception/debug/main/calibration, type: sensor_msgs/PointCloud2, channel: 3, rate_hz: 10, retain: false, enabled: true}
+  - {tid: 22, name: /forklift_perception/debug/top/calibration, type: sensor_msgs/PointCloud2, channel: 3, rate_hz: 10, retain: false, enabled: true}
+  - {tid: 23, name: /forklift_perception/debug/bright/calibration, type: sensor_msgs/PointCloud2, channel: 3, rate_hz: 10, retain: false, enabled: true}
+  - {tid: 24, name: /forklift_perception/debug/left/calibration, type: sensor_msgs/PointCloud2, channel: 3, rate_hz: 10, retain: false, enabled: true}
+  - {tid: 25, name: /forklift_perception/debug/right/calibration, type: sensor_msgs/PointCloud2, channel: 3, rate_hz: 10, retain: false, enabled: true}
+  - {tid: 26, name: /forklift_perception/debug/points_fused, type: sensor_msgs/PointCloud2, channel: 3, rate_hz: 10, retain: false, enabled: true}
+
+# ============================================================================
+# [5] 话题通行白名单（topic_allowlist:）
+# ----------------------------------------------------------------------------
+# enabled: true  → 只有本段 topics 名单中的车体话题允许通过总线发给 Windows；
+#                  其它话题（静态 + 自动发现）不订阅、不推送、不接受客户端订阅，
+#                  pong 的 topics 列表里也没有它们。
+# enabled: false → 忽略本模块，不限制话题（默认，保持原有行为）。
+#
+# 作用范围：
+#   - 只限制「车体 → Windows」上行数据；下行发布仍由 publish: 段控制。
+#   - 对自动发现话题，还要再与 discovery.allow / deny 取交集；
+#     静态话题不受 discovery.allow / deny 约束。
+#   - 与 topics: 的 enabled 同时生效：被禁用的静态条目不会建静态槽；
+#     若 discovery 仍开启，它可能作为动态话题被发现（仍受本名单限制）。
+#   - 动态话题仍需 discovery.enabled: true 才会被发现。
+#
+# 名单写法：
+#   - 精确话题名，以 / 开头；不支持通配符（*）。
+#   - enabled: true 时名单不能为空、不能重复。
+#   - 旧版本网关会忽略本段；升级后再依赖本开关。
+# ============================================================================
+topic_allowlist:
+  # 已启用：仅放行基础工作界面与感知相关上行话题。名单是精确名，不支持通配符；
+  # 现场有其它业务话题需要时，必须同时加入本名单（并确保其 enabled/自动发现可发现）。
+  enabled: true
+  topics:
+    # 基础工作界面
+    - /current_pose
+    - /signal_controller/active_code
+    # 感知控制台/状态回显：感知桥接自带的订阅不受本名单影响；列在这里是让这些
+    # 话题也能通过普通总线转发给 ant_ui，软件端可以在协议/日志中直接收到。
+    - /vehicle/complete_status
+    - /forklift_perception/applied_config/filter
+    - /forklift_perception/applied_config/protection
+    - /forklift_perception/applied_config/trajectory_evaluator
+    - /forklift_perception/safety_status
+    - /forklift_perception/safety_feedback
+    - /forklift_perception/trajectory_avoidance_status
+    - /forklift_perception/route_attribute_status
+    - /forklift_perception/operating_condition_status
+    # 感知控制台标定点云（静态话题）
+    - /forklift_perception/debug/bleft/calibration
+    - /forklift_perception/debug/main/calibration
+    - /forklift_perception/debug/top/calibration
+    - /forklift_perception/debug/bright/calibration
+    - /forklift_perception/debug/left/calibration
+    - /forklift_perception/debug/right/calibration
+    - /forklift_perception/debug/points_fused
+
+# ============================================================================
+# [6] 下行发布（publish:）
+# ----------------------------------------------------------------------------
+# 允许客户端（ant_ui）下行发布的话题。支持：
+#   - std_msgs/String：内容取 content.data，或把 content 整体序列化为 JSON；
+#   - geometry_msgs/TwistStamped：内容取 content.twist（linear/angular 六个分量），
+#     header.stamp 由网关填当前时间，header.frame_id 取 content.header.frame_id，
+#     缺省用本条的 frame_id（默认 base_link）。
+#   - warehouse_msgs/KeyboardControl：内容取 content.msg（header/twist/mode/lift/tilt/
+#     lift_speed_percent/tilt_speed_percent），linear.x 单位为 km/h，angular.z 为
+#     转向角 rad；mode/lift/tilt 为 uint8 枚举，泵速百分比 0–100；
+#     传输层 content.mode 固定 data；header.stamp/seq 由网关填。
+#     这是键盘点动当前使用的类型。
+# 未在此声明的话题会被拒绝，并回一条 status 说明原因。
+# 纯字符串写法等价于 {name: <topic>, type: std_msgs/String}。
+# 注意：本段不受 topic_allowlist 影响；白名单只限制上行数据。
+# ============================================================================
+publish:
+  - /ant_ui/command
+  - name: /twist_deploy
+    type: warehouse_msgs/KeyboardControl
+    frame_id: base_link
+  # - /task/dispatch        # 示例：任务下发（若该话题确是 std_msgs/String）

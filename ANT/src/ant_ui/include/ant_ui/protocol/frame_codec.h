@@ -106,6 +106,8 @@ class FrameDecoder
 {
 public:
   using Handler = std::function<void(const Frame&)>;
+  // 可选点云快路径。body 指针仅在回调期间有效。
+  using CloudHandler = std::function<void(const char* body, std::size_t length)>;
 
   explicit FrameDecoder(std::size_t maxBodyBytes = kDefaultMaxBodyBytes);
 
@@ -117,7 +119,8 @@ public:
   void setVersion(ProtocolVersion version);
   ProtocolVersion version() const { return version_; }
 
-  bool feed(const char* data, std::size_t size, const Handler& handler, std::string* error);
+  bool feed(const char* data, std::size_t size, const Handler& handler, std::string* error,
+            const CloudHandler& onCloud = {});
 
   std::size_t bufferedBytes() const { return buffer_.size() - offset_; }
   std::size_t maxBodyBytes() const { return maxBodyBytes_; }

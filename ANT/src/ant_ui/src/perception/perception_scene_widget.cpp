@@ -202,6 +202,12 @@ void PerceptionSceneWidget::resizeGL(int, int)
 
 void PerceptionSceneWidget::releaseGl()
 {
+  for (const auto& batch : liveBatches_)
+  {
+    glDeleteBuffers(1, &batch.vbo);
+    glDeleteVertexArrays(1, &batch.vao);
+  }
+  liveBatches_.clear();
   const unsigned int vaos[] = {lines_.vao, fills_.vao, intrusionPoints_.vao,
                                calibrationPoints_.vao, vehicleMesh_.vao};
   for (unsigned int vao : vaos)
@@ -379,6 +385,65 @@ void PerceptionSceneWidget::rebuildGeometry()
   geometryDirty_ = false;
 }
 
+void PerceptionSceneWidget::setLiveClouds(const QHash<QString, QVector<Point3f>>& clouds,
+                                          bool intrusion)
+{
+  if (liveClouds_.isEmpty() && clouds.isEmpty()) return;
+  liveCount_ = 0;
+  for (auto it = clouds.cbegin(); it != clouds.cend(); ++it)
+  {
+    liveCount_ += it.value().size();
+    const auto old = liveClouds_.constFind(it.key());
+    if (old == liveClouds_.cend() || old.value().constData() != it.value().constData())
+      liveBatches_[it.key()].vertices = 0;
+  }
+  liveIntrusion_ = intrusion;
+  liveClouds_ = clouds;
+  // 隐藏页不会收到 paintGL，关掉显示时也应立即释放显存。
+  if (clouds.isEmpty() && !isVisible() && glReady_ && context() && context()->isValid())
+  {
+    makeCurrent();
+    rebuildLiveGeometry();
+    doneCurrent();
+  }
+  cloudDirty_ = true;
+  update();
+}
+
+void PerceptionSceneWidget::rebuildLiveGeometry()
+{
+  for (auto it = liveBatches_.begin(); it != liveBatches_.end();)
+  {
+    const auto current = liveClouds_.constFind(it.key());
+    if (current != liveClouds_.cend() && !current.value().isEmpty()) { ++it; continue; }
+    glDeleteBuffers(1, &it.value().vbo);
+    glDeleteVertexArrays(1, &it.value().vao);
+    it = liveBatches_.erase(it);
+  }
+  for (auto it = liveClouds_.cbegin(); it != liveClouds_.cend(); ++it)
+  {
+    const auto& points = it.value();
+    if (points.isEmpty()) continue;
+    auto& batch = liveBatches_[it.key()];
+    if (batch.vertices != 0) continue;
+    if (batch.vao == 0)
+    {
+      glGenVertexArrays(1, &batch.vao);
+      glGenBuffers(1, &batch.vbo);
+      glBindVertexArray(batch.vao);
+      glBindBuffer(GL_ARRAY_BUFFER, batch.vbo);
+      glEnableVertexAttribArray(0);
+      glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(Point3f), nullptr);
+      glBindVertexArray(0);
+    }
+    // 每个话题只更新自己的 XYZ，整批共享颜色，不在 GUI 线程扩展每个点。
+    glBindBuffer(GL_ARRAY_BUFFER, batch.vbo);
+    glBufferData(GL_ARRAY_BUFFER, points.size() * sizeof(Point3f), points.constData(), GL_STREAM_DRAW);
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
+    batch.vertices = points.size();
+  }
+}
+
 void PerceptionSceneWidget::rebuildCloudGeometry()
 {
   QVector<float> intrusion;
@@ -535,6 +600,7 @@ void PerceptionSceneWidget::paintGL()
   if (cloudDirty_)
   {
     rebuildCloudGeometry();
+    rebuildLiveGeometry();
   }
   if (vehicleGeometryDirty_)
   {
@@ -557,8 +623,8 @@ void PerceptionSceneWidget::paintGL()
   glLineWidth(1.0f);
   drawBatch(lines_, GL_LINES);
 
-  if ((showIntrusionCloud_ && !intrusionCloud_.isEmpty()) ||
-      (showCalibrationCloud_ && !calibrationCloud_.isEmpty()))
+  if ((showIntrusionCloud_ && intrusionPointCount() > 0) ||
+      (showCalibrationCloud_ && calibrationPointCount() > 0))
   {
     glEnable(GL_BLEND);
     glEnable(GL_PROGRAM_POINT_SIZE);
@@ -571,6 +637,12 @@ void PerceptionSceneWidget::paintGL()
     if (showIntrusionCloud_)
     {
       drawBatch(intrusionPoints_, GL_POINTS);
+    }
+    if (liveIntrusion_ ? showIntrusionCloud_ : showCalibrationCloud_)
+    {
+      if (liveIntrusion_) program_->setAttributeValue(1, 1.0f, 0.72f, 0.29f, 0.94f);
+      else program_->setAttributeValue(1, 0.31f, 0.83f, 0.96f, 0.94f);
+      for (const auto& batch : liveBatches_) drawBatch(batch, GL_POINTS);
     }
     glDisable(GL_PROGRAM_POINT_SIZE);
     glDisable(GL_BLEND);
@@ -617,8 +689,8 @@ void PerceptionSceneWidget::paintGL()
   }
   painter.setPen(QColor(116, 138, 158));
   painter.drawText(QPointF(25.0, 106.0), QStringLiteral("侵入 %1 点 · 标定 %2 点")
-                                          .arg(showIntrusionCloud_ ? intrusionCloud_.size() : 0)
-                                          .arg(showCalibrationCloud_ ? calibrationCloud_.size() : 0));
+                                          .arg(showIntrusionCloud_ ? intrusionPointCount() : 0)
+                                          .arg(showCalibrationCloud_ ? calibrationPointCount() : 0));
 
   // base_link 坐标原点圆点与轴向标签用屏幕投影绘制，保证在网格和点云之上始终可辨。
   auto projectToWidget = [this, &mvp](const QVector3D& point, QPointF* out) {
@@ -735,12 +807,14 @@ void PerceptionSceneWidget::setShowRoute(bool show)
 
 void PerceptionSceneWidget::setShowIntrusionCloud(bool show)
 {
+  if (showIntrusionCloud_ == show) return;
   showIntrusionCloud_ = show;
   update();
 }
 
 void PerceptionSceneWidget::setShowCalibrationCloud(bool show)
 {
+  if (showCalibrationCloud_ == show) return;
   showCalibrationCloud_ = show;
   update();
 }

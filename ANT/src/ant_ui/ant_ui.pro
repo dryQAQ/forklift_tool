@@ -125,6 +125,7 @@ SOURCES += $$PWD/src/perception/perception_types.cpp \
            $$PWD/src/perception/perception_local_store.cpp \
            $$PWD/src/perception/perception_config_bundle.cpp \
            $$PWD/src/perception/perception_profile_store.cpp \
+           $$PWD/src/perception/perception_cloud_stream.cpp \
            $$PWD/src/perception/perception_scene_widget.cpp \
            $$PWD/src/perception/perception_box_editor.cpp \
            $$PWD/src/perception/perception_preview.cpp \
@@ -135,6 +136,7 @@ HEADERS += $$PWD/include/ant_ui/perception/perception_types.h \
            $$PWD/include/ant_ui/perception/perception_local_store.h \
            $$PWD/include/ant_ui/perception/perception_config_bundle.h \
            $$PWD/include/ant_ui/perception/perception_profile_store.h \
+           $$PWD/include/ant_ui/perception/perception_cloud_stream.h \
            $$PWD/include/ant_ui/perception/perception_scene_widget.h \
            $$PWD/include/ant_ui/perception/perception_box_editor.h \
            $$PWD/include/ant_ui/perception/perception_page.h
@@ -157,6 +159,10 @@ HEADERS += $$PWD/include/ant_ui/storage/zip_archive.h
 # 日志导出：logging 配置、默认命名、后台输出采集、TXT→ZIP。
 SOURCES += $$PWD/src/storage/log_export.cpp
 HEADERS += $$PWD/include/ant_ui/storage/log_export.h
+SOURCES += $$PWD/src/protocol/vehicle_log_receiver.cpp \
+           $$PWD/src/ui/vehicle_log_progress_dialog.cpp
+HEADERS += $$PWD/include/ant_ui/protocol/vehicle_log_receiver.h \
+           $$PWD/include/ant_ui/ui/vehicle_log_progress_dialog.h
 # 未连接车体提示窗与提示控制器（启动/断开后立即提示，之后按配置间隔重复）。
 SOURCES += $$PWD/src/ui/vehicle_connection_prompt_dialog.cpp
 HEADERS += $$PWD/include/ant_ui/ui/vehicle_connection_prompt_dialog.h

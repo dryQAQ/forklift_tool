@@ -76,6 +76,8 @@ public:
   QString applyTargetRevision() const { return applyTargetRevision_; }
   QString displayGeneration() const { return displayGeneration_; }
   QString displaySessionId() const { return displaySessionId_; }
+  void setTopicCloudsAvailable(bool available);
+  bool topicCloudsAvailable() const { return topicCloudsAvailable_; }
   bool intrusionDisplayEnabled() const { return showIntrusions_; }
   bool calibrationDisplayEnabled() const { return showCalibration_; }
 
@@ -167,6 +169,7 @@ private:
   bool gateCanWrite() const;
   void resetSessionData(bool keepDraft);
   void sendDisplayOpenOrUpdate();
+  void setCloudDisplayEnabled(CloudKind kind, bool enabled);
   void closeDisplay();
 
   LinkState linkState_{LinkState::Disconnected};
@@ -213,6 +216,7 @@ private:
   // 显示点云只接受当前会话与当前代次，其他帧全部丢弃。
   QString displaySessionId_;
   QString displayGeneration_;
+  bool topicCloudsAvailable_{false};
   bool showIntrusions_{false};
   bool showCalibration_{false};
   bool displayOpen_{false};
