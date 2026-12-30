@@ -1,0 +1,3255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="ANT UI 外观工坊：参考 ANT 叉车上位机的界面与 display 配置键，在完全独立的单文件 HTML 中实时定制主题、画布、色彩与排版，并导出可重新导入的配置压缩包。">
+<title>ANT UI 外观工坊 · 把工业界面调成你的颜色</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d8ff63'/%3E%3Cg fill='%2312181e'%3E%3Ccircle cx='16' cy='8' r='3.2'/%3E%3Cellipse cx='16' cy='15' rx='3' ry='4'/%3E%3Cellipse cx='16' cy='24' rx='4.4' ry='5'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root {
+  --paper: #e9e9e2;
+  --paper-hi: #f4f4ee;
+  --surface: #fcfcf8;
+  --surface-2: #f5f6f0;
+  --ink: #12181e;
+  --ink-2: #2e3b45;
+  --muted: #69767c;
+  --muted-2: #8a9699;
+  --line: #d2d5cd;
+  --line-strong: #b9c0b8;
+  --cobalt: #2e61d8;
+  --cobalt-soft: #eaf0ff;
+  --lime: #d8ff63;
+  --lime-soft: #eefbbd;
+  --orange: #ff6b3a;
+  --ok: #1c7b60;
+  --warn: #a46414;
+  --danger: #b64836;
+  --ui-font: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+  --display-font: "Bahnschrift", "Segoe UI Variable Display", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --mono-font: "Cascadia Mono", "Consolas", "SFMono-Regular", "Liberation Mono", monospace;
+  --shadow-panel: 0 22px 48px -30px rgba(14, 21, 28, .42);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { min-width: 320px; background: #e9e9e2; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--ui-font);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(1100px 420px at 18% -6%, rgba(255,255,255,.7), transparent 62%),
+    radial-gradient(900px 500px at 100% 20%, rgba(208, 222, 235, .4), transparent 65%),
+    linear-gradient(rgba(18,24,30,.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18,24,30,.032) 1px, transparent 1px);
+  background-size: auto, auto, 32px 32px, 32px 32px;
+  background-attachment: fixed;
+}
+body.focus-mode { overflow: hidden; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+svg { display: block; }
+a { color: inherit; }
+code { font-family: var(--mono-font); }
+:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; border-radius: 5px; }
+.masthead :focus-visible, .preview-frame :focus-visible { outline-color: var(--lime); }
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.ico { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.ico--fill { fill: currentColor; stroke: none; }
+
+/* ── Masthead ─────────────────────────────────────────────────────────── */
+.masthead {
+  position: relative;
+  z-index: 5;
+  color: #f2f4ec;
+  background-color: #10171e;
+  background-image:
+    radial-gradient(820px 160px at 18% 0%, rgba(74,144,217,.18), transparent 72%),
+    linear-gradient(105deg, #0f161d 0%, #111b23 55%, #10191f 100%);
+  border-top: 3px solid var(--lime);
+  border-bottom: 1px solid #27333d;
+  box-shadow: 0 12px 30px -24px rgba(0,0,0,.8);
+}
+.masthead-inner {
+  max-width: 1700px; margin: 0 auto; min-height: 64px; padding: 0 28px;
+  display: flex; align-items: center; gap: 24px;
+}
+.brand { display: flex; align-items: center; gap: 11px; flex: none; min-width: 0; }
+.brand-mark {
+  width: 38px; height: 38px; flex: none; display: grid; place-items: center;
+  color: var(--ink); background: var(--lime); border-radius: 10px;
+  transform: rotate(-4deg);
+  box-shadow: 0 7px 16px -8px rgba(216, 255, 99, .65), inset 0 -2px 0 rgba(14, 21, 28, .13);
+}
+.brand-mark .ico { width: 26px; height: 26px; }
+.brand-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.brand-title {
+  margin: 0; font-family: var(--display-font); font-weight: 700; font-size: 20px;
+  line-height: 1.15; letter-spacing: .012em; color: #f4f6ee; white-space: nowrap;
+}
+.brand-title em { font-style: normal; font-weight: 500; color: var(--lime); letter-spacing: .035em; }
+.brand-sub {
+  font-family: var(--display-font); font-size: 8.5px; line-height: 1.4; font-weight: 600;
+  letter-spacing: .22em; color: #8296a5; white-space: nowrap;
+}
+.tagline {
+  margin: 0; display: flex; align-items: center; gap: 10px; color: #acbac5;
+  font-size: 12px; letter-spacing: .02em; white-space: nowrap;
+}
+.tagline::before { content: ""; width: 28px; height: 1px; background: #4f6170; }
+.masthead-actions { margin-left: auto; display: flex; align-items: center; gap: 9px; flex: none; }
+.independence-badge {
+  display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px;
+  border: 1px solid #30414e; border-radius: 99px; background: rgba(255,255,255,.025);
+  color: #9fb1be; font-size: 10px; letter-spacing: .025em; white-space: nowrap;
+}
+.independence-badge::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 3px rgba(216,255,99,.1); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid transparent;
+  font-size: 12px; font-weight: 600; line-height: 1; white-space: nowrap; text-decoration: none;
+  transition: transform .15s ease, background-color .15s ease, border-color .15s ease, box-shadow .15s ease, color .15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn-header { color: #e8eef2; background: rgba(255,255,255,.035); border-color: #3c4b58; }
+.btn-header:hover { background: rgba(255,255,255,.09); border-color: #607282; }
+.btn-export {
+  color: #111820; background: var(--lime); border-color: #e5ff8d;
+  box-shadow: 0 10px 22px -14px rgba(216,255,99,.8), inset 0 -2px 0 rgba(13, 21, 28, .13);
+}
+.btn-export:hover { background: #e2ff88; box-shadow: 0 12px 24px -13px rgba(216,255,99,.85); }
+.btn-export:active { background: #ccec5d; }
+.btn .ico { width: 15px; height: 15px; stroke-width: 1.9; }
+.btn-export .format-pill {
+  display: inline-flex; align-items: center; height: 17px; padding: 0 5px; margin-left: 2px;
+  border-radius: 4px; background: rgba(18, 24, 30, .11); color: #243018;
+  font-family: var(--mono-font); font-size: 8.5px; font-weight: 700; letter-spacing: .07em;
+}
+
+/* ── Workspace ────────────────────────────────────────────────────────── */
+.workspace {
+  max-width: 1700px; margin: 0 auto; padding: 20px 28px 16px;
+  display: grid; grid-template-columns: 366px minmax(0, 1fr); gap: 20px; align-items: start;
+}
+.inspector {
+  min-height: 0; min-width: 0; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--surface); border: 1px solid rgba(18,24,30,.13); border-radius: 18px;
+  box-shadow: var(--shadow-panel), inset 0 1px 0 rgba(255,255,255,.85);
+  position: relative; z-index: 2; height: 720px;
+}
+.inspector-head { flex: none; padding: 17px 18px 11px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.eyebrow {
+  margin: 0 0 4px; font-family: var(--display-font); font-size: 9px; font-weight: 600;
+  letter-spacing: .17em; line-height: 1.35; color: #738086;
+}
+.inspector-title-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.inspector h2 { margin: 0; font-size: 21px; line-height: 1.15; font-weight: 800; letter-spacing: -.025em; color: var(--ink); }
+.recipe-chip {
+  max-width: 150px; padding: 4px 8px; border: 1px solid #d7dbd2; border-radius: 99px;
+  background: #eef0e8; color: #405259; font-size: 10px; font-weight: 600; line-height: 1.25;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.history-tools { display: flex; gap: 6px; flex: none; padding-top: 6px; }
+.icon-btn {
+  width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 8px;
+  background: #fff; color: var(--ink-2); display: grid; place-items: center; padding: 0;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
+}
+.icon-btn .ico { width: 15px; height: 15px; }
+.icon-btn:hover:not(:disabled) { border-color: #aeb6ad; background: #f1f3ec; color: var(--ink); }
+.icon-btn:active:not(:disabled) { transform: translateY(1px); }
+.icon-btn:disabled { opacity: .32; }
+.insp-tabs { flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0 13px; border-bottom: 1px solid var(--line); }
+.insp-tab {
+  position: relative; height: 42px; padding: 2px 4px 0; border: 0; background: transparent;
+  color: #788489; font-size: 12px; font-weight: 600; letter-spacing: .025em;
+  transition: color .16s ease;
+}
+.insp-tab:hover { color: var(--ink); }
+.insp-tab[aria-selected="true"] { color: var(--ink); }
+.insp-tab[aria-selected="true"]::after {
+  content: ""; position: absolute; left: 23%; right: 23%; bottom: -1px; height: 3px;
+  border-radius: 3px 3px 0 0; background: var(--cobalt);
+}
+.inspector-body {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  padding: 16px 18px 20px; scrollbar-width: thin; scrollbar-color: #c2c8c0 transparent;
+}
+.inspector-body::-webkit-scrollbar { width: 8px; }
+.inspector-body::-webkit-scrollbar-thumb { background: #c7cdc5; border-radius: 99px; border: 2px solid var(--surface); }
+.insp-panel { animation: panelIn .18s ease both; }
+@keyframes panelIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+.sec-head { display: flex; align-items: center; gap: 7px; min-height: 23px; margin: 0 0 9px; }
+.sec-head.gap { margin-top: 21px; }
+.sec-head h3 {
+  margin: 0; display: flex; align-items: center; font-size: 11.5px; line-height: 1.3;
+  font-weight: 700; color: var(--ink); letter-spacing: .055em;
+}
+.sec-head h3::before { content: ""; width: 6px; height: 6px; border-radius: 2px; background: var(--cobalt); margin-right: 6px; flex: none; }
+.sec-hint { margin-left: auto; color: #809095; font-size: 10px; line-height: 1.35; white-space: nowrap; }
+.mini-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 27px;
+  padding: 0 9px; border: 1px solid var(--line); border-radius: 99px; background: #fff;
+  color: var(--ink-2); font-size: 10.5px; font-weight: 600; line-height: 1; white-space: nowrap;
+  transition: background-color .15s ease, border-color .15s ease, transform .15s ease;
+}
+.mini-btn:hover { background: #f1f3ec; border-color: #afb7ae; }
+.mini-btn:active { transform: translateY(1px); }
+.mini-btn .ico { width: 13px; height: 13px; }
+.fineprint { margin: 11px 0 0; color: #7b888c; font-size: 10.5px; line-height: 1.6; }
+.field-note { margin: 8px 0 0; color: #7b888c; font-size: 10px; line-height: 1.55; }
+
+/* presets */
+.preset-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.preset-card {
+  position: relative; display: flex; flex-direction: column; gap: 7px; min-width: 0;
+  padding: 8px 9px 9px; border: 1px solid var(--line); border-radius: 10px; background: #fff;
+  color: var(--ink); text-align: left;
+  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.preset-card:hover { border-color: #aeb6ad; transform: translateY(-1px); box-shadow: 0 6px 13px -10px rgba(15,22,29,.42); }
+.preset-card[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink), 0 7px 14px -10px rgba(15,22,29,.36); }
+.preset-strip { display: flex; height: 9px; border-radius: 4px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.preset-strip span { display: block; height: 100%; }
+.preset-name { display: flex; align-items: center; justify-content: space-between; gap: 5px; font-size: 12px; line-height: 1.3; font-weight: 700; }
+.preset-tick { display: none; align-items: center; justify-content: center; width: 15px; height: 15px; border-radius: 50%; background: var(--ink); color: var(--lime); flex: none; }
+.preset-tick .ico { width: 9px; height: 9px; stroke-width: 2.6; }
+.preset-card[aria-pressed="true"] .preset-tick { display: inline-flex; }
+
+/* palette */
+.palette-rows { display: flex; flex-direction: column; gap: 7px; }
+.palette-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 30px; }
+.palette-label { display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--ink-2); font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+.contrast-dot { width: 6px; height: 6px; flex: none; border-radius: 50%; background: #249779; }
+.contrast-dot[data-level="warn"] { background: #d08a25; }
+.contrast-dot[data-level="bad"] { background: #cf4c3a; }
+.palette-colors { display: flex; align-items: center; gap: 6px; flex: none; }
+.color-chip {
+  display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 4px 5px;
+  border: 1px solid #d4d8d1; border-radius: 8px; background: #fff;
+  transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+.color-chip:focus-within { border-color: var(--cobalt); box-shadow: 0 0 0 3px rgba(46,97,216,.1); }
+.color-chip.is-invalid { border-color: var(--danger); background: #fff8f5; }
+.swatch {
+  position: relative; display: block; width: 20px; height: 20px; flex: none; overflow: hidden;
+  border: 1px solid rgba(10,16,22,.18); border-radius: 5px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.15);
+}
+.swatch input[type="color"] {
+  position: absolute; inset: -4px; width: calc(100% + 8px); height: calc(100% + 8px);
+  padding: 0; margin: 0; border: 0; opacity: 0; cursor: pointer;
+}
+.hex-input {
+  width: 58px; min-width: 0; height: 20px; padding: 0; margin: 0; border: 0; outline: none;
+  background: transparent; color: var(--ink-2); font-family: var(--mono-font); font-size: 10.5px;
+  line-height: 20px; letter-spacing: -.02em; text-transform: uppercase;
+}
+.hex-input.invalid { color: var(--danger); background: #fff0eb; border-radius: 3px; }
+.color-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 31px; margin-top: 5px; }
+.color-row > span { color: var(--ink-2); font-size: 11.5px; font-weight: 600; }
+.color-rows { display: flex; flex-direction: column; }
+.readability-card {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 13px;
+  padding: 10px 11px; border: 1px solid #d4dfd4; border-radius: 10px; background: #f1f6ef;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+.readability-icon { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 8px; background: #ddebdc; color: #1d785b; }
+.readability-icon .ico { width: 16px; height: 16px; }
+.readability-copy { flex: 1 1 150px; min-width: 0; }
+.readability-top { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 7px; }
+.readability-top strong { color: #264438; font-size: 11.5px; line-height: 1.35; }
+.readability-badge { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: 99px; background: #daebd9; color: #23694f; font-size: 9.5px; font-weight: 700; white-space: nowrap; }
+.readability-copy p { margin: 3px 0 0; color: #557367; font-size: 10px; line-height: 1.5; }
+.readability-card[data-state="warn"] { border-color: #e6d0ad; background: #fbf3e6; }
+.readability-card[data-state="warn"] .readability-icon { background: #f2e2c3; color: #97631e; }
+.readability-card[data-state="warn"] .readability-top strong { color: #654717; }
+.readability-card[data-state="warn"] .readability-badge { background: #f1ddb9; color: #855515; }
+.readability-card[data-state="warn"] .readability-copy p { color: #80643f; }
+.readability-card #fixContrastBtn { flex: 1 1 100%; height: 29px; background: #fffaf1; border-color: #e3c795; color: #79531c; }
+.readability-card #fixContrastBtn:hover { background: #fff4e0; }
+
+/* canvas controls */
+.canvas-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-bottom: 5px; }
+.canvas-swatch {
+  display: flex; align-items: center; gap: 7px; height: 35px; padding: 0 7px;
+  border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--ink-2);
+  text-align: left; font-size: 11px; font-weight: 600; min-width: 0;
+  transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+.canvas-swatch:hover { border-color: #aeb6ad; background: #fbfcf7; }
+.canvas-swatch[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); color: var(--ink); }
+.canvas-swatch .swatch { width: 18px; height: 18px; border-radius: 5px; pointer-events: none; }
+.canvas-swatch code { margin-left: auto; font-family: var(--mono-font); font-size: 8.5px; font-weight: 400; color: var(--muted); letter-spacing: -.02em; }
+.segmented { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; padding: 3px; margin-bottom: 10px; border: 1px solid #d7dad3; border-radius: 9px; background: #ebeee8; }
+.segmented button { height: 27px; padding: 0 3px; border: 0; border-radius: 6px; background: transparent; color: #69777b; font-size: 11px; font-weight: 600; white-space: nowrap; transition: background-color .15s ease, color .15s ease, box-shadow .15s ease; }
+.segmented button:hover { color: var(--ink); }
+.segmented button[aria-pressed="true"] { background: #151d24; color: #f8faf4; box-shadow: 0 1px 3px rgba(15,22,29,.23); }
+.auto-swatches { display: flex; align-items: center; gap: 7px; min-height: 31px; margin-top: 5px; color: var(--ink-2); font-size: 11.5px; font-weight: 600; }
+.auto-swatch { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 7px 0 5px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-family: var(--mono-font); font-size: 9.5px; font-weight: 400; color: var(--ink-2); }
+.auto-swatch i { display: block; width: 16px; height: 16px; border-radius: 4px; border: 1px solid rgba(10,16,22,.16); }
+.range-field { margin-top: 11px; }
+.field-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; color: var(--ink-2); font-size: 11.5px; font-weight: 600; }
+.field-label output { padding: 2px 6px; border-radius: 5px; background: #edf0e9; color: var(--ink); font-family: var(--mono-font); font-size: 10px; font-weight: 400; white-space: nowrap; }
+input[type="range"] {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 18px; margin: 0;
+  background: transparent; cursor: pointer; accent-color: var(--cobalt);
+}
+input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 99px; background: #d9ddd5; }
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 14px; height: 14px; margin-top: -5px;
+  border: 2px solid var(--cobalt); border-radius: 50%; background: #fff;
+  box-shadow: 0 1px 3px rgba(15,22,29,.24);
+}
+input[type="range"]::-moz-range-track { height: 4px; border-radius: 99px; background: #d9ddd5; }
+input[type="range"]::-moz-range-thumb { width: 11px; height: 11px; border: 2px solid var(--cobalt); border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(15,22,29,.24); }
+.switch-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 11px; color: var(--ink-2); font-size: 11.5px; font-weight: 600; }
+.switch { position: relative; display: inline-flex; width: 37px; height: 22px; flex: none; }
+.switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+.switch-ui { position: absolute; inset: 0; background: #cfd4cc; border-radius: 99px; transition: background-color .16s ease; }
+.switch-ui::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(15,22,29,.25); transition: transform .16s ease; }
+.switch input:checked + .switch-ui { background: var(--cobalt); }
+.switch input:checked + .switch-ui::after { transform: translateX(15px); }
+.switch input:focus-visible + .switch-ui { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+.advanced-details { margin-top: 15px; padding-top: 12px; border-top: 1px dashed #d3d8d0; }
+.advanced-details summary { display: flex; align-items: center; gap: 6px; list-style: none; cursor: pointer; color: var(--ink-2); font-size: 11.5px; font-weight: 600; }
+.advanced-details summary::-webkit-details-marker { display: none; }
+.advanced-details summary .ico { width: 13px; height: 13px; margin-left: auto; color: var(--muted); transition: transform .16s ease; }
+.advanced-details[open] summary .ico { transform: rotate(180deg); }
+.advanced-details .details-body { padding-top: 7px; }
+.canvas-check { margin: 9px 0 0; color: #7b888c; font-size: 10px; line-height: 1.55; }
+.canvas-check b { color: var(--ink-2); font-weight: 600; }
+.canvas-check .is-warn { color: #9a641b; }
+
+/* typography controls */
+.text-field { margin-bottom: 12px; }
+.text-field > label { display: block; margin-bottom: 5px; color: var(--ink-2); font-size: 11.5px; font-weight: 600; }
+.text-input {
+  width: 100%; height: 34px; min-width: 0; padding: 0 10px; border: 1px solid var(--line);
+  border-radius: 8px; background: #fff; color: var(--ink); font-size: 12px; line-height: 32px;
+  outline: none; transition: border-color .15s ease, box-shadow .15s ease;
+}
+.text-input::placeholder { color: #93a09f; }
+.text-input:hover { border-color: #b4bcb4; }
+.text-input:focus { border-color: var(--cobalt); box-shadow: 0 0 0 3px rgba(46,97,216,.1); }
+.input-hint { margin: 5px 0 0; color: #7d8a8e; font-size: 10px; line-height: 1.5; }
+.layout-chips { display: flex; gap: 6px; margin: 0 0 12px; }
+.chip-btn { flex: 1; height: 28px; padding: 0 7px; border: 1px solid var(--line); border-radius: 99px; background: #fff; color: var(--ink-2); font-size: 10.5px; font-weight: 600; transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
+.chip-btn:hover { border-color: #aeb6ad; background: #f1f3ec; }
+.chip-btn[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #fff; }
+.pages-summary { margin-left: auto; color: #7b888c; font-size: 10px; font-weight: 400; }
+.page-list { display: flex; flex-direction: column; gap: 7px; }
+.page-row { display: grid; grid-template-columns: 17px 78px minmax(0, 1fr); align-items: center; gap: 6px; }
+.page-row input[type="checkbox"] { width: 15px; height: 15px; margin: 0; accent-color: var(--cobalt); cursor: pointer; }
+.page-row input[type="checkbox"]:disabled { cursor: not-allowed; opacity: .58; }
+.page-key { color: #708087; font-family: var(--mono-font); font-size: 9.5px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.page-row .text-input { height: 30px; padding: 0 7px; line-height: 28px; font-size: 11px; }
+.page-note { margin: 8px 0 0; color: #7d8a8e; font-size: 10px; line-height: 1.55; }
+
+/* config tab */
+.code-card { border: 1px solid #26333d; border-radius: 12px; background: #111a21; overflow: hidden; box-shadow: 0 14px 28px -24px rgba(0,0,0,.65); }
+.code-head { display: flex; align-items: center; gap: 7px; padding: 8px 8px 8px 11px; border-bottom: 1px solid #283640; background: #162129; color: #d5e2ea; }
+.code-filename { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono-font); font-size: 10px; color: #f1f6f9; }
+.code-filename .ico { width: 13px; height: 13px; color: var(--lime); }
+.code-tag { padding: 2px 5px; border-radius: 4px; background: #263844; color: #a9c0cf; font-size: 8.5px; line-height: 1.35; white-space: nowrap; }
+.code-copy { display: inline-flex; align-items: center; gap: 4px; height: 25px; margin-left: auto; padding: 0 7px; border: 1px solid #344753; border-radius: 6px; background: #1c2a33; color: #d9e5ec; font-size: 9.5px; font-weight: 600; transition: background-color .15s ease, border-color .15s ease; }
+.code-copy:hover { background: #263844; border-color: #4f687a; }
+.code-copy .ico { width: 11px; height: 11px; }
+#configPreview { max-height: 215px; margin: 0; padding: 12px 12px 13px; overflow: auto; color: #d0dde5; font-family: var(--mono-font); font-size: 10px; line-height: 1.58; white-space: pre; tab-size: 2; scrollbar-width: thin; scrollbar-color: #415664 transparent; }
+#configPreview::-webkit-scrollbar { width: 7px; height: 7px; }
+#configPreview::-webkit-scrollbar-thumb { background: #405460; border-radius: 99px; }
+.json-key { color: #9ec8f0; }
+.json-string { color: #c9e8a9; }
+.json-number { color: #ffc17b; }
+.json-bool { color: #e5a9ff; }
+.json-null { color: #91aabb; }
+.zip-list { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.zip-list li { display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: start; gap: 7px; padding: 6px 8px; border: 1px solid #e0e3dc; border-radius: 7px; background: #f8f9f4; }
+.zip-list code { color: var(--ink-2); font-family: var(--mono-font); font-size: 9.5px; line-height: 1.45; word-break: break-all; }
+.zip-list span { color: #738185; font-size: 10px; line-height: 1.5; }
+.dropzone {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  width: 100%; min-height: 126px; padding: 14px 12px; border: 1.5px dashed #aab5ae; border-radius: 12px;
+  background: #f5f7f1; color: var(--ink); text-align: center; cursor: pointer;
+  transition: border-color .16s ease, background-color .16s ease, transform .16s ease;
+}
+.dropzone:hover, .dropzone.is-dragging { border-color: var(--cobalt); background: #eef4ff; }
+.dropzone:hover { transform: translateY(-1px); }
+.dropzone .drop-icon { display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 2px; border-radius: 10px; background: #e5ecfb; color: var(--cobalt); }
+.dropzone .drop-icon .ico { width: 17px; height: 17px; }
+.dropzone strong { font-size: 12px; font-weight: 700; line-height: 1.5; }
+.dropzone span { color: #758489; font-size: 10px; line-height: 1.55; }
+.privacy-note { display: flex; align-items: flex-start; gap: 6px; margin: 11px 0 0; color: #758489; font-size: 10px; line-height: 1.6; }
+.privacy-note .ico { width: 13px; height: 13px; margin-top: 2px; flex: none; color: #218063; }
+.inspector-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 16px 10px; border-top: 1px solid var(--line); background: #f7f8f3; }
+.save-state { display: inline-flex; align-items: center; gap: 6px; color: #587269; font-size: 10px; line-height: 1.35; }
+.save-state::before { content: ""; width: 5px; height: 5px; flex: none; border-radius: 50%; background: #2d9a7c; }
+.save-state[data-state="error"] { color: #9a5f19; }
+.save-state[data-state="error"]::before { background: #d18a25; }
+.link-btn { display: inline-flex; align-items: center; gap: 5px; padding: 3px 0; border: 0; background: transparent; color: #4e6068; font-size: 10.5px; font-weight: 600; white-space: nowrap; transition: color .15s ease; }
+.link-btn:hover { color: var(--ink); }
+.link-btn .ico { width: 12px; height: 12px; }
+
+/* ── Stage ────────────────────────────────────────────────────────────── */
+.stage { min-width: 0; position: relative; }
+.stage-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; min-height: 36px; }
+.view-switch { display: inline-flex; align-items: center; gap: 3px; padding: 3px; border: 1px solid rgba(18,24,30,.15); border-radius: 11px; background: rgba(250,250,246,.78); box-shadow: 0 3px 9px -7px rgba(15,22,29,.25); }
+.view-btn { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: #59686f; font-size: 11.5px; font-weight: 600; white-space: nowrap; transition: background-color .16s ease, color .16s ease, box-shadow .16s ease; }
+.view-btn .ico { width: 14px; height: 14px; }
+.view-btn:hover { color: var(--ink); background: rgba(255,255,255,.65); }
+.view-btn[aria-pressed="true"] { background: #131b22; color: #f6f8f2; box-shadow: 0 3px 8px -5px rgba(0,0,0,.45); }
+.view-btn[aria-pressed="true"] .ico { color: var(--lime); }
+.stage-tools { display: flex; align-items: center; gap: 9px; }
+.live-chip { display: inline-flex; align-items: center; gap: 5px; color: #55676e; font-family: var(--display-font); font-size: 9px; font-weight: 600; letter-spacing: .13em; white-space: nowrap; }
+.live-dot { width: 6px; height: 6px; border-radius: 50%; background: #2c9b7c; box-shadow: 0 0 0 3px rgba(44,155,124,.14); animation: livePulse 2.4s ease-in-out infinite; }
+@keyframes livePulse { 50% { box-shadow: 0 0 0 6px rgba(44,155,124,0); } }
+.outline-btn { display: inline-flex; align-items: center; gap: 5px; height: 31px; padding: 0 10px; border: 1px solid rgba(18,24,30,.17); border-radius: 9px; background: rgba(250,250,246,.76); color: var(--ink-2); font-size: 10.5px; font-weight: 600; white-space: nowrap; transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
+.outline-btn:hover { border-color: rgba(18,24,30,.32); background: #fffef9; color: var(--ink); }
+.outline-btn .ico { width: 13px; height: 13px; }
+.preview-frame {
+  position: relative; width: 100%; padding: 14px; overflow: hidden; border-radius: 20px;
+  background-color: #131b22;
+  background-image: radial-gradient(rgba(255,255,255,.11) .65px, transparent .75px);
+  background-size: 9px 9px;
+  box-shadow: 0 26px 42px -28px rgba(10,17,24,.7), inset 0 1px 0 rgba(255,255,255,.1);
+}
+.preview-viewport { width: 100%; overflow: hidden; }
+.preview-fit { margin: 0 auto; overflow: hidden; border-radius: 9px; box-shadow: 0 18px 34px -18px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.1); background: #27313b; }
+.preview-scaler {
+  position: relative; width: 1200px; height: 740px; overflow: hidden; transform-origin: top left;
+  border-radius: 9px; background: #27313b; color: #1b252d; font-size: 13.333px; line-height: 1.25;
+  --mock-sans: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+  --mock-mono: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+  -webkit-font-smoothing: antialiased;
+}
+.stage-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin-top: 11px; padding: 0 4px; }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.legend-chip { display: inline-flex; align-items: center; gap: 5px; height: 23px; padding: 0 8px 0 6px; border: 1px solid rgba(18,24,30,.11); border-radius: 99px; background: rgba(251,251,247,.65); color: #485b64; font-size: 9.5px; line-height: 1; white-space: nowrap; }
+.legend-chip i { display: block; width: 11px; height: 11px; flex: none; border: 1px solid rgba(8,15,20,.16); border-radius: 3px; }
+.legend-chip code { margin-left: 2px; color: #78888a; font-family: var(--mono-font); font-size: 9px; }
+.stage-note { margin: 0; display: flex; align-items: center; gap: 5px; color: #66767c; font-size: 10px; line-height: 1.5; text-align: right; }
+.stage-note .ico { width: 12px; height: 12px; flex: none; }
+
+.page-footer { max-width: 1700px; margin: 0 auto; padding: 0 28px 17px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; color: #66767b; font-size: 10px; line-height: 1.55; }
+.page-footer b { color: #344650; font-weight: 600; }
+.page-footer .footer-sep { margin: 0 6px; opacity: .45; }
+
+/* ── Focus mode ───────────────────────────────────────────────────────── */
+body.focus-mode .masthead, body.focus-mode .inspector, body.focus-mode .page-footer { display: none !important; }
+body.focus-mode .workspace { display: block; max-width: none; padding: 0; }
+body.focus-mode .stage { position: fixed; inset: 12px; z-index: 1000; display: flex; flex-direction: column; overflow: hidden; padding: 17px 20px 13px; border-radius: 18px; background: var(--paper); box-shadow: 0 32px 110px rgba(4,9,14,.62); }
+body.focus-mode .stage-top { flex: none; }
+body.focus-mode .preview-frame { flex: 1 1 0; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 14px; }
+body.focus-mode .preview-viewport { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+body.focus-mode .preview-fit { margin: 0; flex: none; }
+body.focus-mode .stage-meta { flex: none; }
+
+/* ── Mock ANT main window (faithful DOM-painted preview) ─────────────── */
+.mock-main { position: relative; width: 1200px; height: 740px; display: flex; flex-direction: column; overflow: hidden; background: #eef1f3; color: #1d282f; pointer-events: none; user-select: none; transition: filter .25s ease; }
+.preview-scaler[data-view="settings"] .mock-main { filter: brightness(.72) saturate(.78); }
+.mock-titlebar { flex: none; height: 32px; padding-left: 11px; display: flex; align-items: center; justify-content: space-between; background: var(--top-bg); color: var(--top-fg); border-bottom: 1px solid var(--top-border); }
+.mock-title-left { display: flex; align-items: center; gap: 7px; min-width: 0; font-size: .93em; font-weight: 600; letter-spacing: .025em; }
+.mock-title-left .ico { width: 17px; height: 17px; color: var(--accent); flex: none; }
+#mockWindowTitle { max-width: 720px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mock-win-ctrl { display: flex; align-self: stretch; color: var(--top-muted); font-family: var(--mock-sans); }
+.mock-win-ctrl span { display: grid; place-items: center; width: 39px; font-size: .82em; line-height: 1; }
+.mock-menubar { flex: none; height: 27px; padding: 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--top-bg); color: var(--top-fg); font-size: .92em; }
+.mock-menus { display: flex; align-items: center; gap: 1px; height: 100%; }
+.mock-menu { padding: 3px 10px; border-radius: 3px; line-height: 1.2; color: var(--top-fg); white-space: nowrap; }
+.mock-menu:hover { background: var(--top-hover); }
+.mock-menu-note { display: flex; align-items: center; gap: 6px; padding-right: 4px; color: var(--top-muted); font-family: var(--mock-mono); font-size: 9px; letter-spacing: .14em; line-height: 1; white-space: nowrap; }
+.mock-menu-note::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.mock-moduletabs { flex: none; height: 33px; padding-left: 4px; display: flex; align-items: stretch; gap: 0; background: var(--top-bg); border-top: 1px solid var(--top-surface); box-shadow: inset 0 -1px 0 var(--top-border); overflow: hidden; }
+.module-tab { display: flex; align-items: center; flex: none; padding: 0 21px; border-bottom: 2px solid transparent; color: var(--top-muted); font-size: .94em; letter-spacing: .02em; line-height: 1.2; white-space: nowrap; }
+.module-tab.is-active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+.module-tab:hover:not(.is-active) { background: var(--top-hover); }
+.mock-toolbar { flex: none; height: 70px; padding: 0 7px; display: flex; align-items: stretch; background: var(--toolbar-bg); color: var(--toolbar-fg); border-bottom: 1px solid var(--toolbar-border); overflow: hidden; }
+.toolbar-btn { position: relative; flex: 1 1 0; min-width: 0; padding: 5px 3px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-right: 1px solid var(--toolbar-border); color: var(--toolbar-fg); font-size: var(--toolbar-text-size); line-height: 1.15; white-space: nowrap; }
+.toolbar-btn:last-child { border-right: 0; }
+.toolbar-btn .ico { width: var(--toolbar-icon-size); height: var(--toolbar-icon-size); stroke-width: 1.65; }
+.toolbar-btn:hover { background: var(--toolbar-hover); }
+.toolbar-btn.is-current { background: var(--toolbar-selected); }
+.toolbar-btn.is-current::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: 0; height: 2px; border-radius: 2px 2px 0 0; background: var(--accent); }
+.mock-body { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--panel-width); overflow: hidden; background: #eef1f3; }
+
+.mock-sidebar { display: flex; flex-direction: column; gap: 1px; min-height: 0; padding: 7px 4px 8px; overflow: hidden; background: var(--sidebar-bg); color: var(--sidebar-fg); border-right: 1px solid var(--sidebar-border); }
+.side-btn { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 2px 7px; border-radius: 4px; color: var(--sidebar-fg); font-size: var(--sidebar-text-size); line-height: 1.2; text-align: center; }
+.side-btn .ico { width: var(--sidebar-icon-size); height: var(--sidebar-icon-size); stroke-width: 1.65; }
+.side-btn:hover { background: var(--sidebar-hover); }
+.side-btn.is-current { background: var(--sidebar-selected); }
+.side-btn.is-current::before { content: ""; position: absolute; left: 0; top: 18%; bottom: 18%; width: 2px; border-radius: 2px; background: var(--accent); }
+
+.mock-canvas-wrap { display: grid; grid-template-columns: 26px minmax(0, 1fr); grid-template-rows: 24px minmax(0, 1fr); min-width: 0; min-height: 0; background: var(--canvas-bg); }
+.ruler-corner { background: var(--canvas-ruler-bg); border-right: 1px solid var(--canvas-ruler-border); border-bottom: 1px solid var(--canvas-ruler-border); }
+.mock-ruler { position: relative; overflow: hidden; background: var(--canvas-ruler-bg); color: var(--canvas-ink); font-family: var(--mock-sans); font-size: 9px; line-height: 1; user-select: none; }
+.ruler-top { grid-column: 2; grid-row: 1; border-bottom: 1px solid var(--canvas-ruler-border); }
+.ruler-left { grid-column: 1; grid-row: 2; border-right: 1px solid var(--canvas-ruler-border); }
+.ruler-top .tick { position: absolute; bottom: 0; width: 1px; height: 4px; background: var(--canvas-soft-ink); transform: translateX(-.5px); }
+.ruler-top .tick.is-major { height: 7px; }
+.ruler-top .tick-label { position: absolute; top: 4px; transform: translateX(-50%); font-variant-numeric: tabular-nums; color: var(--canvas-soft-ink); }
+.ruler-left .tick { position: absolute; right: 0; height: 1px; width: 4px; background: var(--canvas-soft-ink); transform: translateY(-.5px); }
+.ruler-left .tick.is-major { width: 7px; }
+.ruler-left .tick-label { position: absolute; right: 9px; transform: translateY(-50%); font-variant-numeric: tabular-nums; color: var(--canvas-soft-ink); }
+.mock-canvas { position: relative; grid-column: 2; grid-row: 2; min-width: 0; min-height: 0; overflow: hidden; background-color: var(--canvas-bg); }
+.mock-canvas::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(var(--canvas-grid) 1px, transparent 1px), linear-gradient(90deg, var(--canvas-grid) 1px, transparent 1px),
+    linear-gradient(var(--canvas-grid-major) 1px, transparent 1px), linear-gradient(90deg, var(--canvas-grid-major) 1px, transparent 1px);
+  background-size: 16px 16px, 16px 16px, 80px 80px, 80px 80px;
+  background-position: center center;
+}
+.mock-map-svg { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; font-family: var(--mock-sans); }
+.route-path { fill: none; stroke: var(--route-color); stroke-linecap: round; stroke-linejoin: round; }
+.station-label { font-size: 15px; letter-spacing: .012em; paint-order: stroke; stroke: var(--canvas-bg); stroke-width: 3.4px; stroke-linejoin: round; }
+.station-selected-ring { fill: none; stroke: var(--selection-stroke); stroke-width: 2; stroke-dasharray: 5 4; animation: dashRing 9s linear infinite; }
+@keyframes dashRing { to { stroke-dashoffset: -90; } }
+.area-label { fill: var(--canvas-ink); opacity: .17; font-family: var(--mock-mono); font-size: 20px; font-weight: 700; letter-spacing: 4px; }
+.canvas-hint { position: absolute; top: 12px; left: 12px; z-index: 4; display: flex; align-items: center; gap: 8px; padding: 7px 11px; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; background: #1e282f; color: #e8eff4; box-shadow: 0 4px 11px rgba(0,0,0,.18); font-size: .9em; line-height: 1.2; white-space: nowrap; }
+.canvas-hint b { font-weight: 700; letter-spacing: .012em; }
+.hint-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: #5dd18f; box-shadow: 0 0 0 3px rgba(93,209,143,.16); animation: hintPulse 2.8s ease-in-out infinite; }
+@keyframes hintPulse { 50% { box-shadow: 0 0 0 5px rgba(93,209,143,0); } }
+.canvas-badge { position: absolute; right: 12px; bottom: 12px; z-index: 4; display: flex; align-items: center; gap: 8px; padding: 5px 8px; border: 1px solid var(--canvas-grid-major); border-radius: 6px; background: var(--canvas-badge-bg); color: var(--canvas-soft-ink); font-family: var(--mock-mono); font-size: 9px; line-height: 1.2; letter-spacing: .06em; white-space: nowrap; }
+
+.mock-panel { min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--panel-bg); color: var(--panel-fg); border-left: 1px solid var(--panel-border); }
+.panel-tabs { flex: none; height: 33px; display: flex; align-items: stretch; background: var(--panel-surface); border-bottom: 1px solid var(--panel-border); }
+.panel-tab { display: flex; align-items: center; padding: 0 18px; border-bottom: 2px solid transparent; color: var(--panel-muted); font-size: var(--panel-tab-text); line-height: 1.2; white-space: nowrap; }
+.panel-tab.is-active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+.panel-scroll { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 6px; padding: 7px 8px; overflow: hidden; }
+.panel-card { flex: none; overflow: hidden; border: 1px solid var(--panel-border); border-radius: 4px; background: var(--panel-surface); }
+.panel-card-head { margin: 0; padding: 5px 8px; border-bottom: 1px solid var(--panel-border); background: var(--panel-raised); color: var(--panel-fg); font-size: .92em; font-weight: 700; line-height: 1.3; }
+.panel-card-body { padding: 6px 8px 7px; }
+.prop-row { display: grid; grid-template-columns: 42px minmax(0, 1fr); align-items: center; gap: 6px; margin-bottom: 5px; }
+.prop-row:last-child { margin-bottom: 0; }
+.prop-label { color: var(--panel-muted); font-size: .86em; line-height: 1.25; }
+.prop-input { display: flex; align-items: center; height: 24px; padding: 0 6px; overflow: hidden; border: 1px solid var(--panel-border); border-radius: 3px; background: var(--panel-input); color: var(--panel-fg); font-family: var(--mock-mono); font-size: .86em; line-height: 1.2; white-space: nowrap; }
+.prop-input.is-muted { color: var(--panel-muted); }
+.panel-subhead { margin: 0 0 5px; color: var(--panel-disabled); font-size: .79em; line-height: 1.25; }
+.panel-btn-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.panel-btn { display: flex; align-items: center; justify-content: center; height: 26px; padding: 0 4px; overflow: hidden; border: 1px solid var(--panel-border); border-radius: 3px; background: var(--panel-input); color: var(--panel-fg); font-size: .83em; line-height: 1.2; text-align: center; white-space: nowrap; text-overflow: ellipsis; }
+.panel-btn.is-disabled { background: var(--panel-surface); color: var(--panel-disabled); }
+
+.mock-statusbar { flex: none; height: 27px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 11px; background: var(--status-bg); color: var(--status-fg); border-top: 1px solid var(--status-border); font-size: .85em; line-height: 1.2; overflow: hidden; }
+.status-left { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.status-right { display: inline-flex; align-items: center; gap: 7px; flex: none; white-space: nowrap; }
+.status-right b { font-weight: 500; color: var(--status-fg); }
+.status-signal { width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--status-accent-ring); }
+
+/* ── Mock settings dialog ────────────────────────────────────────────── */
+.mock-settings { position: absolute; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(8,14,20,.58); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .22s ease, visibility .22s ease; }
+.preview-scaler[data-view="settings"] .mock-settings { opacity: 1; visibility: visible; }
+.settings-dialog { width: 900px; height: 604px; display: flex; flex-direction: column; overflow: hidden; border: 1px solid rgba(255,255,255,.55); border-radius: 13px; background: #f3f6f9; color: #35475a; font-family: inherit; font-size: 1.04em; box-shadow: 0 28px 74px rgba(0,0,0,.4); }
+.sd-head { flex: none; display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 18px 26px 8px; }
+.sd-head h2 { margin: 0 0 3px; color: #27384a; font-size: 1.7em; font-weight: 700; line-height: 1.15; letter-spacing: .02em; }
+.sd-head p { margin: 0; color: #7a8795; font-size: .8em; line-height: 1.45; }
+.sd-close { padding: 2px 5px; color: #7a8795; font-size: 1.5em; line-height: 1; font-weight: 300; }
+.sd-body { flex: 1 1 auto; min-height: 0; display: flex; gap: 16px; padding: 8px 26px 0; }
+.sd-nav { flex: none; width: 152px; display: flex; flex-direction: column; gap: 2px; padding: 6px; border: 1px solid #e3e8ee; border-radius: 8px; background: #fff; }
+.sd-nav span { padding: 10px 12px; border-radius: 6px; color: #4a5b6d; font-size: .84em; line-height: 1.3; white-space: nowrap; }
+.sd-nav span.is-active { background: #e6f4ff; color: #1677ff; font-weight: 700; }
+.sd-content { flex: 1 1 auto; min-width: 0; min-height: 0; padding: 2px 1px 0 0; overflow: hidden; }
+.sd-content h3 { margin: 0 0 10px; color: #27384a; font-size: 1.15em; font-weight: 700; line-height: 1.2; }
+.sd-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+.sd-card { min-width: 0; padding: 11px 13px 12px; border: 1px solid #e3e8ee; border-radius: 8px; background: #fff; }
+.sd-card h4 { margin: 0 0 8px; color: #27384a; font-size: .9em; font-weight: 700; line-height: 1.3; }
+.sd-row { display: grid; grid-template-columns: 66px minmax(0, 1fr); align-items: center; gap: 7px; margin-top: 6px; color: #35475a; font-size: .77em; line-height: 1.3; }
+.sd-row > label { color: #4a5b6d; white-space: nowrap; }
+.sd-value { display: flex; align-items: center; min-width: 0; height: 28px; padding: 0 8px; overflow: hidden; border: 1px solid #d6dde5; border-radius: 5px; background: #fff; color: #27384a; font-size: .98em; line-height: 1.2; white-space: nowrap; text-overflow: ellipsis; }
+.sd-value.is-select { border-color: #abd0fa; box-shadow: 0 0 0 1px rgba(22,119,255,.1); }
+.sd-value.is-select::after { content: "⌄"; margin-left: auto; padding-left: 7px; color: #526274; font-size: 12px; line-height: 1; transform: translateY(-2px); flex: none; }
+.sd-value > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sd-value.is-path { color: #526274; font-size: .94em; }
+.sd-swatches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 7px; padding-top: 1px; }
+.sd-swatch { display: flex; align-items: center; gap: 5px; min-width: 0; color: #526274; font-size: .72em; line-height: 1.3; white-space: nowrap; }
+.sd-swatch i { display: block; width: 13px; height: 13px; flex: none; border: 1px solid rgba(15,23,31,.16); border-radius: 4px; }
+.sd-chips { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 1px; }
+.sd-chip { display: inline-flex; align-items: center; gap: 5px; height: 23px; padding: 0 6px 0 5px; border: 1px solid #e1e7ed; border-radius: 5px; background: #fafcfe; color: #526274; font-size: .71em; line-height: 1.2; white-space: nowrap; }
+.sd-chip i { display: block; width: 11px; height: 11px; flex: none; border: 1px solid rgba(15,23,31,.15); border-radius: 3px; }
+.sd-chip b { color: #35475a; font-weight: 500; font-family: var(--mock-mono); font-size: .92em; }
+.sd-preview-card { grid-column: 1 / -1; padding-bottom: 10px; }
+.sd-mini-map { height: 54px; overflow: hidden; border: 1px solid #d9e0e8; border-radius: 5px; background: #fff; }
+.sd-mini-map svg { width: 100%; height: 100%; }
+.sd-preview-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 6px; color: #526274; font-size: .69em; line-height: 1.3; }
+.sd-preview-legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.sd-preview-legend i { display: block; width: 12px; height: 12px; flex: none; border: 1px solid rgba(15,23,31,.14); border-radius: 4px; }
+.sd-preview-legend i.is-ring { border: 1px dashed #1a6fd4; background: transparent; }
+.sd-hint { margin: 10px 1px 0; color: #7a8795; font-size: .73em; line-height: 1.55; }
+.sd-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 26px 15px; }
+.sd-foot p { margin: 0; color: #7a8795; font-size: .74em; line-height: 1.5; }
+.sd-actions { display: flex; align-items: center; gap: 7px; flex: none; }
+.sd-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 58px; height: 30px; padding: 0 14px; border: 1px solid #d6dde5; border-radius: 6px; background: #fff; color: #2f4052; font-size: .77em; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.sd-btn.is-primary { border-color: #1677ff; background: #1677ff; color: #fff; }
+
+/* ── Toast & misc ─────────────────────────────────────────────────────── */
+.toast-region { position: fixed; right: 22px; bottom: 22px; z-index: 3000; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; max-width: min(380px, calc(100vw - 28px)); }
+.toast { display: flex; align-items: flex-start; gap: 9px; padding: 11px 13px 11px 11px; border: 1px solid #33434e; border-radius: 11px; background: #111a21; color: #eff4f4; box-shadow: 0 18px 44px -16px rgba(0,0,0,.62); font-size: 11.5px; line-height: 1.55; animation: toastIn .22s ease both; }
+.toast.is-leaving { animation: toastOut .2s ease both; }
+.toast .toast-mark { display: grid; place-items: center; width: 21px; height: 21px; flex: none; border-radius: 6px; background: rgba(216,255,99,.16); color: var(--lime); margin-top: 0; }
+.toast .toast-mark .ico { width: 12px; height: 12px; stroke-width: 2; }
+.toast.is-error { border-color: #714233; }
+.toast.is-error .toast-mark { background: rgba(255,107,58,.18); color: #ffad85; }
+.toast.is-info .toast-mark { background: rgba(112,175,255,.17); color: #9bc8ff; }
+@keyframes toastIn { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes toastOut { to { opacity: 0; transform: translateY(5px) scale(.985); } }
+
+/* ── Responsive ───────────────────────────────────────────────────────── */
+@media (max-width: 1320px) {
+  .tagline { display: none; }
+  .masthead-inner { gap: 18px; }
+  .workspace { grid-template-columns: 356px minmax(0, 1fr); gap: 18px; }
+}
+@media (max-width: 1180px) {
+  .masthead-inner { min-height: 62px; }
+  .independence-badge { display: none; }
+  .workspace { grid-template-columns: minmax(0, 1fr); padding-top: 17px; }
+  .stage { order: 1; }
+  .inspector { order: 2; height: auto !important; max-height: none; }
+  .inspector-body { overflow: visible; max-height: none; }
+  .inspector-foot { margin-top: 0; }
+  .page-footer { padding-top: 2px; }
+}
+@media (max-width: 760px) {
+  .masthead-inner { flex-wrap: wrap; gap: 10px 12px; padding: 12px 16px; }
+  .brand { flex: 1 1 auto; }
+  .masthead-actions { flex: 1 1 100%; margin-left: 0; justify-content: stretch; }
+  .masthead-actions .btn { flex: 1 1 0; }
+  .btn-header .btn-label-optional { display: none; }
+  .workspace { padding: 14px 14px 14px; gap: 15px; }
+  .page-footer { padding: 0 16px 14px; }
+  .stage-top { flex-wrap: wrap; align-items: center; gap: 8px; }
+  .stage-tools { margin-left: auto; }
+  .preview-frame { padding: 8px; border-radius: 15px; }
+  .stage-meta { padding: 0 1px; }
+  .stage-note { text-align: left; }
+  .toast-region { right: 14px; bottom: 14px; left: 14px; max-width: none; align-items: stretch; }
+  body.focus-mode .stage { inset: 6px; padding: 12px 10px 10px; border-radius: 13px; }
+  body.focus-mode .preview-frame { padding: 7px; }
+}
+@media (max-width: 500px) {
+  .brand-title { font-size: 18px; }
+  .brand-sub { letter-spacing: .15em; }
+  .inspector-head { padding-left: 15px; padding-right: 15px; }
+  .inspector-body { padding-left: 15px; padding-right: 15px; }
+  .insp-tabs { padding-left: 9px; padding-right: 9px; }
+  .palette-label { font-size: 11px; }
+  .hex-input { width: 55px; font-size: 10px; }
+  .palette-colors { gap: 4px; }
+  .color-chip { padding-left: 4px; padding-right: 4px; gap: 4px; }
+  .zip-list li { grid-template-columns: 1fr; gap: 2px; }
+  .btn { padding-left: 11px; padding-right: 11px; }
+  .btn-export .format-pill { display: none; }
+  .view-btn { padding: 0 9px; }
+  .stage-note { font-size: 9.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .001ms !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Icon sprite: all artwork is drawn inline so the file stays fully offline. -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-ant" viewBox="0 0 32 32">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12.6 6.3C10.7 4.7 8.9 3.8 7 4.1M19.4 6.3c1.9-1.6 3.7-2.5 5.6-2.2"/>
+        <path d="M13.3 13.2 6.5 10.2M12.9 16.1 4.1 17.1M13.4 19 7.3 23.2M18.7 13.2l6.8-3M19.1 16.1l8.8 1M18.6 19l6.1 4.2"/>
+      </g>
+      <g fill="currentColor">
+        <circle cx="16" cy="7.2" r="3.25"/>
+        <ellipse cx="16" cy="14.3" rx="3.15" ry="4"/>
+        <ellipse cx="16" cy="23.3" rx="4.45" ry="5.1"/>
+      </g>
+    </symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><path d="M3.5 18.5 9.5 13l4.5 3 6.5-9"/><circle cx="3.5" cy="18.5" r="1.7" fill="currentColor" stroke="none"/><circle cx="14" cy="16" r="1.7" fill="currentColor" stroke="none"/><path d="M18.5 3.5a3.5 3.5 0 0 0-3.5 3.5c0 2.4 3.5 5.2 3.5 5.2s3.5-2.8 3.5-5.2a3.5 3.5 0 0 0-3.5-3.5Z"/><circle cx="18.5" cy="7" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M3.5 6.5 9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5L3.5 20Z"/><path d="M9 4v13.5M15 6.5V20"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h5m4 0h7M4 12h12m3 0h1M4 18h2m4 0h10"/><circle cx="11" cy="6" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.2c0 4.6 3 7.6 7.5 9.8 4.5-2.2 7.5-5.2 7.5-9.8V6L12 3Z"/><path d="m8.8 12 2.1 2.1 4.4-4.5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15.2 15.2 5 5"/></symbol>
+    <symbol id="i-log" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20.5H6Z"/><path d="M14 3.5v4h4M8.5 12h7M8.5 15.8h7M8.5 8.3h2.5"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M4 4h13l3 3v13H4Z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.9 6-11a6 6 0 1 0-12 0c0 5.1 6 11 6 11Z"/><path d="M9.5 10.5h5M12 8v5"/></symbol>
+    <symbol id="i-arrow-lr" viewBox="0 0 24 24"><path d="M4 12h16M7.5 8.5 4 12l3.5 3.5M16.5 8.5 20 12l-3.5 3.5"/></symbol>
+    <symbol id="i-bezier" viewBox="0 0 24 24"><path d="M4 18C6 7 14 5 20 6"/><circle cx="4" cy="18" r="2"/><circle cx="12" cy="8.5" r="2"/><circle cx="20" cy="6" r="2"/></symbol>
+    <symbol id="i-align" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="9" cy="5" r="1.5" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="11" cy="19" r="1.5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><path d="m3 16 13-13 5 5L8 21Z"/><path d="m7.5 12.5 2 2M10.5 9.5l2 2M13.5 6.5l2 2"/></symbol>
+    <symbol id="i-zone" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke-dasharray="2.2 2.8"/><path d="M12 15s3-3 3-5.5a3 3 0 1 0-6 0c0 2.5 3 5.5 3 5.5Z"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5M4 15v4.5h16V15"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12M7.5 11.5 12 16l4.5-4.5M4 15v4.5h16V15"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8.5 6.5 4 11l4.5 4.5"/><path d="M4 11h10a5 5 0 0 1 0 10h-3"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15.5 6.5 4.5 4.5-4.5 4.5"/><path d="M20 11H10a5 5 0 0 0 0 10h3"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M20 15v5h-5M4 15v5h5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.5"/><path d="M4 4v4.5h4.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v6"/><circle cx="12" cy="7.8" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-window" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9h17M8 4.5V9"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17h1.3a1.9 1.9 0 0 0 1.2-3.4 1.7 1.7 0 0 1 1.1-3h1.9a3.5 3.5 0 0 0 3.5-3.5c0-4-4.3-7.1-9-7.1Z"/><circle cx="7.8" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="10.5" cy="8" r="1" fill="currentColor" stroke="none"/><circle cx="14.7" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="17.2" cy="10.4" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20.5H6Z"/><path d="M14 3.5v4h4"/></symbol>
+  </defs>
+</svg>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand" aria-label="ANT UI 外观工坊">
+      <span class="brand-mark"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-ant"></use></svg></span>
+      <span class="brand-copy">
+        <h1 class="brand-title">ANT UI <em>外观工坊</em></h1>
+        <span class="brand-sub">THEME WORKSHOP · STANDALONE EDITION</span>
+      </span>
+    </div>
+    <p class="tagline">把工业界面，调成你的颜色。</p>
+    <div class="masthead-actions">
+      <span class="independence-badge" title="完全独立：不读取、不写入 ANT 项目目录，也不发送任何网络请求。">单文件 · 离线 · 零侵入</span>
+      <button class="btn btn-header" id="importTopBtn" type="button" title="导入 ZIP 配置包或 JSON 配置">
+        <svg class="ico" aria-hidden="true"><use href="#i-upload"></use></svg><span>导入配置</span>
+      </button>
+      <button class="btn btn-export" id="exportTopBtn" type="button" title="下载包含 config.json 等 5 个文件的配置压缩包">
+        <svg class="ico" aria-hidden="true"><use href="#i-download"></use></svg><span>导出配置包</span><span class="format-pill">ZIP</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="workspace">
+  <aside class="inspector" id="inspector" aria-label="外观自定义调色台">
+    <div class="inspector-head">
+      <div>
+        <p class="eyebrow">CONTROLS / 实时自定义</p>
+        <div class="inspector-title-row">
+          <h2>调色台</h2>
+          <span class="recipe-chip" id="recipeChip" title="当前配方">原味 ANT</span>
+        </div>
+      </div>
+      <div class="history-tools" role="group" aria-label="历史操作">
+        <button class="icon-btn" id="undoBtn" type="button" title="撤销 (Ctrl+Z)" aria-label="撤销" disabled><svg class="ico" aria-hidden="true"><use href="#i-undo"></use></svg></button>
+        <button class="icon-btn" id="redoBtn" type="button" title="重做 (Ctrl+Shift+Z / Ctrl+Y)" aria-label="重做" disabled><svg class="ico" aria-hidden="true"><use href="#i-redo"></use></svg></button>
+      </div>
+    </div>
+
+    <div class="insp-tabs" role="tablist" aria-label="设置分类">
+      <button class="insp-tab" id="tab-appearance" type="button" role="tab" aria-selected="true" aria-controls="panel-appearance" data-tab="appearance">配色</button>
+      <button class="insp-tab" id="tab-canvas" type="button" role="tab" aria-selected="false" aria-controls="panel-canvas" data-tab="canvas" tabindex="-1">画布</button>
+      <button class="insp-tab" id="tab-type" type="button" role="tab" aria-selected="false" aria-controls="panel-type" data-tab="type" tabindex="-1">排版</button>
+      <button class="insp-tab" id="tab-config" type="button" role="tab" aria-selected="false" aria-controls="panel-config" data-tab="config" tabindex="-1">配置</button>
+    </div>
+
+    <div class="inspector-body" id="inspectorBody">
+      <section class="insp-panel" id="panel-appearance" role="tabpanel" aria-labelledby="tab-appearance" data-panel="appearance">
+        <div class="sec-head">
+          <h3>主题预设</h3>
+          <button class="mini-btn" id="randomBtn" type="button" title="随机换一套配色，并微调字号与线宽"><svg class="ico" aria-hidden="true"><use href="#i-dice"></use></svg>随机灵感</button>
+        </div>
+        <div class="preset-grid" id="presetGrid" role="group" aria-label="主题预设"></div>
+
+        <div class="sec-head gap">
+          <h3>界面区域配色</h3>
+          <span class="sec-hint">左背景 · 右文字 · 可直接改 HEX</span>
+        </div>
+        <div class="palette-rows" id="paletteRows"></div>
+        <div id="accentRow"></div>
+
+        <div class="readability-card" id="readabilityCard" data-state="ok">
+          <span class="readability-icon"><svg class="ico" aria-hidden="true"><use href="#i-shield"></use></svg></span>
+          <div class="readability-copy">
+            <div class="readability-top"><strong>可读性体检</strong><span class="readability-badge" id="contrastBadge">5 / 5 清晰</span></div>
+            <p id="contrastDetail">五个区域的文字与背景对比度均达到 4.5:1。</p>
+          </div>
+          <button class="mini-btn" id="fixContrastBtn" type="button" hidden>一键修正文字色</button>
+        </div>
+        <p class="fineprint">这 11 个颜色对应原项目 <code>display.theme_*</code>。点击左侧色块打开取色器，或直接在右侧输入 6 位 HEX；预览会立即跟随。</p>
+      </section>
+
+      <section class="insp-panel" id="panel-canvas" role="tabpanel" aria-labelledby="tab-canvas" data-panel="canvas" hidden>
+        <div class="sec-head">
+          <h3>画布底色</h3>
+          <span class="sec-hint">display.canvas_background</span>
+        </div>
+        <div class="canvas-grid" id="canvasPresets" role="group" aria-label="画布底色预设"></div>
+        <div class="color-row"><span>自定义画布色</span><div id="canvasCustomColor"></div></div>
+
+        <div class="sec-head gap">
+          <h3>点云着色</h3>
+          <span class="sec-hint">display.pointcloud_*</span>
+        </div>
+        <div class="segmented" id="pointModeGroup" role="group" aria-label="点云着色方式">
+          <button type="button" data-point-mode="single" aria-pressed="true">单色</button>
+          <button type="button" data-point-mode="gradient" aria-pressed="false">高度渐变</button>
+          <button type="button" data-point-mode="auto" aria-pressed="false">跟随画布</button>
+        </div>
+        <div class="color-row" data-mode-only="single"><span>单色点云</span><div id="pointSingleColor"></div></div>
+        <div data-mode-only="gradient">
+          <div class="color-row"><span>低处颜色</span><div id="pointLowColor"></div></div>
+          <div class="color-row"><span>高处颜色</span><div id="pointHighColor"></div></div>
+        </div>
+        <div class="auto-swatches" data-mode-only="auto" id="pointAutoRow"></div>
+        <p class="field-note" id="pointModeNote"></p>
+
+        <div class="sec-head gap">
+          <h3>地图图元</h3>
+          <span class="sec-hint">display.station_* / route_*</span>
+        </div>
+        <div class="color-rows" id="canvasColorRows"></div>
+        <div class="range-field">
+          <div class="field-label"><label for="lineWidthRange">路线线宽</label><output id="lineWidthOut" for="lineWidthRange">0.024 m</output></div>
+          <input id="lineWidthRange" type="range" min="0.005" max="0.1" step="0.001" value="0.024" data-field="line_width">
+        </div>
+        <div class="range-field">
+          <div class="field-label"><label for="stationSizeRange">站点大小</label><output id="stationSizeOut" for="stationSizeRange">0.12 m</output></div>
+          <input id="stationSizeRange" type="range" min="0.06" max="0.24" step="0.005" value="0.12" data-field="station_size">
+        </div>
+        <div class="switch-row">
+          <span>站点名称加粗（station_label_bold）</span>
+          <label class="switch" title="切换站点名标签字重">
+            <input type="checkbox" id="labelBoldSwitch" data-field="station_label_bold" aria-label="站点名称加粗">
+            <span class="switch-ui"></span>
+          </label>
+        </div>
+        <details class="advanced-details">
+          <summary>扩展图元色<span class="sec-hint">充电点 / 停止点</span><svg class="ico" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+          <div class="details-body color-rows" id="extraColorRows"></div>
+        </details>
+        <p class="canvas-check" id="canvasContrast"></p>
+      </section>
+
+      <section class="insp-panel" id="panel-type" role="tabpanel" aria-labelledby="tab-type" data-panel="type" hidden>
+        <div class="sec-head">
+          <h3>文字与字体</h3>
+          <span class="sec-hint">display.window_title / font_*</span>
+        </div>
+        <div class="text-field">
+          <label for="fontFamilyInput">界面字体</label>
+          <input class="text-input" id="fontFamilyInput" type="text" list="fontOptions" data-field="font_family" maxlength="64" placeholder="跟随系统（默认）" autocomplete="off" spellcheck="false">
+          <datalist id="fontOptions">
+            <option value="Microsoft YaHei UI"></option>
+            <option value="Microsoft YaHei"></option>
+            <option value="微软雅黑"></option>
+            <option value="等线"></option>
+            <option value="宋体"></option>
+            <option value="黑体"></option>
+            <option value="Segoe UI"></option>
+            <option value="Bahnschrift"></option>
+            <option value="Consolas"></option>
+            <option value="Georgia"></option>
+          </datalist>
+          <p class="input-hint">可输入任意本机字体名；留空 = 跟随系统。它与原项目一样只作用于界面控件，不含画布标尺与站点标签。</p>
+        </div>
+        <div class="range-field">
+          <div class="field-label"><label for="fontSizeRange">界面字号</label><output id="fontSizeOut" for="fontSizeRange">10 pt</output></div>
+          <input id="fontSizeRange" type="range" min="8" max="18" step="1" value="10" data-field="font_size">
+        </div>
+        <div class="text-field" style="margin-top:14px">
+          <label for="windowTitleInput">窗口标题</label>
+          <input class="text-input" id="windowTitleInput" type="text" data-field="window_title" maxlength="48" placeholder="部署工具 v2.3.0" autocomplete="off">
+          <p class="input-hint">对应 display.window_title。留空时预览回退为内置名称；会显示在预览窗口的标题栏。</p>
+        </div>
+
+        <div class="sec-head gap">
+          <h3>界面尺寸</h3>
+          <span class="sec-hint">display.icon_size / *_width</span>
+        </div>
+        <div class="layout-chips" id="layoutChips" role="group" aria-label="布局密度快捷设置">
+          <button type="button" class="chip-btn" data-layout="compact" aria-pressed="false">紧凑</button>
+          <button type="button" class="chip-btn" data-layout="standard" aria-pressed="true">标准</button>
+          <button type="button" class="chip-btn" data-layout="airy" aria-pressed="false">舒展</button>
+        </div>
+        <div class="range-field">
+          <div class="field-label"><label for="sidebarWidthRange">左侧工具组宽度</label><output id="sidebarWidthOut" for="sidebarWidthRange">80 px</output></div>
+          <input id="sidebarWidthRange" type="range" min="64" max="140" step="1" value="80" data-field="sidebar_width">
+        </div>
+        <div class="range-field">
+          <div class="field-label"><label for="iconSizeRange">左侧图标大小</label><output id="iconSizeOut" for="iconSizeRange">26 px</output></div>
+          <input id="iconSizeRange" type="range" min="16" max="44" step="1" value="26" data-field="icon_size">
+        </div>
+        <div class="range-field">
+          <div class="field-label"><label for="sidebarTextRange">左侧按钮文字</label><output id="sidebarTextOut" for="sidebarTextRange">11 px</output></div>
+          <input id="sidebarTextRange" type="range" min="9" max="16" step="1" value="11" data-field="sidebar_text_size">
+        </div>
+        <div class="range-field">
+          <div class="field-label"><label for="toolbarIconRange">顶部图标大小</label><output id="toolbarIconOut" for="toolbarIconRange">26 px</output></div>
+          <input id="toolbarIconRange" type="range" min="16" max="44" step="1" value="26" data-field="toolbar_icon_size">
+        </div>
+        <div class="range-field">
+          <div class="field-label"><label for="toolbarTextRange">顶部按钮文字</label><output id="toolbarTextOut" for="toolbarTextRange">11 px</output></div>
+          <input id="toolbarTextRange" type="range" min="9" max="16" step="1" value="11" data-field="toolbar_text_size">
+        </div>
+        <div class="range-field">
+          <div class="field-label"><label for="panelWidthRange">右侧属性面板宽度</label><output id="panelWidthOut" for="panelWidthRange">280 px</output></div>
+          <input id="panelWidthRange" type="range" min="260" max="380" step="1" value="280" data-field="station_route_panel_width">
+        </div>
+        <div class="range-field">
+          <div class="field-label"><label for="panelTabTextRange">右侧页签文字</label><output id="panelTabTextOut" for="panelTabTextRange">12 px</output></div>
+          <input id="panelTabTextRange" type="range" min="9" max="16" step="1" value="12" data-field="property_tab_text_size">
+        </div>
+
+        <details class="advanced-details">
+          <summary>模块页签 <span class="pages-summary" id="pagesSummary">显示 2 / 5</span><svg class="ico" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+          <div class="details-body" id="pageList"></div>
+          <p class="page-note">对应 <code>display.pages.*.visible</code> 与 <code>title</code>。部署工具页至少保持启用；关闭其它页签后仍可重新打开。此处只改变预览的页签外观。</p>
+        </details>
+      </section>
+
+      <section class="insp-panel" id="panel-config" role="tabpanel" aria-labelledby="tab-config" data-panel="config" hidden>
+        <div class="sec-head">
+          <h3>HTML 导入配置</h3>
+          <span class="sec-hint">实时快照</span>
+        </div>
+        <div class="code-card">
+          <div class="code-head">
+            <span class="code-filename"><svg class="ico" aria-hidden="true"><use href="#i-file"></use></svg>config.json</span>
+            <span class="code-tag">HTML 导入格式</span>
+            <button class="code-copy" id="copyConfigBtn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg>复制</button>
+          </div>
+          <pre id="configPreview" tabindex="0" aria-label="当前配置 JSON 快照"></pre>
+        </div>
+
+        <div class="sec-head gap">
+          <h3>压缩包内容</h3>
+          <span class="sec-hint">5 个文件 · ZIP</span>
+        </div>
+        <ul class="zip-list">
+          <li><code>config.json</code><span>工坊完整配置 · 可用于重新导入本 HTML</span></li>
+          <li><code>ant_ui.display.json</code><span>对应原项目 display 字段的参考片段，含版本号</span></li>
+          <li><code>theme.css</code><span>配色、字体与尺寸的 CSS 自定义属性</span></li>
+          <li><code>README.txt</code><span>导入步骤与字段合并说明</span></li>
+          <li><code>manifest.json</code><span>文件清单、字节数与 CRC32 校验</span></li>
+        </ul>
+
+        <div class="sec-head gap">
+          <h3>导入已有配置</h3>
+          <span class="sec-hint">ZIP / JSON</span>
+        </div>
+        <div class="dropzone" id="dropZone" role="button" tabindex="0" aria-label="选择或拖入配置压缩包或 JSON 文件">
+          <span class="drop-icon"><svg class="ico" aria-hidden="true"><use href="#i-upload"></use></svg></span>
+          <strong>拖入导出的 ZIP，或点击选择文件</strong>
+          <span>也支持单独导入 config.json、ant_ui.display.json<br>以及带注释的原项目 ant_ui.json</span>
+        </div>
+        <p class="privacy-note"><svg class="ico" aria-hidden="true"><use href="#i-shield"></use></svg><span>只在当前浏览器本地读取与解析，不会上传。导出的 ZIP 可再次拖回这里完整还原；原项目文件与源码不会被改动。</span></p>
+      </section>
+    </div>
+
+    <div class="inspector-foot">
+      <span class="save-state" id="autosaveState" data-state="ok">已自动保存在本机浏览器</span>
+      <button class="link-btn" id="resetBtn" type="button" title="恢复原味 ANT 预设，可用 Ctrl+Z 撤销"><svg class="ico" aria-hidden="true"><use href="#i-reset"></use></svg>恢复原味</button>
+    </div>
+  </aside>
+
+  <section class="stage" id="stage" aria-label="ANT 界面实时外观预览">
+    <div class="stage-top">
+      <div class="view-switch" role="group" aria-label="预览画面">
+        <button class="view-btn" id="viewMainBtn" type="button" data-view="main" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-window"></use></svg><span>主界面</span></button>
+        <button class="view-btn" id="viewSettingsBtn" type="button" data-view="settings" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-sliders"></use></svg><span>设置窗口</span></button>
+      </div>
+      <div class="stage-tools">
+        <span class="live-chip"><span class="live-dot"></span>LIVE</span>
+        <button class="outline-btn" id="focusBtn" type="button" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-expand"></use></svg><span id="focusBtnText">专注预览</span></button>
+      </div>
+    </div>
+
+    <div class="preview-frame" id="previewFrame">
+      <div class="preview-viewport" id="previewViewport">
+        <div class="preview-fit" id="previewFit">
+          <div class="preview-scaler" id="previewScaler" data-view="main">
+
+            <!-- ── Painted main window ───────────────────────────────── -->
+            <div class="mock-main" id="mockMain" role="img" aria-label="ANT 部署工具主界面外观预览：包含标题栏、模块页签、工具栏、站点画布、左侧工具组、右侧属性面板和状态栏。">
+              <div class="mock-titlebar">
+                <div class="mock-title-left">
+                  <svg class="ico ico--fill" aria-hidden="true"><use href="#i-ant"></use></svg>
+                  <span id="mockWindowTitle">部署工具 v2.3.0</span>
+                </div>
+                <div class="mock-win-ctrl" aria-hidden="true"><span>—</span><span>□</span><span>×</span></div>
+              </div>
+              <div class="mock-menubar" aria-hidden="true">
+                <div class="mock-menus">
+                  <span class="mock-menu">文件</span><span class="mock-menu">车体文件</span><span class="mock-menu">日志</span><span class="mock-menu">设置</span><span class="mock-menu">快捷键</span>
+                </div>
+                <span class="mock-menu-note">OFFLINE PREVIEW</span>
+              </div>
+              <div class="mock-moduletabs" id="mockModuleTabs" aria-hidden="true"></div>
+              <div class="mock-toolbar" aria-hidden="true">
+                <span class="toolbar-btn is-current"><svg class="ico" aria-hidden="true"><use href="#i-route"></use></svg><span>站点路线</span></span>
+                <span class="toolbar-btn"><svg class="ico" aria-hidden="true"><use href="#i-map"></use></svg><span>地图</span></span>
+                <span class="toolbar-btn"><svg class="ico" aria-hidden="true"><use href="#i-eye"></use></svg><span>视图</span></span>
+                <span class="toolbar-btn"><svg class="ico" aria-hidden="true"><use href="#i-sliders"></use></svg><span>配置</span></span>
+                <span class="toolbar-btn"><svg class="ico" aria-hidden="true"><use href="#i-shield"></use></svg><span>控制车辆</span></span>
+                <span class="toolbar-btn"><svg class="ico" aria-hidden="true"><use href="#i-target"></use></svg><span>定位车体</span></span>
+                <span class="toolbar-btn"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg><span>搜索</span></span>
+                <span class="toolbar-btn"><svg class="ico" aria-hidden="true"><use href="#i-log"></use></svg><span>操作日志</span></span>
+                <span class="toolbar-btn"><svg class="ico" aria-hidden="true"><use href="#i-save"></use></svg><span>保存</span></span>
+              </div>
+              <div class="mock-body">
+                <div class="mock-sidebar" aria-hidden="true">
+                  <span class="side-btn is-current"><svg class="ico" aria-hidden="true"><use href="#i-pin"></use></svg><span>添加站点</span></span>
+                  <span class="side-btn"><svg class="ico" aria-hidden="true"><use href="#i-arrow-lr"></use></svg><span>添加直线</span></span>
+                  <span class="side-btn"><svg class="ico" aria-hidden="true"><use href="#i-bezier"></use></svg><span>添加曲线</span></span>
+                  <span class="side-btn"><svg class="ico" aria-hidden="true"><use href="#i-align"></use></svg><span>对齐站点</span></span>
+                  <span class="side-btn"><svg class="ico" aria-hidden="true"><use href="#i-ruler"></use></svg><span>标尺测距</span></span>
+                  <span class="side-btn"><svg class="ico" aria-hidden="true"><use href="#i-zone"></use></svg><span>区域站点</span></span>
+                </div>
+                <div class="mock-canvas-wrap" aria-hidden="true">
+                  <div class="ruler-corner"></div>
+                  <div class="mock-ruler ruler-top" id="rulerTop"></div>
+                  <div class="mock-ruler ruler-left" id="rulerLeft"></div>
+                  <div class="mock-canvas" id="mockCanvas">
+                    <svg class="mock-map-svg" id="mockMapSvg" viewBox="0 0 1000 650" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                      <defs id="mapDefs"></defs>
+                      <g id="mapPoints"></g>
+                      <g id="mapRoutes"></g>
+                      <g id="mapArrows"></g>
+                      <g id="mapStations"></g>
+                      <g id="mapForklift"></g>
+                    </svg>
+                    <div class="canvas-hint"><span class="hint-dot"></span><span>已连接 <b>192.168.124.89:9100</b></span></div>
+                    <div class="canvas-badge"><span>FLOOR 01</span><span>·</span><span>单位 m</span></div>
+                  </div>
+                </div>
+                <div class="mock-panel" aria-hidden="true">
+                  <div class="panel-tabs">
+                    <span class="panel-tab is-active">站点</span><span class="panel-tab">路线</span><span class="panel-tab">控制</span>
+                  </div>
+                  <div class="panel-scroll">
+                    <section class="panel-card">
+                      <h4 class="panel-card-head">站点信息</h4>
+                      <div class="panel-card-body">
+                        <div class="prop-row"><span class="prop-label">ID</span><span class="prop-input">A-01</span></div>
+                        <div class="prop-row"><span class="prop-label">名称</span><span class="prop-input">入库口</span></div>
+                        <div class="prop-row"><span class="prop-label">X</span><span class="prop-input">12.400</span></div>
+                        <div class="prop-row"><span class="prop-label">Y</span><span class="prop-input">8.650</span></div>
+                        <div class="prop-row"><span class="prop-label">楼层</span><span class="prop-input">1</span></div>
+                      </div>
+                    </section>
+                    <section class="panel-card">
+                      <h4 class="panel-card-head">站点操作</h4>
+                      <div class="panel-card-body">
+                        <div class="panel-btn-grid">
+                          <span class="panel-btn is-disabled">删除站点</span><span class="panel-btn is-disabled">删除关联路径</span>
+                          <span class="panel-btn">修改关联路径</span><span class="panel-btn">修改楼层</span>
+                          <span class="panel-btn">创建直线路径</span><span class="panel-btn">创建/编辑曲线路径</span>
+                          <span class="panel-btn is-disabled">按库位 yaw 调整前点</span><span class="panel-btn">关联区域</span>
+                        </div>
+                      </div>
+                    </section>
+                    <section class="panel-card">
+                      <h4 class="panel-card-head">属性操作</h4>
+                      <div class="panel-card-body">
+                        <p class="panel-subhead">添加属性</p>
+                        <div class="panel-btn-grid">
+                          <span class="panel-btn">动作</span><span class="panel-btn">前置点</span>
+                          <span class="panel-btn">充电点</span><span class="panel-btn">停止点</span>
+                          <span class="panel-btn">识别点</span><span class="panel-btn">对接点</span>
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+              </div>
+              <div class="mock-statusbar" aria-hidden="true">
+                <span class="status-left">版本号：v2.3.0</span>
+                <span class="status-right"><span class="status-signal"></span><span><b>192.168.124.89:9100</b> · 正常 · RTT 7/238 ms · 抖动 3 ms</span></span>
+              </div>
+            </div>
+
+            <!-- ── Painted settings dialog ───────────────────────────── -->
+            <div class="mock-settings" id="mockSettings" role="img" aria-hidden="true" aria-label="ANT 设置窗口外观预览：浅色 Ant 风格对话框，正在显示主题页。">
+              <div class="settings-dialog">
+                <div class="sd-head">
+                  <div><h2>设置</h2><p>启动、网络、主题与字体的全局设置</p></div>
+                  <span class="sd-close" aria-hidden="true">×</span>
+                </div>
+                <div class="sd-body">
+                  <div class="sd-nav" aria-hidden="true">
+                    <span>基础设置</span><span>网络</span><span class="is-active">主题</span><span>关于</span>
+                  </div>
+                  <div class="sd-content">
+                    <h3>主题</h3>
+                    <div class="sd-grid">
+                      <section class="sd-card">
+                        <h4>界面字体</h4>
+                        <div class="sd-row"><label>字体</label><div class="sd-value is-select"><span id="sdFont">Microsoft YaHei UI</span></div></div>
+                        <div class="sd-row"><label>字号（磅）</label><div class="sd-value"><span id="sdFontSize">10</span></div></div>
+                        <div class="sd-row"><label>保存位置</label><div class="sd-value is-path"><span>独立工坊 · 浏览器本地</span></div></div>
+                      </section>
+                      <section class="sd-card">
+                        <h4>界面配色</h4>
+                        <div class="sd-swatches" id="sdSwatches"></div>
+                      </section>
+                      <section class="sd-card">
+                        <h4>地图画布</h4>
+                        <div class="sd-row"><label>配色方案</label><div class="sd-value is-select"><span id="sdCanvasMode">浅色画布 · #ffffff</span></div></div>
+                        <div class="sd-chips" id="sdCanvasChips"></div>
+                      </section>
+                      <section class="sd-card">
+                        <h4>点云</h4>
+                        <div class="sd-row"><label>着色方式</label><div class="sd-value is-select"><span id="sdPointMode">单色</span></div></div>
+                        <div class="sd-chips" id="sdPointChips"></div>
+                      </section>
+                      <section class="sd-card sd-preview-card">
+                        <h4>地图画布预览</h4>
+                        <div class="sd-mini-map" id="sdMiniMap"></div>
+                        <div class="sd-preview-legend" id="sdPreviewLegend"></div>
+                      </section>
+                    </div>
+                    <p class="sd-hint">主题（界面字体 / 界面配色 / 画布配色 / 点云颜色）在这里实时预览；导出后可在工坊中重新导入。</p>
+                  </div>
+                </div>
+                <div class="sd-foot">
+                  <p>主题修改仅作用于当前外观预览，不会改动 ANT 项目。</p>
+                  <div class="sd-actions" aria-hidden="true"><span class="sd-btn">取消</span><span class="sd-btn is-primary">保存</span></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-meta">
+      <div class="legend" id="previewLegend" aria-label="当前预览颜色图例"></div>
+      <p class="stage-note"><svg class="ico" aria-hidden="true"><use href="#i-info"></use></svg>外观演示 · 不连接车体，不改动原项目</p>
+    </div>
+  </section>
+</main>
+
+<footer class="page-footer">
+  <div><b>ANT UI 外观工坊</b><span class="footer-sep">/</span>独立趣味项目 · 单文件 HTML · 离线可用</div>
+  <div>视觉参考：ANT 部署工具 v2.3.0 主界面与设置窗口<span class="footer-sep">·</span>本页不读取、不写入原项目目录</div>
+</footer>
+
+<input class="sr-only" id="fileInput" type="file" accept=".zip,.json,application/zip,application/json" aria-label="选择配置压缩包或 JSON 配置文件">
+<div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+<noscript>此工坊需要启用 JavaScript 才能实时预览、自动保存与导出配置。</noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ────────────────────────────────────────────────────────────────────
+     ANT UI 外观工坊 · standalone single-file project
+     所有视觉状态集中在这里；不读外部资源，不连接网络，不接触原项目。
+     ──────────────────────────────────────────────────────────────────── */
+
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+  const clone = (value) => JSON.parse(JSON.stringify(value));
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  const ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ESC_MAP[char]);
+  const ENC = new TextEncoder();
+  const DEC = new TextDecoder('utf-8');
+
+  const STORAGE_KEY = 'ant-ui-theme-workshop:v1';
+  const SCHEMA = 'ant-ui-workshop-config';
+  const SCHEMA_VERSION = 1;
+  const APP_LABEL = 'ANT UI 外观工坊';
+  const PAGE_ORDER = ['deployment', 'calibration', 'tool1', 'tool2', 'perception'];
+  const PAGE_DEFAULTS = {
+    deployment: '部署工具',
+    calibration: '标定工具',
+    tool1: '调试台',
+    tool2: '工具2',
+    perception: '感知控制台'
+  };
+
+  const REGION_ROWS = [
+    { id: 'top', label: '顶部系统栏', bg: 'theme_top_bar_bg', fg: 'theme_top_bar_fg' },
+    { id: 'toolbar', label: '顶部工具栏', bg: 'theme_tool_menu_bar_bg', fg: 'theme_tool_action_bar_fg' },
+    { id: 'panel', label: '站点 / 路线页', bg: 'theme_station_route_bg', fg: 'theme_station_route_fg' },
+    { id: 'sidebar', label: '左侧工具组', bg: 'theme_tool_sidebar_bg', fg: 'theme_tool_sidebar_fg' },
+    { id: 'status', label: '底部状态栏', bg: 'theme_status_bar_bg', fg: 'theme_status_bar_fg' }
+  ];
+
+  const MAP_COLOR_ROWS = [
+    { key: 'station_color', label: '站点颜色' },
+    { key: 'route_color', label: '路线颜色' },
+    { key: 'arrow_color', label: '方向箭头' },
+    { key: 'label_color', label: '站点名颜色' }
+  ];
+
+  const EXTRA_COLOR_ROWS = [
+    { key: 'charge_color', label: '充电点标识' },
+    { key: 'stop_color', label: '停止点标识' }
+  ];
+
+  const CANVAS_PRESETS = [
+    { id: 'white', name: '象牙白', value: '#ffffff' },
+    { id: 'fog', name: '雾灰', value: '#a9a9a9' },
+    { id: 'slate', name: '深空', value: '#2b2f33' },
+    { id: 'paper', name: '暖纸', value: '#f4efdc' }
+  ];
+
+  const NUMERIC_LIMITS = {
+    font_size: [8, 18],
+    icon_size: [16, 44],
+    toolbar_icon_size: [16, 44],
+    toolbar_text_size: [9, 16],
+    sidebar_text_size: [9, 16],
+    sidebar_width: [64, 140],
+    station_route_panel_width: [260, 380],
+    property_tab_text_size: [9, 16],
+    line_width: [0.005, 0.1],
+    station_size: [0.06, 0.24]
+  };
+
+  const LAYOUT_PRESETS = {
+    compact: {
+      sidebar_width: 68, icon_size: 21, sidebar_text_size: 10,
+      toolbar_icon_size: 22, toolbar_text_size: 10,
+      station_route_panel_width: 268, property_tab_text_size: 11
+    },
+    standard: {
+      sidebar_width: 80, icon_size: 26, sidebar_text_size: 11,
+      toolbar_icon_size: 26, toolbar_text_size: 11,
+      station_route_panel_width: 280, property_tab_text_size: 12
+    },
+    airy: {
+      sidebar_width: 104, icon_size: 32, sidebar_text_size: 12,
+      toolbar_icon_size: 32, toolbar_text_size: 12,
+      station_route_panel_width: 312, property_tab_text_size: 13
+    }
+  };
+
+  function createDefaultPages() {
+    return {
+      deployment: { visible: true, title: '部署工具' },
+      calibration: { visible: false, title: '标定工具' },
+      tool1: { visible: false, title: '调试台' },
+      tool2: { visible: false, title: '工具2' },
+      perception: { visible: true, title: '感知控制台' }
+    };
+  }
+
+  // Palette values follow the project's display.theme_* keys. The "原味 ANT"
+  // foreground tones are lifted slightly for readable web contrast.
+  const ORIGINAL_STYLE = {
+    theme_top_bar_bg: '#1f1f1f',
+    theme_top_bar_fg: '#cbd6e1',
+    theme_tool_menu_bar_bg: '#3f3f3f',
+    theme_tool_action_bar_fg: '#d4dce4',
+    theme_station_route_bg: '#2b2f33',
+    theme_station_route_fg: '#f4f7fa',
+    theme_tool_sidebar_bg: '#262a2d',
+    theme_tool_sidebar_fg: '#d8e0e7',
+    theme_status_bar_bg: '#ffffff',
+    theme_status_bar_fg: '#526274',
+    theme_accent: '#4a90d9',
+    font_family: 'Microsoft YaHei UI',
+    font_size: 10,
+    icon_size: 26,
+    toolbar_icon_size: 26,
+    toolbar_text_size: 11,
+    sidebar_text_size: 11,
+    sidebar_width: 80,
+    station_route_panel_width: 280,
+    property_tab_text_size: 12,
+    canvas_background: '#ffffff',
+    pointcloud_color_mode: 'single',
+    pointcloud_color: '#55aaff',
+    pointcloud_color_low: '#1f4fb8',
+    pointcloud_color_high: '#d1541a',
+    label_color: '#396059',
+    station_color: '#396059',
+    route_color: '#7a7f7b',
+    arrow_color: '#ab63b0',
+    line_width: 0.024,
+    station_size: 0.12,
+    station_label_bold: true,
+    charge_color: '#17a673',
+    stop_color: '#d9534f'
+  };
+
+  const presetPatch = (overrides) => Object.assign({}, ORIGINAL_STYLE, overrides);
+
+  const PRESETS = [
+    {
+      id: 'original', name: '原味 ANT', note: '工业炭灰 · 白色画布',
+      patch: presetPatch({})
+    },
+    {
+      id: 'blueprint', name: '极夜蓝图', note: '午夜蓝 · 青色网格 · 金色站点',
+      patch: presetPatch({
+        theme_top_bar_bg: '#071725', theme_top_bar_fg: '#c9e4ef',
+        theme_tool_menu_bar_bg: '#0b2839', theme_tool_action_bar_fg: '#caede9',
+        theme_station_route_bg: '#0b2231', theme_station_route_fg: '#e0f0f4',
+        theme_tool_sidebar_bg: '#071b2a', theme_tool_sidebar_fg: '#b1d8df',
+        theme_status_bar_bg: '#0a1c2a', theme_status_bar_fg: '#a7d2dc',
+        theme_accent: '#55d6c2',
+        sidebar_width: 82, station_route_panel_width: 286,
+        canvas_background: '#081d2d',
+        pointcloud_color_mode: 'gradient', pointcloud_color: '#63dce3',
+        pointcloud_color_low: '#246bb3', pointcloud_color_high: '#ffd166',
+        label_color: '#d5eef5', station_color: '#ffc857',
+        route_color: '#60cfe5', arrow_color: '#ff8c61',
+        line_width: 0.032, station_size: 0.13,
+        charge_color: '#5be08d', stop_color: '#ff6b6b'
+      })
+    },
+    {
+      id: 'mint', name: '薄荷日光', note: '浅绿界面 · 暖纸画布 · 炭橙强调',
+      patch: presetPatch({
+        theme_top_bar_bg: '#e4eee5', theme_top_bar_fg: '#1d3a33',
+        theme_tool_menu_bar_bg: '#d4e7da', theme_tool_action_bar_fg: '#204239',
+        theme_station_route_bg: '#f7fbf6', theme_station_route_fg: '#19372f',
+        theme_tool_sidebar_bg: '#234b42', theme_tool_sidebar_fg: '#e8f7ef',
+        theme_status_bar_bg: '#f7fbf7', theme_status_bar_fg: '#345f54',
+        theme_accent: '#b84a24',
+        canvas_background: '#f4efdc',
+        pointcloud_color_mode: 'gradient', pointcloud_color: '#d96d3f',
+        pointcloud_color_low: '#3f918f', pointcloud_color_high: '#e26736',
+        label_color: '#194c42', station_color: '#1f7b68',
+        route_color: '#b9733b', arrow_color: '#a04233',
+        line_width: 0.03,
+        charge_color: '#168659', stop_color: '#c94e36'
+      })
+    },
+    {
+      id: 'ember', name: '熔岩信号', note: '暖褐夜色 · 琥珀强调 · 熔金点云',
+      patch: presetPatch({
+        theme_top_bar_bg: '#1a130f', theme_top_bar_fg: '#ffe2bf',
+        theme_tool_menu_bar_bg: '#30221a', theme_tool_action_bar_fg: '#f4dfc6',
+        theme_station_route_bg: '#241912', theme_station_route_fg: '#ffebd4',
+        theme_tool_sidebar_bg: '#17100d', theme_tool_sidebar_fg: '#efd5b8',
+        theme_status_bar_bg: '#2a1c15', theme_status_bar_fg: '#f1cfa5',
+        theme_accent: '#ffb326',
+        sidebar_width: 82, station_route_panel_width: 284, toolbar_icon_size: 27,
+        canvas_background: '#1d1512',
+        pointcloud_color_mode: 'gradient', pointcloud_color: '#ffc04d',
+        pointcloud_color_low: '#ad4e2c', pointcloud_color_high: '#ffe38a',
+        label_color: '#ffe9bb', station_color: '#ffc43d',
+        route_color: '#f18b4f', arrow_color: '#ff6577',
+        line_width: 0.036, station_size: 0.14,
+        charge_color: '#7fdf8a', stop_color: '#ff5353'
+      })
+    },
+    {
+      id: 'grape', name: '电子葡萄', note: '葡萄紫夜色 · 荧光粉强调 · 霓虹点云',
+      patch: presetPatch({
+        theme_top_bar_bg: '#171225', theme_top_bar_fg: '#e9dcff',
+        theme_tool_menu_bar_bg: '#2a1e46', theme_tool_action_bar_fg: '#f0dcff',
+        theme_station_route_bg: '#211736', theme_station_route_fg: '#f4e9ff',
+        theme_tool_sidebar_bg: '#150f23', theme_tool_sidebar_fg: '#e2cfff',
+        theme_status_bar_bg: '#201733', theme_status_bar_fg: '#d5c0ee',
+        theme_accent: '#ff69b4',
+        canvas_background: '#140f22',
+        pointcloud_color_mode: 'gradient', pointcloud_color: '#6df2ea',
+        pointcloud_color_low: '#5b7cfa', pointcloud_color_high: '#ff7ad9',
+        label_color: '#eadbff', station_color: '#56efd2',
+        route_color: '#c79bff', arrow_color: '#ffd166',
+        line_width: 0.03, station_size: 0.13,
+        charge_color: '#6ff7a7', stop_color: '#ff6b8c'
+      })
+    },
+    {
+      id: 'soda', name: '海盐苏打', note: '浅海蓝标题 · 墨青工具栏 · 珊瑚站点',
+      patch: presetPatch({
+        theme_top_bar_bg: '#cfe7f0', theme_top_bar_fg: '#123845',
+        theme_tool_menu_bar_bg: '#1b5670', theme_tool_action_bar_fg: '#eff9fc',
+        theme_station_route_bg: '#f1f9fb', theme_station_route_fg: '#163744',
+        theme_tool_sidebar_bg: '#0d4257', theme_tool_sidebar_fg: '#e4f4fa',
+        theme_status_bar_bg: '#f6fbfd', theme_status_bar_fg: '#2d5262',
+        theme_accent: '#006791', font_size: 11,
+        canvas_background: '#f1f7f5',
+        pointcloud_color_mode: 'gradient', pointcloud_color: '#1688aa',
+        pointcloud_color_low: '#1c7fa2', pointcloud_color_high: '#f49c3f',
+        label_color: '#174c5e', station_color: '#e4573f',
+        route_color: '#1d879e', arrow_color: '#b97b0e',
+        line_width: 0.028,
+        charge_color: '#11875d', stop_color: '#d13e3e'
+      })
+    }
+  ];
+
+  function makeDisplay(style) {
+    return {
+      window_title: '部署工具 v2.3.0',
+      pages: createDefaultPages(),
+      ...clone(style)
+    };
+  }
+
+  const DEFAULT_DISPLAY = makeDisplay(ORIGINAL_STYLE);
+  const DISPLAY_KEYS = Object.keys(DEFAULT_DISPLAY);
+  const COLOR_KEYS = new Set([
+    ...REGION_ROWS.flatMap((row) => [row.bg, row.fg]),
+    'theme_accent', 'canvas_background',
+    'pointcloud_color', 'pointcloud_color_low', 'pointcloud_color_high',
+    'label_color', 'station_color', 'route_color', 'arrow_color', 'charge_color', 'stop_color'
+  ]);
+
+  const state = {
+    display: clone(DEFAULT_DISPLAY),
+    preset: 'original',
+    viewMode: 'main'
+  };
+  const history = { undo: [], redo: [], lastKey: null, lastAt: 0 };
+
+  /* ── Color math ─────────────────────────────────────────────────────── */
+
+  function parseHexInput(raw) {
+    if (typeof raw !== 'string') return null;
+    let text = raw.trim().replace(/^#/, '');
+    if (/^[0-9a-fA-F]{3}$/.test(text)) {
+      text = text.split('').map((char) => char + char).join('');
+    }
+    if (!/^[0-9a-fA-F]{6}$/.test(text)) return null;
+    return '#' + text.toLowerCase();
+  }
+
+  function normalizeHex(raw, fallback) {
+    return parseHexInput(raw) || parseHexInput(fallback) || '#000000';
+  }
+
+  function hexToRgb(hex) {
+    const normalized = parseHexInput(hex) || '#000000';
+    return [
+      parseInt(normalized.slice(1, 3), 16),
+      parseInt(normalized.slice(3, 5), 16),
+      parseInt(normalized.slice(5, 7), 16)
+    ];
+  }
+
+  function rgbToHex(rgb) {
+    return '#' + rgb.map((channel) => clamp(Math.round(channel), 0, 255).toString(16).padStart(2, '0')).join('');
+  }
+
+  function mix(colorA, colorB, ratio) {
+    const a = hexToRgb(colorA);
+    const b = hexToRgb(colorB);
+    const t = clamp(ratio, 0, 1);
+    return rgbToHex(a.map((channel, index) => channel + (b[index] - channel) * t));
+  }
+
+  function rgba(hex, alpha) {
+    const [r, g, b] = hexToRgb(hex);
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
+  }
+
+  function srgbToLinear(channel) {
+    const value = channel / 255;
+    return value <= 0.04045 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
+  }
+
+  function relativeLuminance(hex) {
+    const [r, g, b] = hexToRgb(hex);
+    return 0.2126 * srgbToLinear(r) + 0.7152 * srgbToLinear(g) + 0.0722 * srgbToLinear(b);
+  }
+
+  function contrastRatio(a, b) {
+    const la = relativeLuminance(a);
+    const lb = relativeLuminance(b);
+    return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+  }
+
+  // Mirrors QColor::lightnessF(), used by the original point-cloud auto mode.
+  function colorLightness(hex) {
+    const [r, g, b] = hexToRgb(hex);
+    return (Math.max(r, g, b) + Math.min(r, g, b)) / 510;
+  }
+
+  function isDarkColor(hex) {
+    return colorLightness(hex) < 0.5;
+  }
+
+  function bestTextOn(background) {
+    const light = '#ffffff';
+    const dark = '#101820';
+    return contrastRatio(background, light) >= contrastRatio(background, dark) ? light : dark;
+  }
+
+  function buildRegionPalette(background, foreground, accent) {
+    return {
+      bg: background,
+      fg: foreground,
+      surface: mix(background, foreground, 0.035),
+      raised: mix(background, foreground, 0.075),
+      border: mix(background, foreground, 0.135),
+      hover: mix(background, foreground, 0.075),
+      pressed: mix(background, foreground, 0.12),
+      selected: mix(background, accent, 0.22),
+      muted: mix(foreground, background, 0.4),
+      disabled: mix(foreground, background, 0.6),
+      input: mix(background, foreground, 0.05)
+    };
+  }
+
+  /* ── Display normalization and schema ───────────────────────────────── */
+
+  function coerceBool(value, fallback) {
+    if (typeof value === 'boolean') return value;
+    if (typeof value === 'number') return value !== 0;
+    if (typeof value === 'string') {
+      const lowered = value.trim().toLowerCase();
+      if (['true', '1', 'yes', 'on'].includes(lowered)) return true;
+      if (['false', '0', 'no', 'off'].includes(lowered)) return false;
+    }
+    return fallback;
+  }
+
+  function normalizePages(rawPages) {
+    const result = {};
+    for (const key of PAGE_ORDER) {
+      const defaults = createDefaultPages()[key];
+      const candidate = rawPages && typeof rawPages === 'object' && rawPages[key] && typeof rawPages[key] === 'object'
+        ? rawPages[key] : {};
+      result[key] = {
+        visible: key === 'deployment' ? true : coerceBool(candidate.visible, defaults.visible),
+        title: typeof candidate.title === 'string' ? candidate.title.slice(0, 40) : defaults.title
+      };
+    }
+    return result;
+  }
+
+  function normalizeDisplay(raw) {
+    const source = raw && typeof raw === 'object' ? raw : {};
+    const out = {};
+    for (const key of DISPLAY_KEYS) {
+      const fallback = DEFAULT_DISPLAY[key];
+      const value = source[key];
+      if (key === 'window_title') {
+        out[key] = typeof value === 'string' ? value.slice(0, 80) : fallback;
+      } else if (key === 'pages') {
+        out[key] = normalizePages(value);
+      } else if (COLOR_KEYS.has(key)) {
+        out[key] = normalizeHex(value, fallback);
+      } else if (key === 'pointcloud_color_mode') {
+        out[key] = ['single', 'gradient', 'auto'].includes(value) ? value : fallback;
+      } else if (key === 'station_label_bold') {
+        out[key] = coerceBool(value, fallback);
+      } else if (typeof fallback === 'number') {
+        const numeric = Number(value);
+        const limits = NUMERIC_LIMITS[key];
+        const safe = Number.isFinite(numeric) ? clamp(numeric, limits[0], limits[1]) : fallback;
+        out[key] = (key === 'line_width' || key === 'station_size')
+          ? Math.round(safe * 1000) / 1000
+          : Math.round(safe);
+      } else if (key === 'font_family') {
+        out[key] = typeof value === 'string' ? value.replace(/[\r\n]/g, ' ').slice(0, 64) : fallback;
+      } else {
+        out[key] = typeof value === 'string' ? value : fallback;
+      }
+    }
+    return out;
+  }
+
+  function detectPreset(display) {
+    for (const preset of PRESETS) {
+      const matches = Object.keys(preset.patch).every((key) => {
+        const a = display[key];
+        const b = preset.patch[key];
+        if (typeof b === 'number') return Math.abs(Number(a) - b) < 1e-9;
+        return String(a).toLowerCase() === String(b).toLowerCase();
+      });
+      if (matches) return preset.id;
+    }
+    return 'custom';
+  }
+
+  function getPreset(id) {
+    return PRESETS.find((preset) => preset.id === id) || null;
+  }
+
+  function getPresetName(id) {
+    const preset = getPreset(id);
+    return preset ? preset.name : '自定义配方';
+  }
+
+  /* ── Deterministic point cloud + hand-drawn warehouse map ───────────── */
+
+  function mulberry32(seed) {
+    let value = seed >>> 0;
+    return function () {
+      value = (value + 0x6D2B79F5) >>> 0;
+      let t = value;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  const POINT_CLOUD = (() => {
+    const rng = mulberry32(20261218);
+    const clusters = [
+      { cx: 100, cy: 600, sx: 74, sy: 23, n: 72 },
+      { cx: 900, cy: 600, sx: 66, sy: 25, n: 72 },
+      { cx: 535, cy: 64, sx: 126, sy: 16, n: 56 },
+      { cx: 48, cy: 322, sx: 23, sy: 118, n: 50 },
+      { cx: 954, cy: 376, sx: 22, sy: 108, n: 50 },
+      { cx: 640, cy: 338, sx: 112, sy: 62, n: 68 },
+      { cx: 594, cy: 598, sx: 55, sy: 24, n: 42 },
+      { cx: 500, cy: 270, sx: 290, sy: 190, n: 38 }
+    ];
+    const points = [];
+    for (const cluster of clusters) {
+      for (let i = 0; i < cluster.n; i += 1) {
+        const gaussian = (rng() + rng() + rng() - 1.5) / 1.2;
+        const x = cluster.cx + gaussian * cluster.sx;
+        const gaussianY = (rng() + rng() + rng() - 1.5) / 1.2;
+        const y = cluster.cy + gaussianY * cluster.sy;
+        if (x < 10 || x > 990 || y < 10 || y > 642) continue;
+        const height = clamp(
+          0.5 + 0.28 * Math.sin(x / 68) + 0.2 * Math.cos(y / 58) + (rng() - 0.5) * 0.28,
+          0, 1
+        );
+        points.push({
+          x: Number(x.toFixed(1)),
+          y: Number(y.toFixed(1)),
+          r: Number((1.05 + rng() * 0.9).toFixed(2)),
+          h: Number(height.toFixed(3)),
+          o: Number((0.6 + rng() * 0.3).toFixed(2))
+        });
+      }
+    }
+    return points;
+  })();
+
+  const ROUTES = [
+    {
+      id: 'route-outer',
+      d: 'M 160 480 V 210 Q 160 166 204 166 H 704 Q 748 166 776 202 L 848 286 Q 882 326 882 374 V 482 Q 882 522 842 522 H 204 Q 160 522 160 480 Z'
+    },
+    {
+      id: 'route-inner',
+      d: 'M 300 166 V 326 Q 300 352 326 352 H 458 Q 486 352 505 372 L 598 475 Q 612 491 634 498 L 720 522'
+    },
+    {
+      id: 'route-dock',
+      d: 'M 704 166 V 106 Q 704 80 730 80 H 888'
+    },
+    {
+      id: 'route-lower',
+      d: 'M 360 522 V 588 Q 360 608 380 608 H 530'
+    }
+  ];
+
+  const STATIONS = [
+    { id: 'A01', label: 'A01 入库口', x: 160, y: 410, dx: -14, dy: 5, anchor: 'end', kind: 'normal', selected: true },
+    { id: 'A02', label: 'A02 分拣位', x: 300, y: 166, dx: 0, dy: -17, anchor: 'middle', kind: 'normal' },
+    { id: 'A03', label: 'A03 缓存位', x: 500, y: 166, dx: 0, dy: -17, anchor: 'middle', kind: 'normal' },
+    { id: 'A04', label: 'A04 主通道', x: 680, y: 166, dx: 0, dy: -17, anchor: 'middle', kind: 'normal' },
+    { id: 'A05', label: 'A05 提升机', x: 860, y: 305, dx: -15, dy: 5, anchor: 'end', kind: 'normal' },
+    { id: 'A06', label: 'A06 出库口', x: 882, y: 440, dx: -15, dy: 5, anchor: 'end', kind: 'normal' },
+    { id: 'B01', label: 'B01 打包位', x: 720, y: 522, dx: 0, dy: 26, anchor: 'middle', kind: 'normal' },
+    { id: 'B02', label: 'B02 复核位', x: 560, y: 522, dx: 0, dy: 26, anchor: 'middle', kind: 'stop' },
+    { id: 'B03', label: 'B03 扫码位', x: 360, y: 522, dx: -15, dy: 5, anchor: 'end', kind: 'normal' },
+    { id: 'C01', label: 'C01 拆零位', x: 300, y: 260, dx: 15, dy: 5, anchor: 'start', kind: 'normal' },
+    { id: 'C02', label: 'C02 质检位', x: 400, y: 352, dx: 0, dy: -16, anchor: 'middle', kind: 'normal' },
+    { id: 'C03', label: 'C03 充电位', x: 590, y: 466, dx: 18, dy: 5, anchor: 'start', kind: 'charge' },
+    { id: 'D01', label: 'D01 装车月台', x: 888, y: 80, dx: 0, dy: -17, anchor: 'middle', kind: 'normal' },
+    { id: 'E01', label: 'E01 备货区', x: 530, y: 608, dx: 0, dy: 27, anchor: 'middle', kind: 'normal' }
+  ];
+
+  /* ── DOM references ─────────────────────────────────────────────────── */
+
+  const els = {
+    inspector: $('#inspector'),
+    inspectorBody: $('#inspectorBody'),
+    stage: $('#stage'),
+    previewViewport: $('#previewViewport'),
+    previewFit: $('#previewFit'),
+    previewScaler: $('#previewScaler'),
+    previewFrame: $('#previewFrame'),
+    mockMain: $('#mockMain'),
+    mockSettings: $('#mockSettings'),
+    mockModuleTabs: $('#mockModuleTabs'),
+    mockCanvas: $('#mockCanvas'),
+    paletteRows: $('#paletteRows'),
+    accentRow: $('#accentRow'),
+    presetGrid: $('#presetGrid'),
+    canvasPresets: $('#canvasPresets'),
+    pointModeGroup: $('#pointModeGroup'),
+    pageList: $('#pageList'),
+    layoutChips: $('#layoutChips'),
+    configPreview: $('#configPreview'),
+    toastRegion: $('#toastRegion'),
+    fileInput: $('#fileInput'),
+    dropZone: $('#dropZone'),
+    focusBtn: $('#focusBtn'),
+    focusBtnText: $('#focusBtnText'),
+    readabilityCard: $('#readabilityCard'),
+    contrastBadge: $('#contrastBadge'),
+    contrastDetail: $('#contrastDetail'),
+    fixContrastBtn: $('#fixContrastBtn'),
+    autosaveState: $('#autosaveState'),
+    recipeChip: $('#recipeChip'),
+    undoBtn: $('#undoBtn'),
+    redoBtn: $('#redoBtn'),
+    randomBtn: $('#randomBtn'),
+    resetBtn: $('#resetBtn'),
+    exportTopBtn: $('#exportTopBtn'),
+    importTopBtn: $('#importTopBtn'),
+    copyConfigBtn: $('#copyConfigBtn'),
+    previewLegend: $('#previewLegend'),
+    canvases: {}
+  };
+
+  /* ── Small building blocks ──────────────────────────────────────────── */
+
+  function colorChip(key, label, hex) {
+    const value = normalizeHex(hex, DEFAULT_DISPLAY[key]);
+    return '<div class="color-chip">' +
+      '<span class="swatch" style="background:' + value + '">' +
+      '<input type="color" data-color-for="' + key + '" value="' + value + '" aria-label="' + escapeHtml(label) + '取色器" title="' + escapeHtml(label) + '">' +
+      '</span>' +
+      '<input class="hex-input" type="text" data-hex-for="' + key + '" value="' + value.toUpperCase() + '" aria-label="' + escapeHtml(label) + ' HEX 色值" maxlength="7" spellcheck="false" autocomplete="off">' +
+      '</div>';
+  }
+
+  function setVars(element, vars) {
+    for (const [name, value] of Object.entries(vars)) element.style.setProperty(name, value);
+  }
+
+  function formatParam(value, digits) {
+    return String(Number(Number(value).toFixed(digits)));
+  }
+
+  /* ── Build the inspector from data ──────────────────────────────────── */
+
+  function buildInspectorDom() {
+    els.presetGrid.innerHTML = PRESETS.map((preset) => {
+      const p = preset.patch;
+      return '<button class="preset-card" type="button" data-preset-id="' + preset.id + '" aria-pressed="false" title="' + escapeHtml(preset.note) + '">' +
+        '<span class="preset-strip" aria-hidden="true">' +
+        '<span style="width:21%;background:' + p.theme_top_bar_bg + '"></span>' +
+        '<span style="width:21%;background:' + p.theme_tool_menu_bar_bg + '"></span>' +
+        '<span style="width:21%;background:' + p.theme_station_route_bg + '"></span>' +
+        '<span style="width:15%;background:' + p.theme_tool_sidebar_bg + '"></span>' +
+        '<span style="width:11%;background:' + p.theme_accent + '"></span>' +
+        '<span style="width:11%;background:' + p.canvas_background + '"></span>' +
+        '</span>' +
+        '<span class="preset-name"><span>' + escapeHtml(preset.name) + '</span><span class="preset-tick"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></span></span>' +
+        '</button>';
+    }).join('');
+
+    els.paletteRows.innerHTML = REGION_ROWS.map((row) => {
+      const d = state.display;
+      return '<div class="palette-row">' +
+        '<div class="palette-label"><span class="contrast-dot" data-contrast-dot="' + row.id + '" data-level="good"></span><span>' + row.label + '</span></div>' +
+        '<div class="palette-colors">' + colorChip(row.bg, row.label + '背景色', d[row.bg]) + colorChip(row.fg, row.label + '文字色', d[row.fg]) + '</div>' +
+        '</div>';
+    }).join('');
+
+    els.accentRow.innerHTML =
+      '<div class="palette-row">' +
+      '<div class="palette-label"><span class="contrast-dot" style="background:var(--cobalt)"></span><span>全局强调色</span></div>' +
+      '<div class="palette-colors">' + colorChip('theme_accent', '强调色', state.display.theme_accent) + '</div>' +
+      '</div>';
+
+    els.canvasPresets.innerHTML = CANVAS_PRESETS.map((preset) =>
+      '<button type="button" class="canvas-swatch" data-canvas-preset="' + preset.id + '" data-color="' + preset.value + '" aria-pressed="false" title="' + preset.name + ' ' + preset.value + '">' +
+      '<span class="swatch" style="background:' + preset.value + '"></span><span>' + preset.name + '</span><code>' + preset.value.toUpperCase() + '</code>' +
+      '</button>'
+    ).join('');
+    $('#canvasCustomColor').innerHTML = colorChip('canvas_background', '自定义画布底色', state.display.canvas_background);
+    $('#pointSingleColor').innerHTML = colorChip('pointcloud_color', '点云单色', state.display.pointcloud_color);
+    $('#pointLowColor').innerHTML = colorChip('pointcloud_color_low', '点云低处颜色', state.display.pointcloud_color_low);
+    $('#pointHighColor').innerHTML = colorChip('pointcloud_color_high', '点云高处颜色', state.display.pointcloud_color_high);
+    $('#pointAutoRow').innerHTML =
+      '<span>自动配色</span>' +
+      '<span class="auto-swatch"><i id="pointAutoLow"></i><span id="pointAutoLowText">#1F4FB8</span></span>' +
+      '<span class="auto-swatch"><i id="pointAutoHigh"></i><span id="pointAutoHighText">#D1541A</span></span>';
+
+    $('#canvasColorRows').innerHTML = MAP_COLOR_ROWS.map((row) =>
+      '<div class="color-row"><span>' + row.label + '</span>' + colorChip(row.key, row.label, state.display[row.key]) + '</div>'
+    ).join('');
+    $('#extraColorRows').innerHTML = EXTRA_COLOR_ROWS.map((row) =>
+      '<div class="color-row"><span>' + row.label + '</span>' + colorChip(row.key, row.label, state.display[row.key]) + '</div>'
+    ).join('');
+
+    els.pageList.innerHTML = PAGE_ORDER.map((key) => {
+      const disabled = key === 'deployment';
+      return '<div class="page-row">' +
+        '<input type="checkbox" id="pageVis-' + key + '" data-page-visible="' + key + '" aria-label="显示' + PAGE_DEFAULTS[key] + '页签"' + (disabled ? ' disabled' : '') + '>' +
+        '<label class="page-key" for="pageVis-' + key + '">' + key + '</label>' +
+        '<input class="text-input" type="text" data-page-title="' + key + '" aria-label="' + PAGE_DEFAULTS[key] + '页签标题" maxlength="24" placeholder="' + PAGE_DEFAULTS[key] + '" autocomplete="off">' +
+        '</div>';
+    }).join('');
+  }
+
+  function renderRulers() {
+    let top = '';
+    for (let i = 0; i <= 40; i += 1) {
+      const position = (2 + (i * 96) / 40).toFixed(2);
+      top += '<i class="tick' + (i % 5 === 0 ? ' is-major' : '') + '" style="left:' + position + '%"></i>';
+    }
+    for (let j = 0; j < 9; j += 1) {
+      const position = (5 + j * 11.25).toFixed(2);
+      top += '<span class="tick-label" style="left:' + position + '%">' + (-20 + j * 10) + '</span>';
+    }
+    $('#rulerTop').innerHTML = top;
+
+    let left = '';
+    for (let i = 0; i <= 28; i += 1) {
+      const position = (3 + (i * 94) / 28).toFixed(2);
+      left += '<i class="tick' + (i % 4 === 0 ? ' is-major' : '') + '" style="top:' + position + '%"></i>';
+    }
+    for (let j = 0; j < 8; j += 1) {
+      const position = (7 + j * 12.2).toFixed(2);
+      left += '<span class="tick-label" style="top:' + position + '%">' + (50 - j * 10) + '</span>';
+    }
+    $('#rulerLeft').innerHTML = left;
+  }
+
+  /* ── Preview painting ───────────────────────────────────────────────── */
+
+  function resolvePointColors(d) {
+    const canvas = d.canvas_background;
+    if (d.pointcloud_color_mode === 'auto') {
+      return isDarkColor(canvas)
+        ? { low: '#4a7fe0', high: '#ffd24d' }
+        : { low: '#1f4fb8', high: '#d1541a' };
+    }
+    if (d.pointcloud_color_mode === 'gradient') {
+      return { low: d.pointcloud_color_low, high: d.pointcloud_color_high };
+    }
+    return { low: d.pointcloud_color, high: d.pointcloud_color };
+  }
+
+  function paintMap() {
+    const d = state.display;
+    const canvas = d.canvas_background;
+    const darkCanvas = isDarkColor(canvas);
+    const pointColors = resolvePointColors(d);
+    const grad = d.pointcloud_color_mode === 'single';
+    const radius = clamp(6.5 + d.station_size * 30, 6.5, 14);
+    const routeWidth = clamp(d.line_width * 130, 1.4, 9);
+    const labelWeight = d.station_label_bold ? 700 : 400;
+    const softSelectionStroke = darkCanvas ? '#78c8ff' : '#1a6fd4';
+    const selectedStation = STATIONS.find((station) => station.selected) || STATIONS[0];
+
+    $('#mapDefs').innerHTML =
+      '<radialGradient id="stationBall" cx="32%" cy="27%" r="80%">' +
+      '<stop offset="0" stop-color="' + mix(d.station_color, '#ffffff', 0.55) + '"></stop>' +
+      '<stop offset="0.48" stop-color="' + d.station_color + '"></stop>' +
+      '<stop offset="1" stop-color="' + mix(d.station_color, '#000000', 0.32) + '"></stop>' +
+      '</radialGradient>' +
+      '<filter id="stationShadow" x="-70%" y="-70%" width="240%" height="240%">' +
+      '<feDropShadow dx="0" dy="1.4" stdDeviation="1.35" flood-color="#000000" flood-opacity="' + (darkCanvas ? '0.52' : '0.28') + '"></feDropShadow>' +
+      '</filter>' +
+      '<filter id="vehicleShadow" x="-40%" y="-50%" width="190%" height="210%">' +
+      '<feDropShadow dx="1.3" dy="2" stdDeviation="1.9" flood-color="#000000" flood-opacity="' + (darkCanvas ? '0.55' : '0.32') + '"></feDropShadow>' +
+      '</filter>';
+
+    const areaLayer =
+      '<g aria-hidden="true">' +
+      '<text class="area-label" x="235" y="246">STORAGE A</text>' +
+      '<text class="area-label" x="654" y="406">PICKING B</text>' +
+      '<text class="area-label" x="782" y="132">DOCK</text>' +
+      '</g>';
+    const pointLayer = POINT_CLOUD.map((point) => {
+      const color = grad
+        ? d.pointcloud_color
+        : mix(pointColors.low, pointColors.high, point.h);
+      return '<circle cx="' + point.x + '" cy="' + point.y + '" r="' + point.r + '" fill="' + color + '" opacity="' + point.o + '"></circle>';
+    }).join('');
+    $('#mapPoints').innerHTML = areaLayer + pointLayer;
+
+    $('#mapRoutes').innerHTML = ROUTES.map((route) =>
+      '<path class="route-path" id="' + route.id + '" data-arrows="1" d="' + route.d + '" stroke-width="' + routeWidth.toFixed(2) + '"></path>'
+    ).join('');
+
+    const arrowParts = [];
+    $$('#mapRoutes path').forEach((path) => {
+      let length = 0;
+      try { length = path.getTotalLength(); } catch (error) { return; }
+      if (!length) return;
+      const count = Math.max(1, Math.round(length / 215));
+      for (let index = 0; index < count; index += 1) {
+        const distance = ((index + 0.5) * length) / count;
+        let a;
+        let b;
+        try {
+          a = path.getPointAtLength(distance);
+          b = path.getPointAtLength(Math.min(length, distance + 3));
+        } catch (error) { continue; }
+        const nearStation = STATIONS.some((station) => Math.hypot(station.x - a.x, station.y - a.y) < radius + 19);
+        if (nearStation) continue;
+        const angle = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+        arrowParts.push(
+          '<path d="M -5 -4 L 5 0 L -5 4 Z" fill="' + d.arrow_color + '" stroke="' + rgba(canvas, 0.7) +
+          '" stroke-width="0.8" stroke-linejoin="round" transform="translate(' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) + ') rotate(' + angle.toFixed(1) + ')"></path>'
+        );
+      }
+    });
+    $('#mapArrows').innerHTML = arrowParts.join('');
+
+    let stationMarkup = '';
+    stationMarkup +=
+      '<circle cx="' + selectedStation.x + '" cy="' + selectedStation.y + '" r="' + (radius + 5.2).toFixed(1) + '" fill="' + rgba(softSelectionStroke, darkCanvas ? 0.18 : 0.12) + '"></circle>' +
+      '<circle class="station-selected-ring" cx="' + selectedStation.x + '" cy="' + selectedStation.y + '" r="' + (radius + 7.5).toFixed(1) + '"></circle>';
+    for (const station of STATIONS) {
+      const label = escapeHtml(station.label);
+      stationMarkup += '<g>' +
+        '<circle cx="' + station.x + '" cy="' + station.y + '" r="' + radius.toFixed(2) + '" fill="url(#stationBall)" stroke="' + mix(d.station_color, '#ffffff', 0.28) + '" stroke-width="0.8" filter="url(#stationShadow)"></circle>' +
+        '<text class="station-label" x="' + (station.x + station.dx) + '" y="' + (station.y + station.dy) + '" text-anchor="' + station.anchor + '" font-weight="' + labelWeight + '" fill="' + d.label_color + '">' + label + '</text>';
+      if (station.kind === 'charge') {
+        stationMarkup += '<g transform="translate(' + (station.x + 9) + ' ' + (station.y - 12) + ')">' +
+          '<circle r="7" fill="' + d.charge_color + '" stroke="' + rgba(canvas, 0.85) + '" stroke-width="1.3"></circle>' +
+          '<path d="M 1 -4 L -2.7 0.5 L -0.2 0.5 L -1.2 4 L 3.1 -0.8 L 0.5 -0.8 L 0.9 -4 Z" fill="#ffffff"></path>' +
+          '</g>';
+      } else if (station.kind === 'stop') {
+        stationMarkup += '<g transform="translate(' + (station.x + 9) + ' ' + (station.y - 12) + ')">' +
+          '<circle r="7" fill="' + d.stop_color + '" stroke="' + rgba(canvas, 0.85) + '" stroke-width="1.3"></circle>' +
+          '<rect x="-2.8" y="-2.8" width="5.6" height="5.6" rx="1" fill="#ffffff"></rect>' +
+          '</g>';
+      }
+      stationMarkup += '</g>';
+    }
+    $('#mapStations').innerHTML = stationMarkup;
+
+    $('#mapForklift').innerHTML =
+      '<g transform="translate(556 410) rotate(46)" filter="url(#vehicleShadow)">' +
+      '<rect x="14" y="-11" width="5" height="22" rx="1.5" fill="#c4ccd1" stroke="#7e8a91" stroke-width="0.8"></rect>' +
+      '<rect x="20" y="-10" width="26" height="4" rx="1.5" fill="#e3e8eb" stroke="#89969d" stroke-width="0.8"></rect>' +
+      '<rect x="20" y="6" width="26" height="4" rx="1.5" fill="#e3e8eb" stroke="#89969d" stroke-width="0.8"></rect>' +
+      '<rect x="-19" y="-13" width="34" height="26" rx="6" fill="#e85a4e" stroke="#ffb7a7" stroke-width="1"></rect>' +
+      '<rect x="-15" y="-10" width="13" height="20" rx="3" fill="#fc8174" opacity="0.7"></rect>' +
+      '<rect x="-19" y="-15" width="6" height="5" rx="1.5" fill="#283039"></rect>' +
+      '<rect x="-19" y="10" width="6" height="5" rx="1.5" fill="#283039"></rect>' +
+      '<rect x="6" y="-15" width="6" height="5" rx="1.5" fill="#283039"></rect>' +
+      '<rect x="6" y="10" width="6" height="5" rx="1.5" fill="#283039"></rect>' +
+      '<circle cx="-10" cy="0" r="3" fill="#ffe28a"></circle>' +
+      '<circle cx="-10" cy="0" r="1.4" fill="#fff8d8"></circle>' +
+      '<rect x="1" y="-5" width="7" height="10" rx="1.5" fill="#25313a" opacity="0.65"></rect>' +
+      '<path d="M -12 -1.5 H -5" stroke="#7a2b25" stroke-width="1" opacity="0.4"></path>' +
+      '</g>';
+
+  }
+
+  function applyPreview() {
+    const d = state.display;
+    els.previewScaler.dataset.view = state.viewMode;
+    els.mockMain.setAttribute('aria-hidden', String(state.viewMode === 'settings'));
+    els.mockSettings.setAttribute('aria-hidden', String(state.viewMode !== 'settings'));
+    const family = d.font_family.replace(/["\\\r\n]/g, '').trim();
+    els.previewScaler.style.fontFamily = family
+      ? '"' + family + '", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif'
+      : 'var(--mock-sans)';
+    els.previewScaler.style.fontSize = (d.font_size * 1.3333).toFixed(2) + 'px';
+
+    const accent = d.theme_accent;
+    const top = buildRegionPalette(d.theme_top_bar_bg, d.theme_top_bar_fg, accent);
+    const toolbar = buildRegionPalette(d.theme_tool_menu_bar_bg, d.theme_tool_action_bar_fg, accent);
+    const panel = buildRegionPalette(d.theme_station_route_bg, d.theme_station_route_fg, accent);
+    const sidebar = buildRegionPalette(d.theme_tool_sidebar_bg, d.theme_tool_sidebar_fg, accent);
+    const status = buildRegionPalette(d.theme_status_bar_bg, d.theme_status_bar_fg, accent);
+    const vars = {
+      '--accent': accent,
+      '--on-accent': bestTextOn(accent),
+      '--sidebar-width': d.sidebar_width + 'px',
+      '--panel-width': d.station_route_panel_width + 'px',
+      '--sidebar-icon-size': d.icon_size + 'px',
+      '--sidebar-text-size': d.sidebar_text_size + 'px',
+      '--toolbar-icon-size': d.toolbar_icon_size + 'px',
+      '--toolbar-text-size': d.toolbar_text_size + 'px',
+      '--panel-tab-text': d.property_tab_text_size + 'px'
+    };
+    for (const [prefix, palette] of [['top', top], ['toolbar', toolbar], ['panel', panel], ['sidebar', sidebar], ['status', status]]) {
+      for (const [name, value] of Object.entries(palette)) vars['--' + prefix + '-' + name] = value;
+    }
+
+    const canvas = d.canvas_background;
+    const darkCanvas = isDarkColor(canvas);
+    const canvasInk = darkCanvas ? '#dceaf1' : '#25323c';
+    const canvasSoftInk = mix(canvasInk, canvas, 0.24);
+    const selectionStroke = darkCanvas ? '#78c8ff' : '#1a6fd4';
+    Object.assign(vars, {
+      '--canvas-bg': canvas,
+      '--canvas-ink': canvasInk,
+      '--canvas-soft-ink': canvasSoftInk,
+      '--canvas-grid': rgba(canvasInk, darkCanvas ? 0.085 : 0.065),
+      '--canvas-grid-major': rgba(canvasInk, darkCanvas ? 0.155 : 0.12),
+      '--canvas-ruler-bg': mix(canvas, canvasInk, 0.045),
+      '--canvas-ruler-border': mix(canvas, canvasInk, 0.17),
+      '--canvas-badge-bg': rgba(canvas, darkCanvas ? 0.8 : 0.82),
+      '--selection-stroke': selectionStroke,
+      '--selection-fill': rgba(selectionStroke, darkCanvas ? 0.18 : 0.12),
+      '--station-color': d.station_color,
+      '--route-color': d.route_color,
+      '--arrow-color': d.arrow_color,
+      '--label-color': d.label_color,
+      '--status-accent-ring': rgba(accent, 0.18)
+    });
+    setVars(els.mockMain, vars);
+    paintMap();
+    renderRulers();
+  }
+
+  function renderModuleTabs() {
+    const d = state.display;
+    els.mockModuleTabs.innerHTML = PAGE_ORDER
+      .filter((key) => key === 'deployment' || d.pages[key].visible)
+      .map((key) => {
+        const title = d.pages[key].title.trim() || PAGE_DEFAULTS[key];
+        return '<span class="module-tab' + (key === 'deployment' ? ' is-active' : '') + '">' + escapeHtml(title) + '</span>';
+      }).join('');
+    $('#mockWindowTitle').textContent = d.window_title.trim() || 'ANT UI · 外观工坊';
+  }
+
+  function renderSettingsPreview() {
+    const d = state.display;
+    const mode = d.pointcloud_color_mode;
+    const points = resolvePointColors(d);
+    $('#sdFont').textContent = d.font_family.trim() || '跟随系统（默认）';
+    $('#sdFontSize').textContent = String(d.font_size);
+    $('#sdCanvasMode').textContent = (isDarkColor(d.canvas_background) ? '深色画布 · ' : '浅色画布 · ') + d.canvas_background;
+    $('#sdPointMode').textContent = mode === 'gradient' ? '高度渐变（自定义两色）' : mode === 'auto' ? '跟随画布配色' : '单色 · ' + d.pointcloud_color;
+    const swatches = [
+      ['顶部系统栏', d.theme_top_bar_bg],
+      ['顶部工具栏', d.theme_tool_menu_bar_bg],
+      ['站点/路线页', d.theme_station_route_bg],
+      ['左侧工具组', d.theme_tool_sidebar_bg],
+      ['底部状态栏', d.theme_status_bar_bg],
+      ['强调色', d.theme_accent]
+    ];
+    $('#sdSwatches').innerHTML = swatches.map(([label, color]) =>
+      '<span class="sd-swatch"><i style="background:' + color + '"></i><span>' + label + '</span></span>'
+    ).join('');
+    $('#sdCanvasChips').innerHTML = [
+      ['站点', d.station_color], ['站点名', d.label_color], ['路线', d.route_color]
+    ].map(([label, color]) =>
+      '<span class="sd-chip"><i style="background:' + color + '"></i>' + label + ' <b>' + color.toUpperCase() + '</b></span>'
+    ).join('');
+    const pointChips = mode === 'single'
+      ? [['单色', d.pointcloud_color]]
+      : [['低处', points.low], ['高处', points.high]];
+    $('#sdPointChips').innerHTML = pointChips.map(([label, color]) =>
+      '<span class="sd-chip"><i style="background:' + color + '"></i>' + label + ' <b>' + color.toUpperCase() + '</b></span>'
+    ).join('');
+
+    // A tiny in-dialog canvas swatch, echoing the original theme page preview.
+    const darkCanvas = isDarkColor(d.canvas_background);
+    const dotColors = [];
+    for (let i = 0; i < 28; i += 1) {
+      const x = 16 + i * 26.8 + ((i * 17) % 11);
+      const y = 15 + ((i * 13) % 26);
+      const height = clamp(0.5 + 0.3 * Math.sin(x / 90) + 0.16 * Math.cos(y / 17), 0, 1);
+      const color = mode === 'single' ? d.pointcloud_color : mix(points.low, points.high, height);
+      dotColors.push('<circle cx="' + x.toFixed(1) + '" cy="' + y + '" r="' + (1.25 + (i % 3) * 0.2).toFixed(1) + '" fill="' + color + '" opacity="0.7"></circle>');
+    }
+    const selection = darkCanvas ? '#78c8ff' : '#1a6fd4';
+    const miniDots = dotColors.join('');
+    const station = d.station_color;
+    const route = d.route_color;
+    const previewSvg =
+      '<svg viewBox="0 0 760 58" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<rect width="760" height="58" fill="' + d.canvas_background + '"></rect>' +
+      miniDots +
+      '<path d="M 20 44 H 121 Q 139 44 152 34 L 199 17 H 299 Q 319 17 335 26 L 380 44 H 543 Q 561 44 576 34 L 613 18 H 742" fill="none" stroke="' + route + '" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path>' +
+      '<path d="M 194 15 L 204 17 L 196 23 Z M 548 41 L 538 44 L 543 37 Z" fill="' + d.arrow_color + '"></path>' +
+      '<circle cx="72" cy="44" r="8.5" fill="none" stroke="' + selection + '" stroke-width="1.4" stroke-dasharray="3 2.5"></circle>' +
+      '<circle cx="72" cy="44" r="5.2" fill="' + station + '" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1"></circle>' +
+      '<circle cx="199" cy="17" r="4.5" fill="' + station + '"></circle>' +
+      '<circle cx="380" cy="44" r="4.5" fill="' + station + '"></circle>' +
+      '<circle cx="613" cy="18" r="4.5" fill="' + station + '"></circle>' +
+      '<circle cx="742" cy="18" r="4.5" fill="' + station + '"></circle>' +
+      '<text x="82" y="39" fill="' + d.label_color + '" font-family="Microsoft YaHei UI, sans-serif" font-size="10.5" font-weight="' + (d.station_label_bold ? 700 : 400) + '">A01 入库口</text>' +
+      '<text x="208" y="13" fill="' + d.label_color + '" font-family="Microsoft YaHei UI, sans-serif" font-size="10" font-weight="' + (d.station_label_bold ? 700 : 400) + '">A02 分拣位</text>' +
+      '</svg>';
+    $('#sdMiniMap').innerHTML = previewSvg;
+    $('#sdPreviewLegend').innerHTML =
+      (mode === 'single'
+        ? '<span><i style="background:' + d.pointcloud_color + '"></i>点云单色</span>'
+        : '<span><i style="background:' + points.low + '"></i>点云低处</span><span><i style="background:' + points.high + '"></i>点云高处</span>') +
+      '<span><i class="is-ring"></i>选中框</span>' +
+      '<span><i style="background:' + d.label_color + '"></i>站点名</span>' +
+      '<span><i style="background:' + station + '"></i>站点</span>' +
+      '<span><i style="background:' + route + '"></i>路线</span>';
+  }
+
+  function renderLegend() {
+    const d = state.display;
+    const points = resolvePointColors(d);
+    const mode = d.pointcloud_color_mode;
+    const cloudLabel = mode === 'gradient' ? '渐变' : mode === 'auto' ? '自动' : d.pointcloud_color.toUpperCase();
+    const cloudSwatch = mode === 'single'
+      ? 'background:' + d.pointcloud_color
+      : 'background:linear-gradient(135deg,' + points.low + ',' + points.high + ')';
+    const rows = [
+      ['画布', d.canvas_background, d.canvas_background.toUpperCase()],
+      ['点云 · ' + cloudLabel, d.pointcloud_color, mode === 'single' ? '' : 'auto'],
+      ['站点', d.station_color, d.station_color.toUpperCase()],
+      ['路线', d.route_color, d.route_color.toUpperCase()],
+      ['箭头', d.arrow_color, d.arrow_color.toUpperCase()]
+    ];
+    els.previewLegend.innerHTML = rows.map(([label, color, code]) =>
+      '<span class="legend-chip"><i style="' + (label.startsWith('点云') ? cloudSwatch : 'background:' + color) + '"></i>' + escapeHtml(label) + (code ? '<code>' + escapeHtml(code) + '</code>' : '') + '</span>'
+    ).join('');
+  }
+
+  /* ── Inspector sync + diagnostics ───────────────────────────────────── */
+
+  function syncHexControls() {
+    for (const colorInput of $$('[data-color-for]')) {
+      const key = colorInput.dataset.colorFor;
+      const value = state.display[key];
+      colorInput.value = value;
+      const swatch = colorInput.closest('.swatch');
+      if (swatch) swatch.style.background = value;
+    }
+    for (const textInput of $$('[data-hex-for]')) {
+      const key = textInput.dataset.hexFor;
+      const value = state.display[key].toUpperCase();
+      if (document.activeElement === textInput && textInput.classList.contains('invalid')) continue;
+      if (textInput.value !== value) textInput.value = value;
+      textInput.classList.remove('invalid');
+      const chip = textInput.closest('.color-chip');
+      if (chip) chip.classList.remove('is-invalid');
+    }
+  }
+
+  function syncOutputs() {
+    const d = state.display;
+    const map = [
+      ['fontSizeOut', d.font_size + ' pt'],
+      ['lineWidthOut', formatParam(d.line_width, 3) + ' m'],
+      ['stationSizeOut', formatParam(d.station_size, 3) + ' m'],
+      ['sidebarWidthOut', d.sidebar_width + ' px'],
+      ['iconSizeOut', d.icon_size + ' px'],
+      ['sidebarTextOut', d.sidebar_text_size + ' px'],
+      ['toolbarIconOut', d.toolbar_icon_size + ' px'],
+      ['toolbarTextOut', d.toolbar_text_size + ' px'],
+      ['panelWidthOut', d.station_route_panel_width + ' px'],
+      ['panelTabTextOut', d.property_tab_text_size + ' px']
+    ];
+    for (const [id, text] of map) {
+      const element = document.getElementById(id);
+      if (element) element.textContent = text;
+    }
+  }
+
+  function syncLayoutChips() {
+    const d = state.display;
+    let active = null;
+    for (const [key, patch] of Object.entries(LAYOUT_PRESETS)) {
+      if (Object.entries(patch).every(([field, value]) => Number(d[field]) === value)) {
+        active = key;
+        break;
+      }
+    }
+    for (const button of $$('[data-layout]', els.layoutChips)) {
+      button.setAttribute('aria-pressed', String(button.dataset.layout === active));
+    }
+  }
+
+  function syncReadability() {
+    const d = state.display;
+    const report = REGION_ROWS.map((row) => {
+      const ratio = contrastRatio(d[row.bg], d[row.fg]);
+      return {
+        ...row,
+        ratio,
+        level: ratio >= 4.5 ? 'good' : ratio >= 3 ? 'warn' : 'bad'
+      };
+    });
+    for (const item of report) {
+      const dot = $('[data-contrast-dot="' + item.id + '"]', els.paletteRows);
+      if (dot) {
+        dot.dataset.level = item.level;
+        dot.title = item.label + ' 文字/背景对比度 ' + item.ratio.toFixed(2) + ':1';
+      }
+    }
+    const issues = report.filter((item) => item.level !== 'good');
+    if (issues.length === 0) {
+      els.readabilityCard.dataset.state = 'ok';
+      els.contrastBadge.textContent = '5 / 5 清晰';
+      els.contrastDetail.textContent = '五个区域的文字与背景对比度均达到 4.5:1。';
+      els.fixContrastBtn.hidden = true;
+    } else {
+      els.readabilityCard.dataset.state = 'warn';
+      els.contrastBadge.textContent = issues.length + ' 处偏低';
+      els.contrastDetail.textContent = issues.map((item) => item.label + ' ' + item.ratio.toFixed(1) + ':1').join('、') + '，低于 4.5:1，建议提高文字色对比度。';
+      els.fixContrastBtn.hidden = false;
+    }
+  }
+
+  function syncCanvasChecks() {
+    const d = state.display;
+    const mode = d.pointcloud_color_mode;
+    const colors = resolvePointColors(d);
+    const autoLow = $('#pointAutoLow');
+    const autoHigh = $('#pointAutoHigh');
+    if (autoLow && autoHigh) {
+      autoLow.style.background = colors.low;
+      autoHigh.style.background = colors.high;
+      $('#pointAutoLowText').textContent = colors.low.toUpperCase();
+      $('#pointAutoHighText').textContent = colors.high.toUpperCase();
+    }
+    const notes = {
+      single: '所有点使用上方单色；与原项目相同，这个颜色也用于导入点云出图。默认 #55aaff。',
+      gradient: '按模拟高度在低处色与高处色之间插值；两色都在画布上可见，可随时改。',
+      auto: '跟随画布明暗自动取色：亮底取深蓝→深橙，暗底取亮蓝→亮黄（复刻原项目规则）。'
+    };
+    $('#pointModeNote').textContent = notes[mode] || notes.single;
+
+    const entries = [
+      ['站点名', d.label_color],
+      ['站点', d.station_color],
+      ['路线', d.route_color],
+      ['箭头', d.arrow_color]
+    ];
+    const parts = entries.map(([label, color]) => {
+      const ratio = contrastRatio(color, d.canvas_background);
+      const text = label + ' ' + ratio.toFixed(1) + ':1';
+      return ratio < 3 ? '<span class="is-warn">' + text + '</span>' : text;
+    });
+    const lowCount = entries.filter(([, color]) => contrastRatio(color, d.canvas_background) < 3).length;
+    $('#canvasContrast').innerHTML = '画布对比度估算（相对底色）：' + parts.join(' · ') +
+      (lowCount ? '。<br>标橙项的图元在画布上对比度低于 3:1，会不够醒目。' : '。');
+  }
+
+  function renderInspectorSync() {
+    const d = state.display;
+    els.recipeChip.textContent = getPresetName(state.preset);
+    els.recipeChip.title = '当前配方：' + getPresetName(state.preset);
+    for (const card of $$('[data-preset-id]', els.presetGrid)) {
+      card.setAttribute('aria-pressed', String(card.dataset.presetId === state.preset));
+    }
+    for (const input of $$('[data-field]')) {
+      const key = input.dataset.field;
+      const value = d[key];
+      if (input.type === 'checkbox') input.checked = Boolean(value);
+      else if (input.type === 'range') input.value = String(value);
+      else if (input.tagName === 'SELECT') input.value = String(value ?? '');
+      else if (input.value !== String(value ?? '')) input.value = String(value ?? '');
+    }
+    syncHexControls();
+    syncOutputs();
+    for (const button of $$('[data-canvas-preset]', els.canvasPresets)) {
+      button.setAttribute('aria-pressed', String(button.dataset.color === d.canvas_background));
+    }
+    for (const button of $$('[data-point-mode]', els.pointModeGroup)) {
+      button.setAttribute('aria-pressed', String(button.dataset.pointMode === d.pointcloud_color_mode));
+    }
+    for (const element of $$('[data-mode-only]')) {
+      element.hidden = element.dataset.modeOnly !== d.pointcloud_color_mode;
+    }
+    for (const checkbox of $$('[data-page-visible]')) {
+      const key = checkbox.dataset.pageVisible;
+      checkbox.checked = key === 'deployment' ? true : d.pages[key].visible;
+    }
+    for (const input of $$('[data-page-title]')) {
+      const key = input.dataset.pageTitle;
+      if (input.value !== d.pages[key].title) input.value = d.pages[key].title;
+    }
+    const visiblePages = PAGE_ORDER.filter((key) => d.pages[key].visible).length;
+    $('#pagesSummary').textContent = '显示 ' + visiblePages + ' / ' + PAGE_ORDER.length;
+    for (const button of $$('[data-view]', $('.view-switch'))) {
+      button.setAttribute('aria-pressed', String(button.dataset.view === state.viewMode));
+    }
+    syncLayoutChips();
+    syncReadability();
+    syncCanvasChecks();
+    updateUndoRedo();
+  }
+
+  function updateUndoRedo() {
+    els.undoBtn.disabled = history.undo.length === 0;
+    els.redoBtn.disabled = history.redo.length === 0;
+  }
+
+  /* ── Config preview ─────────────────────────────────────────────────── */
+
+  const JSON_TOKEN = /("(?:\\u[a-fA-F0-9]{4}|\\[^u]|[^\\"])*")(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g;
+
+  function highlightJson(text) {
+    return text.replace(JSON_TOKEN, (match, stringToken, colon, literal) => {
+      let className = 'json-number';
+      if (stringToken) className = colon ? 'json-key' : 'json-string';
+      else if (literal) className = literal === 'null' ? 'json-null' : 'json-bool';
+      return '<span class="' + className + '">' + escapeHtml(match) + '</span>';
+    });
+  }
+
+  function buildConfigObject(exportedAt) {
+    const result = {
+      schema: SCHEMA,
+      schemaVersion: SCHEMA_VERSION,
+      app: APP_LABEL
+    };
+    if (exportedAt) result.exportedAt = exportedAt;
+    result.preset = state.preset;
+    result.display = clone(state.display);
+    return result;
+  }
+
+  function buildAntUiFragment() {
+    const display = clone(state.display);
+    display.style = 0;
+    return { version: 1, display };
+  }
+
+  function renderConfigPreview() {
+    els.configPreview.innerHTML = highlightJson(JSON.stringify(buildConfigObject(), null, 2));
+  }
+
+  function renderAll() {
+    applyPreview();
+    renderModuleTabs();
+    renderSettingsPreview();
+    renderLegend();
+    renderInspectorSync();
+    renderConfigPreview();
+    scheduleScale();
+  }
+
+  /* ── State changes, history, persistence ────────────────────────────── */
+
+  function capture() {
+    return { display: clone(state.display), preset: state.preset };
+  }
+
+  function commit(mutator, options = {}) {
+    const before = capture();
+    mutator(state.display);
+    if (options.preset === 'auto') state.preset = detectPreset(state.display);
+    else if (options.preset && options.preset !== 'keep') state.preset = options.preset;
+    const unchanged = JSON.stringify(before.display) === JSON.stringify(state.display) && before.preset === state.preset;
+    if (!unchanged) {
+      const now = performance.now();
+      const coalesced = Boolean(options.coalesce) && history.lastKey === options.coalesce && now - history.lastAt < 700;
+      if (!coalesced) {
+        history.undo.push(before);
+        if (history.undo.length > 80) history.undo.shift();
+      }
+      history.redo.length = 0;
+      history.lastKey = options.coalesce || null;
+      history.lastAt = now;
+    }
+    renderAll();
+    if (!unchanged) persistState();
+  }
+
+  function setDisplayField(field, rawValue) {
+    if (!Object.prototype.hasOwnProperty.call(DEFAULT_DISPLAY, field)) return;
+    const fallback = DEFAULT_DISPLAY[field];
+    let value = rawValue;
+    if (typeof fallback === 'number') {
+      value = Number(rawValue);
+      if (!Number.isFinite(value)) return;
+      const limits = NUMERIC_LIMITS[field];
+      if (limits) value = clamp(value, limits[0], limits[1]);
+      value = (field === 'line_width' || field === 'station_size')
+        ? Math.round(value * 1000) / 1000
+        : Math.round(value);
+    } else if (typeof fallback === 'boolean') {
+      value = Boolean(rawValue);
+    } else {
+      value = String(rawValue ?? '');
+      if (field === 'font_family') value = value.replace(/[\r\n]/g, ' ').slice(0, 64);
+      if (field === 'window_title') value = value.slice(0, 80);
+    }
+    const structural = field === 'window_title';
+    commit((display) => { display[field] = value; }, {
+      coalesce: field,
+      preset: structural ? 'keep' : 'auto'
+    });
+  }
+
+  function setPageField(key, part, rawValue) {
+    if (!PAGE_ORDER.includes(key)) return;
+    if (part === 'visible') {
+      if (key === 'deployment') return;
+      commit((display) => { display.pages[key].visible = Boolean(rawValue); }, { coalesce: 'page-visible-' + key });
+    } else if (part === 'title') {
+      const title = String(rawValue ?? '').slice(0, 24);
+      commit((display) => { display.pages[key].title = title; }, { coalesce: 'page-title-' + key });
+    }
+  }
+
+  function applyPreset(id) {
+    const preset = getPreset(id);
+    if (!preset) return;
+    commit((display) => {
+      for (const [key, value] of Object.entries(clone(preset.patch))) display[key] = value;
+    }, { preset: preset.id });
+  }
+
+  function applyLayout(id) {
+    const layout = LAYOUT_PRESETS[id];
+    if (!layout) return;
+    commit((display) => {
+      for (const [key, value] of Object.entries(layout)) display[key] = value;
+    }, { preset: 'auto' });
+  }
+
+  function randomizeTheme() {
+    const candidates = PRESETS.filter((preset) => preset.id !== state.preset);
+    const picked = (candidates.length ? candidates : PRESETS)[Math.floor(Math.random() * (candidates.length || PRESETS.length))];
+    const patch = clone(picked.patch);
+    patch.font_size = clamp(patch.font_size + (Math.random() < 0.4 ? 1 : 0), 8, 18);
+    patch.line_width = Number(clamp(patch.line_width + (Math.random() - 0.5) * 0.008, 0.012, 0.06).toFixed(3));
+    patch.station_size = Number(clamp(patch.station_size + (Math.random() - 0.5) * 0.02, 0.1, 0.17).toFixed(3));
+    commit((display) => {
+      for (const [key, value] of Object.entries(patch)) display[key] = value;
+    }, { preset: 'auto' });
+    showToast('随机灵感：' + picked.name + ' 色系，并微调了字号与线宽', 'info');
+  }
+
+  function fixContrast() {
+    let fixes = 0;
+    commit((display) => {
+      for (const row of REGION_ROWS) {
+        if (contrastRatio(display[row.bg], display[row.fg]) < 4.5) {
+          const replacement = bestTextOn(display[row.bg]);
+          if (replacement.toLowerCase() !== display[row.fg].toLowerCase()) {
+            display[row.fg] = replacement;
+            fixes += 1;
+          }
+        }
+      }
+    }, { preset: 'auto' });
+    if (fixes > 0) showToast('已修正 ' + fixes + ' 处文字色，五个区域的对比度均达到 4.5:1 以上');
+    else showToast('当前配色已无低对比度文字', 'info');
+  }
+
+  function restoreOriginal() {
+    state.viewMode = 'main';
+    const fresh = normalizeDisplay(DEFAULT_DISPLAY);
+    commit((display) => {
+      for (const key of DISPLAY_KEYS) display[key] = clone(fresh[key]);
+    }, { preset: 'original' });
+    showToast('已恢复原味 ANT，可用 Ctrl+Z 撤销');
+  }
+
+  function undo() {
+    if (!history.undo.length) return;
+    history.redo.push(capture());
+    const snapshot = history.undo.pop();
+    state.display = snapshot.display;
+    state.preset = snapshot.preset;
+    history.lastKey = null;
+    renderAll();
+    persistState();
+    showToast('已撤销上一步', 'info');
+  }
+
+  function redo() {
+    if (!history.redo.length) return;
+    history.undo.push(capture());
+    const snapshot = history.redo.pop();
+    state.display = snapshot.display;
+    state.preset = snapshot.preset;
+    history.lastKey = null;
+    renderAll();
+    persistState();
+    showToast('已重做', 'info');
+  }
+
+  function persistState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        schema: SCHEMA,
+        schemaVersion: SCHEMA_VERSION,
+        preset: state.preset,
+        display: state.display
+      }));
+      els.autosaveState.dataset.state = 'ok';
+      els.autosaveState.textContent = '已自动保存在本机浏览器';
+    } catch (error) {
+      els.autosaveState.dataset.state = 'error';
+      els.autosaveState.textContent = '本地存储不可用，请用「导出配置包」保存';
+    }
+  }
+
+  function loadStoredState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return false;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object' || !parsed.display) return false;
+      state.display = normalizeDisplay(parsed.display);
+      state.preset = detectPreset(state.display);
+      return true;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  /* ── Toast, tabs, view mode, focus mode ─────────────────────────────── */
+
+  let toastTimer = 0;
+  function showToast(message, kind = 'success') {
+    const icon = kind === 'error' ? 'i-close' : kind === 'info' ? 'i-info' : 'i-check';
+    els.toastRegion.innerHTML = '<div class="toast ' + (kind === 'error' ? 'is-error' : kind === 'info' ? 'is-info' : '') + '" role="status">' +
+      '<span class="toast-mark"><svg class="ico" aria-hidden="true"><use href="#' + icon + '"></use></svg></span>' +
+      '<span>' + escapeHtml(message) + '</span></div>';
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => {
+      const toast = $('.toast', els.toastRegion);
+      if (!toast) return;
+      toast.classList.add('is-leaving');
+      window.setTimeout(() => { if (toast.isConnected) toast.remove(); }, 230);
+    }, kind === 'error' ? 5200 : 3900);
+  }
+
+  const TAB_ORDER = ['appearance', 'canvas', 'type', 'config'];
+
+  function selectTab(tabName, focusTab = false) {
+    if (!TAB_ORDER.includes(tabName)) return;
+    for (const button of $$('.insp-tab')) {
+      const active = button.dataset.tab === tabName;
+      button.setAttribute('aria-selected', String(active));
+      button.tabIndex = active ? 0 : -1;
+      if (active && focusTab) button.focus();
+    }
+    for (const panel of $$('.insp-panel')) {
+      panel.hidden = panel.dataset.panel !== tabName;
+    }
+    els.inspectorBody.scrollTop = 0;
+    if (tabName === 'config') renderConfigPreview();
+  }
+
+  function setViewMode(view) {
+    if (view !== 'main' && view !== 'settings') return;
+    state.viewMode = view;
+    renderAll();
+  }
+
+  function toggleFocusMode(force) {
+    const next = typeof force === 'boolean' ? force : !document.body.classList.contains('focus-mode');
+    document.body.classList.toggle('focus-mode', next);
+    els.focusBtn.setAttribute('aria-pressed', String(next));
+    els.focusBtnText.textContent = next ? '退出专注' : '专注预览';
+    const use = els.focusBtn.querySelector('use');
+    if (use) use.setAttribute('href', next ? '#i-close' : '#i-expand');
+    requestAnimationFrame(() => {
+      updateScale();
+      requestAnimationFrame(updateScale);
+    });
+  }
+
+  /* ── Import text parsing + ZIP reader/writer (no dependencies) ──────── */
+
+  function stripJsonComments(text) {
+    let out = '';
+    let inString = false;
+    let escaped = false;
+    for (let i = 0; i < text.length; i += 1) {
+      const char = text[i];
+      const next = text[i + 1];
+      if (inString) {
+        out += char;
+        if (escaped) escaped = false;
+        else if (char === '\\') escaped = true;
+        else if (char === '"') inString = false;
+        continue;
+      }
+      if (char === '"') {
+        inString = true;
+        out += char;
+        continue;
+      }
+      if (char === '/' && next === '/') {
+        i += 2;
+        while (i < text.length && text[i] !== '\n' && text[i] !== '\r') i += 1;
+        i -= 1;
+        continue;
+      }
+      if (char === '/' && next === '*') {
+        i += 2;
+        while (i < text.length && !(text[i] === '*' && text[i + 1] === '/')) i += 1;
+        i += 1;
+        continue;
+      }
+      out += char;
+    }
+    return out;
+  }
+
+  function stripTrailingCommas(text) {
+    let out = '';
+    let inString = false;
+    let escaped = false;
+    for (let i = 0; i < text.length; i += 1) {
+      const char = text[i];
+      if (inString) {
+        out += char;
+        if (escaped) escaped = false;
+        else if (char === '\\') escaped = true;
+        else if (char === '"') inString = false;
+        continue;
+      }
+      if (char === '"') {
+        inString = true;
+        out += char;
+        continue;
+      }
+      if (char === ',') {
+        let j = i + 1;
+        while (j < text.length && /\s/.test(text[j])) j += 1;
+        if (text[j] === '}' || text[j] === ']') continue;
+      }
+      out += char;
+    }
+    return out;
+  }
+
+  function parseLooseJson(text) {
+    const withoutBom = text.replace(/^\uFEFF/, '');
+    try {
+      return JSON.parse(withoutBom);
+    } catch (firstError) {
+      try {
+        return JSON.parse(stripTrailingCommas(stripJsonComments(withoutBom)));
+      } catch (secondError) {
+        throw new Error('JSON 解析失败，请确认选择的是导出的 ZIP 或 JSON 配置');
+      }
+    }
+  }
+
+  function extractDisplay(object) {
+    if (!object || typeof object !== 'object') {
+      throw new Error('配置内容为空或格式无法识别');
+    }
+    if (object.display && typeof object.display === 'object') return object.display;
+    if (object.ant_ui && object.ant_ui.display && typeof object.ant_ui.display === 'object') return object.ant_ui.display;
+    throw new Error('没有找到 display 配置：请选择本工坊导出的 config.json / ZIP，或 ANT 的 ant_ui.json');
+  }
+
+  const CRC_TABLE = (() => {
+    const table = new Uint32Array(256);
+    for (let n = 0; n < 256; n += 1) {
+      let c = n;
+      for (let k = 0; k < 8; k += 1) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      table[n] = c >>> 0;
+    }
+    return table;
+  })();
+
+  function crc32(bytes) {
+    let crc = 0xFFFFFFFF;
+    for (let i = 0; i < bytes.length; i += 1) crc = CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function concatBytes(parts) {
+    const total = parts.reduce((sum, part) => sum + part.length, 0);
+    const result = new Uint8Array(total);
+    let offset = 0;
+    for (const part of parts) {
+      result.set(part, offset);
+      offset += part.length;
+    }
+    return result;
+  }
+
+  function dosDateTime(date) {
+    const year = clamp(date.getFullYear(), 1980, 2107);
+    return {
+      time: (date.getHours() << 11) | (date.getMinutes() << 5) | Math.floor(date.getSeconds() / 2),
+      date: ((year - 1980) << 9) | ((date.getMonth() + 1) << 5) | date.getDate()
+    };
+  }
+
+  // A small, dependency-free ZIP writer. Entries use method 0 (stored) and
+  // UTF-8 names, which every modern unzip tool and the workshop reader accept.
+  function buildZip(entries, date) {
+    const dos = dosDateTime(date);
+    const localChunks = [];
+    const centralChunks = [];
+    let offset = 0;
+    for (const entry of entries) {
+      const nameBytes = ENC.encode(entry.name);
+      const data = entry.data;
+      const crc = crc32(data);
+      const local = new Uint8Array(30 + nameBytes.length);
+      const localView = new DataView(local.buffer);
+      localView.setUint32(0, 0x04034b50, true);
+      localView.setUint16(4, 20, true);
+      localView.setUint16(6, 0x0800, true);
+      localView.setUint16(8, 0, true);
+      localView.setUint16(10, dos.time, true);
+      localView.setUint16(12, dos.date, true);
+      localView.setUint32(14, crc, true);
+      localView.setUint32(18, data.length, true);
+      localView.setUint32(22, data.length, true);
+      localView.setUint16(26, nameBytes.length, true);
+      localView.setUint16(28, 0, true);
+      local.set(nameBytes, 30);
+      localChunks.push(local, data);
+
+      const central = new Uint8Array(46 + nameBytes.length);
+      const centralView = new DataView(central.buffer);
+      centralView.setUint32(0, 0x02014b50, true);
+      centralView.setUint16(4, 20, true);
+      centralView.setUint16(6, 20, true);
+      centralView.setUint16(8, 0x0800, true);
+      centralView.setUint16(10, 0, true);
+      centralView.setUint16(12, dos.time, true);
+      centralView.setUint16(14, dos.date, true);
+      centralView.setUint32(16, crc, true);
+      centralView.setUint32(20, data.length, true);
+      centralView.setUint32(24, data.length, true);
+      centralView.setUint16(28, nameBytes.length, true);
+      centralView.setUint16(30, 0, true);
+      centralView.setUint16(32, 0, true);
+      centralView.setUint16(34, 0, true);
+      centralView.setUint16(36, 0, true);
+      centralView.setUint32(38, 0, true);
+      centralView.setUint32(42, offset, true);
+      central.set(nameBytes, 46);
+      centralChunks.push(central);
+      offset += local.length + data.length;
+    }
+    const centralSize = centralChunks.reduce((sum, part) => sum + part.length, 0);
+    const eocd = new Uint8Array(22);
+    const eocdView = new DataView(eocd.buffer);
+    eocdView.setUint32(0, 0x06054b50, true);
+    eocdView.setUint16(4, 0, true);
+    eocdView.setUint16(6, 0, true);
+    eocdView.setUint16(8, entries.length, true);
+    eocdView.setUint16(10, entries.length, true);
+    eocdView.setUint32(12, centralSize, true);
+    eocdView.setUint32(16, offset, true);
+    eocdView.setUint16(20, 0, true);
+    return concatBytes([...localChunks, ...centralChunks, eocd]);
+  }
+
+  async function unzipAll(bytes) {
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    let eocdOffset = -1;
+    const minimum = Math.max(0, bytes.length - 22 - 65535);
+    for (let i = bytes.length - 22; i >= minimum; i -= 1) {
+      if (view.getUint32(i, true) === 0x06054b50) { eocdOffset = i; break; }
+    }
+    if (eocdOffset < 0) throw new Error('ZIP 结构无效：找不到目录结尾');
+    const count = view.getUint16(eocdOffset + 10, true);
+    const centralSize = view.getUint32(eocdOffset + 12, true);
+    const centralOffset = view.getUint32(eocdOffset + 16, true);
+    if (count === 0xFFFF || centralOffset === 0xFFFFFFFF || centralSize === 0xFFFFFFFF) {
+      throw new Error('暂不支持 ZIP64 压缩包，请用本工坊导出的 ZIP');
+    }
+    const result = [];
+    let offset = centralOffset;
+    for (let index = 0; index < count; index += 1) {
+      if (offset + 46 > bytes.length || view.getUint32(offset, true) !== 0x02014b50) throw new Error('ZIP 中央目录损坏');
+      const flags = view.getUint16(offset + 8, true);
+      const method = view.getUint16(offset + 10, true);
+      const crc = view.getUint32(offset + 16, true);
+      const compressedSize = view.getUint32(offset + 20, true);
+      const uncompressedSize = view.getUint32(offset + 24, true);
+      const nameLength = view.getUint16(offset + 28, true);
+      const extraLength = view.getUint16(offset + 30, true);
+      const commentLength = view.getUint16(offset + 32, true);
+      const localOffset = view.getUint32(offset + 42, true);
+      const name = DEC.decode(bytes.subarray(offset + 46, offset + 46 + nameLength));
+      if (flags & 1) throw new Error('不支持加密的 ZIP 压缩包');
+      if (localOffset + 30 > bytes.length || view.getUint32(localOffset, true) !== 0x04034b50) throw new Error('ZIP 本地文件头损坏');
+      const localNameLength = view.getUint16(localOffset + 26, true);
+      const localExtraLength = view.getUint16(localOffset + 28, true);
+      const dataStart = localOffset + 30 + localNameLength + localExtraLength;
+      const compressed = bytes.subarray(dataStart, dataStart + compressedSize);
+      let data;
+      if (method === 0) {
+        data = compressed.slice();
+      } else if (method === 8) {
+        if (typeof DecompressionStream === 'undefined') throw new Error('当前浏览器不支持 deflate 解压，请使用本工坊导出的 ZIP');
+        const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+        data = new Uint8Array(await new Response(stream).arrayBuffer());
+      } else {
+        throw new Error('不支持的 ZIP 压缩方式（method=' + method + '）');
+      }
+      if (data.length !== uncompressedSize) throw new Error('ZIP 解压大小不一致：' + name);
+      if (crc32(data) !== crc) throw new Error('ZIP 文件校验失败：' + name);
+      result.push({ name, data });
+      offset += 46 + nameLength + extraLength + commentLength;
+    }
+    return result;
+  }
+
+  function basename(path) {
+    return path.replace(/\\/g, '/').split('/').pop().toLowerCase();
+  }
+
+  async function extractFromImportFile(file) {
+    if (!file) throw new Error('没有选择文件');
+    if (file.size > 15 * 1024 * 1024) throw new Error('文件超过 15 MB，请选择较小配置包');
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    if (bytes.length < 2) throw new Error('文件内容为空');
+    const looksZip = (bytes[0] === 0x50 && bytes[1] === 0x4B) || /\.zip$/i.test(file.name);
+    let object;
+    let sourceName = file.name;
+    if (looksZip) {
+      const entries = await unzipAll(bytes);
+      let chosen = null;
+      for (const wanted of ['config.json', 'ant_ui.display.json', 'ant_ui.json']) {
+        chosen = entries.find((entry) => basename(entry.name) === wanted) || null;
+        if (chosen) break;
+      }
+      if (!chosen) throw new Error('压缩包里没有找到 config.json 或 ant_ui.display.json');
+      sourceName = chosen.name;
+      object = parseLooseJson(DEC.decode(chosen.data));
+    } else {
+      if (/\.html?$/i.test(file.name)) throw new Error('请选择导出的 ZIP 或 JSON 文件，而不是 HTML 页面');
+      object = parseLooseJson(DEC.decode(bytes));
+    }
+    const normalized = normalizeDisplay(extractDisplay(object));
+    return { normalized, sourceName };
+  }
+
+  async function importFromFile(file) {
+    try {
+      const { normalized, sourceName } = await extractFromImportFile(file);
+      state.viewMode = 'main';
+      commit((display) => {
+        for (const key of DISPLAY_KEYS) display[key] = clone(normalized[key]);
+      }, { preset: detectPreset(normalized), coalesce: null });
+      showToast('已导入 ' + sourceName + '，全部外观设置已还原');
+    } catch (error) {
+      showToast('导入失败：' + (error && error.message ? error.message : String(error)), 'error');
+    }
+  }
+
+  /* ── Export bundle: config.json + display fragment + CSS + README + manifest ── */
+
+  function pad2(value) { return String(value).padStart(2, '0'); }
+
+  function formatLocal(date) {
+    return date.getFullYear() + '-' + pad2(date.getMonth() + 1) + '-' + pad2(date.getDate()) + ' ' +
+      pad2(date.getHours()) + ':' + pad2(date.getMinutes()) + ':' + pad2(date.getSeconds());
+  }
+
+  function formatStamp(date) {
+    return date.getFullYear() + pad2(date.getMonth() + 1) + pad2(date.getDate()) + '-' +
+      pad2(date.getHours()) + pad2(date.getMinutes()) + pad2(date.getSeconds());
+  }
+
+  function formatBytes(count) {
+    if (count < 1024) return count + ' B';
+    return (count / 1024).toFixed(1) + ' KB';
+  }
+
+  function buildThemeCss() {
+    const d = state.display;
+    const safeFamily = d.font_family.replace(/["\\\r\n]/g, '').trim();
+    const fontValue = safeFamily
+      ? '"' + safeFamily + '", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif'
+      : '"Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif';
+    const colorLines = [
+      ['theme-top-bar-bg', d.theme_top_bar_bg],
+      ['theme-top-bar-fg', d.theme_top_bar_fg],
+      ['theme-tool-menu-bar-bg', d.theme_tool_menu_bar_bg],
+      ['theme-tool-action-bar-fg', d.theme_tool_action_bar_fg],
+      ['theme-station-route-bg', d.theme_station_route_bg],
+      ['theme-station-route-fg', d.theme_station_route_fg],
+      ['theme-tool-sidebar-bg', d.theme_tool_sidebar_bg],
+      ['theme-tool-sidebar-fg', d.theme_tool_sidebar_fg],
+      ['theme-status-bar-bg', d.theme_status_bar_bg],
+      ['theme-status-bar-fg', d.theme_status_bar_fg],
+      ['theme-accent', d.theme_accent],
+      ['canvas-background', d.canvas_background],
+      ['pointcloud-color', d.pointcloud_color],
+      ['pointcloud-color-low', d.pointcloud_color_low],
+      ['pointcloud-color-high', d.pointcloud_color_high],
+      ['label-color', d.label_color],
+      ['station-color', d.station_color],
+      ['route-color', d.route_color],
+      ['arrow-color', d.arrow_color],
+      ['charge-color', d.charge_color],
+      ['stop-color', d.stop_color]
+    ];
+    const lines = [
+      '/* ANT UI 外观工坊 · theme.css',
+      ' * 独立、离线导出的 CSS 自定义属性，可用于其它 HTML 项目。',
+      ' * 值来自当前配置的 display.*；点云模式/字体等动态行为请参考 config.json。',
+      ' */',
+      ':root {'
+    ];
+    for (const [name, value] of colorLines) lines.push('  --ant-' + name + ': ' + value + ';');
+    lines.push('  --ant-font-family: ' + fontValue + ';');
+    lines.push('  --ant-font-size: ' + d.font_size + 'pt;');
+    lines.push('  --ant-font-size-web: ' + (d.font_size * 1.3333).toFixed(2) + 'px;');
+    lines.push('  --ant-sidebar-width: ' + d.sidebar_width + 'px;');
+    lines.push('  --ant-sidebar-icon-size: ' + d.icon_size + 'px;');
+    lines.push('  --ant-sidebar-text-size: ' + d.sidebar_text_size + 'px;');
+    lines.push('  --ant-toolbar-icon-size: ' + d.toolbar_icon_size + 'px;');
+    lines.push('  --ant-toolbar-text-size: ' + d.toolbar_text_size + 'px;');
+    lines.push('  --ant-panel-width: ' + d.station_route_panel_width + 'px;');
+    lines.push('  --ant-panel-tab-text-size: ' + d.property_tab_text_size + 'px;');
+    lines.push('  --ant-route-line-width: ' + d.line_width + 'm;');
+    lines.push('  --ant-station-size: ' + d.station_size + 'm;');
+    lines.push('  --ant-pointcloud-color-mode: "' + d.pointcloud_color_mode + '";');
+    lines.push('  --ant-station-label-bold: ' + (d.station_label_bold ? '700' : '400') + ';');
+    lines.push('}');
+    return lines.join('\n') + '\n';
+  }
+
+  function buildReadme(date) {
+    const visiblePages = PAGE_ORDER.filter((key) => state.display.pages[key].visible);
+    const pageList = visiblePages.map((key) => '  - ' + key + '：' + (state.display.pages[key].title.trim() || PAGE_DEFAULTS[key])).join('\n');
+    return [
+      'ANT UI 外观工坊 · 配置包',
+      '========================================',
+      '',
+      '生成时间：' + formatLocal(date),
+      '当前配方：' + getPresetName(state.preset),
+      '配置格式：' + SCHEMA + ' · v' + SCHEMA_VERSION,
+      '',
+      '一、把配置重新导入 HTML 工坊',
+      '1. 用浏览器打开 ant-ui-theme-studio.html（单文件、无需联网、无需安装）。',
+      '2. 点击右上角「导入配置」，选择本 ZIP；也可以在「配置」页把 ZIP 拖入导入区域。',
+      '3. 工坊会读取根目录的 config.json，恢复这次保存的全部外观选择。',
+      '',
+      '二、压缩包内容',
+      '  config.json            HTML 工坊完整配置，用于重新导入与备份。',
+      '  ant_ui.display.json    对应原项目 display 段的参考配置片段（含 "version": 1）。',
+      '  theme.css              CSS 自定义属性，可用于其它 HTML 项目。',
+      '  README.txt             本说明。',
+      '  manifest.json          文件列表、字节数与 CRC32 校验值。',
+      '',
+      '三、关于 ant_ui.display.json（可选参考）',
+      '它只包含 display 段，不是完整的 ant_ui.json。若要拿到 ANT 项目里使用，',
+      '请先备份原配置，再把其中的 display 字段合并进完整的 ant_ui.json；',
+      '或按原项目 README 的 --display-config 用法作为单独的显示配置读取。',
+      '该片段包含 "style": 0，避免 display.style=1 的覆盖色遮住 theme_* 配色。',
+      '本工坊不会读取、写入或修改 ANT 项目的任何文件，请自行决定是否合并。',
+      '',
+      '四、当前可见模块页签',
+      pageList || '  - 仅部署工具（默认回退）',
+      '',
+      '五、说明',
+      '  - 这是独立的趣味项目，不会连接车体，也不会触发真实控制操作。',
+      '  - 浏览器本地自动保存使用 localStorage；清理浏览器数据后可用本 ZIP 还原。',
+      '  - 直接改原项目 ant_ui.json 后，部分显示设置需重启程序才生效；本工坊仅做外观演示。',
+      ''
+    ].join('\n');
+  }
+
+  function buildManifest(entries, isoTime) {
+    return {
+      schema: 'ant-ui-workshop-bundle',
+      schemaVersion: SCHEMA_VERSION,
+      app: APP_LABEL,
+      createdAt: isoTime,
+      files: entries.map((entry) => ({
+        path: entry.name,
+        bytes: entry.data.length,
+        crc32: crc32(entry.data).toString(16).padStart(8, '0')
+      }))
+    };
+  }
+
+  async function exportBundle() {
+    try {
+      const now = new Date();
+      const iso = now.toISOString();
+      const stamp = formatStamp(now);
+      const textFiles = [
+        { name: 'config.json', text: JSON.stringify(buildConfigObject(iso), null, 2) + '\n' },
+        { name: 'ant_ui.display.json', text: JSON.stringify(buildAntUiFragment(), null, 2) + '\n' },
+        { name: 'theme.css', text: buildThemeCss() },
+        { name: 'README.txt', text: buildReadme(now) }
+      ];
+      const entries = textFiles.map((file) => ({ name: file.name, data: ENC.encode(file.text) }));
+      const manifest = buildManifest(entries, iso);
+      entries.push({ name: 'manifest.json', data: ENC.encode(JSON.stringify(manifest, null, 2) + '\n') });
+      const zipBytes = buildZip(entries, now);
+      const filename = 'ant-ui-theme-' + stamp + '.zip';
+      const blob = new Blob([zipBytes], { type: 'application/zip' });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.download = filename;
+      anchor.style.display = 'none';
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 5000);
+      showToast('已生成 ' + filename + '（5 个文件，' + formatBytes(zipBytes.length) + '）');
+    } catch (error) {
+      showToast('导出失败：' + (error && error.message ? error.message : String(error)), 'error');
+    }
+  }
+
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (error) { /* fall back below */ }
+    try {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.left = '-9999px';
+      textarea.style.top = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      const copied = document.execCommand('copy');
+      textarea.remove();
+      return copied;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  async function copyConfig() {
+    const text = JSON.stringify(buildConfigObject(), null, 2);
+    const copied = await copyText(text);
+    if (copied) showToast('已复制 config.json 到剪贴板');
+    else showToast('复制失败，请选中 JSON 文本后手动复制', 'error');
+  }
+
+  /* ── Scaling: fit the 1200 × 740 painted window into the stage ──────── */
+
+  let scaleRaf = 0;
+  function scheduleScale() {
+    if (scaleRaf) cancelAnimationFrame(scaleRaf);
+    scaleRaf = requestAnimationFrame(() => {
+      scaleRaf = 0;
+      updateScale();
+    });
+  }
+
+  function updateScale() {
+    const focusMode = document.body.classList.contains('focus-mode');
+    const viewportWidth = els.previewViewport.clientWidth;
+    let scale = viewportWidth / 1200;
+    if (focusMode) {
+      const viewportHeight = els.previewViewport.clientHeight;
+      scale = Math.min(scale, viewportHeight / 740);
+    }
+    scale = clamp(Number.isFinite(scale) && scale > 0 ? scale : 1, 0.15, 1.25);
+    els.previewFit.style.width = Math.round(1200 * scale) + 'px';
+    els.previewFit.style.height = Math.round(740 * scale) + 'px';
+    els.previewScaler.style.transform = 'scale(' + scale + ')';
+    if (!focusMode && window.innerWidth > 1180) {
+      const stageHeight = Math.ceil(els.stage.getBoundingClientRect().height);
+      els.inspector.style.height = Math.max(620, stageHeight) + 'px';
+    } else {
+      els.inspector.style.height = '';
+    }
+  }
+
+  /* ── Event wiring ───────────────────────────────────────────────────── */
+
+  function isTypingTarget(target) {
+    if (!(target instanceof Element)) return false;
+    return target.matches('input, textarea, select, [contenteditable="true"]');
+  }
+
+  function attachEvents() {
+    // Inspector tabs: click + roving keyboard navigation.
+    const tabList = $('.insp-tabs');
+    tabList.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-tab]');
+      if (button) selectTab(button.dataset.tab);
+    });
+    tabList.addEventListener('keydown', (event) => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      const current = $('.insp-tab[aria-selected="true"]');
+      let index = TAB_ORDER.indexOf(current ? current.dataset.tab : 'appearance');
+      if (event.key === 'ArrowRight') index = (index + 1) % TAB_ORDER.length;
+      else if (event.key === 'ArrowLeft') index = (index - 1 + TAB_ORDER.length) % TAB_ORDER.length;
+      else if (event.key === 'Home') index = 0;
+      else if (event.key === 'End') index = TAB_ORDER.length - 1;
+      event.preventDefault();
+      selectTab(TAB_ORDER[index], true);
+    });
+
+    // Presets / random / reset / history.
+    els.presetGrid.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-preset-id]');
+      if (button) applyPreset(button.dataset.presetId);
+    });
+    els.randomBtn.addEventListener('click', randomizeTheme);
+    els.resetBtn.addEventListener('click', restoreOriginal);
+    els.undoBtn.addEventListener('click', undo);
+    els.redoBtn.addEventListener('click', redo);
+    els.fixContrastBtn.addEventListener('click', fixContrast);
+
+    // Canvas tab buttons.
+    els.canvasPresets.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-canvas-preset]');
+      if (button) setDisplayField('canvas_background', button.dataset.color);
+    });
+    els.pointModeGroup.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-point-mode]');
+      if (button) setDisplayField('pointcloud_color_mode', button.dataset.pointMode);
+    });
+    els.layoutChips.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-layout]');
+      if (button) applyLayout(button.dataset.layout);
+    });
+
+    // Page visibility + titles.
+    els.pageList.addEventListener('change', (event) => {
+      const checkbox = event.target.closest('[data-page-visible]');
+      if (checkbox) setPageField(checkbox.dataset.pageVisible, 'visible', checkbox.checked);
+    });
+    els.pageList.addEventListener('input', (event) => {
+      const input = event.target.closest('[data-page-title]');
+      if (input) setPageField(input.dataset.pageTitle, 'title', input.value);
+    });
+
+    // Preview view switch + focus mode.
+    for (const button of $$('[data-view]', $('.view-switch'))) {
+      button.addEventListener('click', () => setViewMode(button.dataset.view));
+    }
+    els.focusBtn.addEventListener('click', () => toggleFocusMode());
+
+    // Color picker and hex inputs (delegated).
+    document.addEventListener('input', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (target.matches('[data-color-for]')) {
+        const key = target.dataset.colorFor;
+        setDisplayField(key, target.value);
+        return;
+      }
+      if (target.matches('[data-hex-for]')) {
+        const key = target.dataset.hexFor;
+        const parsed = parseHexInput(target.value);
+        if (!parsed) {
+          target.classList.add('invalid');
+          const chip = target.closest('.color-chip');
+          if (chip) chip.classList.add('is-invalid');
+          return;
+        }
+        target.classList.remove('invalid');
+        const chip = target.closest('.color-chip');
+        if (chip) chip.classList.remove('is-invalid');
+        setDisplayField(key, parsed);
+        return;
+      }
+      if (target.matches('[data-field]') && target.type !== 'checkbox') {
+        setDisplayField(target.dataset.field, target.value);
+      }
+    });
+
+    document.addEventListener('change', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (target.matches('input[type="checkbox"][data-field]')) {
+        setDisplayField(target.dataset.field, target.checked);
+      }
+    });
+
+    document.addEventListener('focusout', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (target.matches('[data-hex-for]')) {
+        target.classList.remove('invalid');
+        const chip = target.closest('.color-chip');
+        if (chip) chip.classList.remove('is-invalid');
+        syncHexControls();
+      }
+    });
+
+    // Import buttons / hidden file input / drop zone.
+    els.importTopBtn.addEventListener('click', () => els.fileInput.click());
+    els.dropZone.addEventListener('click', () => els.fileInput.click());
+    els.dropZone.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        els.fileInput.click();
+      }
+    });
+    els.fileInput.addEventListener('change', () => {
+      const file = els.fileInput.files && els.fileInput.files[0];
+      if (file) importFromFile(file);
+      els.fileInput.value = '';
+    });
+    ['dragenter', 'dragover'].forEach((type) => {
+      els.dropZone.addEventListener(type, (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        els.dropZone.classList.add('is-dragging');
+      });
+    });
+    ['dragleave', 'dragend'].forEach((type) => {
+      els.dropZone.addEventListener(type, (event) => {
+        event.preventDefault();
+        els.dropZone.classList.remove('is-dragging');
+      });
+    });
+    els.dropZone.addEventListener('drop', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      els.dropZone.classList.remove('is-dragging');
+      const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+      if (file) importFromFile(file);
+    });
+    window.addEventListener('dragover', (event) => event.preventDefault());
+    window.addEventListener('drop', (event) => event.preventDefault());
+
+    // Export + copy.
+    els.exportTopBtn.addEventListener('click', exportBundle);
+    els.copyConfigBtn.addEventListener('click', copyConfig);
+
+    // Global shortcuts.
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && document.body.classList.contains('focus-mode')) {
+        event.preventDefault();
+        toggleFocusMode(false);
+        return;
+      }
+      if (isTypingTarget(event.target)) return;
+      const mod = event.ctrlKey || event.metaKey;
+      if (!mod) return;
+      const key = event.key.toLowerCase();
+      if (key === 'z' && !event.shiftKey) {
+        event.preventDefault();
+        undo();
+      } else if ((key === 'z' && event.shiftKey) || key === 'y') {
+        event.preventDefault();
+        redo();
+      }
+    });
+
+    window.addEventListener('resize', scheduleScale);
+    if (typeof ResizeObserver !== 'undefined') {
+      const observer = new ResizeObserver(scheduleScale);
+      observer.observe(els.stage);
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(scheduleScale).catch(() => {});
+    }
+  }
+
+  /* ── Boot ───────────────────────────────────────────────────────────── */
+
+  function init() {
+    buildInspectorDom();
+    renderRulers();
+    loadStoredState();
+    attachEvents();
+    renderAll();
+    persistState();
+    requestAnimationFrame(() => {
+      updateScale();
+      requestAnimationFrame(updateScale);
+      window.setTimeout(scheduleScale, 120);
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>

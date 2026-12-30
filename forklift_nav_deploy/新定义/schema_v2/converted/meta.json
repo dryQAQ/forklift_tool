@@ -1,0 +1,21 @@
+{
+  "version": "1.0",
+  "name": "仓库地图",
+  "mapId": "MAP001",
+  "description": "从 initpoints/initpaths/carports 转换生成",
+  "created": "2025-01-01",
+  "updated": "2025-01-01",
+  "creator": "",
+  "coordinateSystem": {
+    "type": "右手坐标系",
+    "unit": "米",
+    "originX": 0,
+    "originY": 0
+  },
+  "summary": {
+    "nodeCount": 255,
+    "edgeCount": 451,
+    "zoneCount": 0,
+    "landmarkCount": 0
+  }
+}

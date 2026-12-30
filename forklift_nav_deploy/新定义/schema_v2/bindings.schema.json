@@ -1,0 +1,598 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "绑定信息列表",
+  "description": "节点的绑定信息，包括设备绑定、动作参数等",
+  "type": "object",
+  "required": ["bindings"],
+  "additionalProperties": false,
+  "properties": {
+    "bindings": {
+      "type": "array",
+      "description": "绑定数组",
+      "items": {
+        "$ref": "#/definitions/binding"
+      }
+    }
+  },
+  "definitions": {
+    "binding": {
+      "type": "object",
+      "description": "绑定定义",
+      "required": ["pointId", "pointName", "type"],
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {"enum": ["ACTION", "PRE_POINT"]}
+            },
+            "required": ["type"]
+          },
+          "then": {
+            "oneOf": [
+              {"required": ["actionRules"], "not": {"required": ["actions"]}},
+              {"required": ["actions"], "not": {"required": ["actionRules"]}}
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {"const": "CONNECT"}
+            },
+            "required": ["type"]
+          },
+          "then": {
+            "required": ["modules"],
+            "not": {
+              "anyOf": [
+                {"required": ["actions"]},
+                {"required": ["actionType"]},
+                {"required": ["actionMode"]},
+                {"required": ["actionRules"]}
+              ]
+            },
+            "properties": {
+              "modules": {
+                "type": "array",
+                "minItems": 1,
+                "items": {"$ref": "#/definitions/connectModule"}
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {"const": "PRE_POINT"}
+            },
+            "required": ["type"]
+          },
+          "then": {
+            "required": ["boundCarports"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {"const": "STOCK"}
+            },
+            "required": ["type", "geometry"]
+          },
+          "then": {
+            "properties": {
+              "stockProperties": {
+                "not": {
+                  "anyOf": [
+                    {"required": ["length"]},
+                    {"required": ["width"]},
+                    {"required": ["height"]}
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": ["geometry"],
+            "properties": {
+              "type": {
+                "enum": ["STOCK", "CHARGE"]
+              }
+            }
+          },
+          "else": {
+            "not": {
+              "required": ["geometry"]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {"const": "DETECT"}
+            },
+            "required": ["type"]
+          },
+          "then": {
+            "properties": {
+              "modules": {
+                "items": {
+                  "not": {
+                    "anyOf": [
+                      {"required": ["geometry"]},
+                      {"required": ["actions"]}
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "pointId": {
+          "type": "string",
+          "description": "对应的节点ID",
+          "example": "N003"
+        },
+        "pointName": {
+          "type": "string",
+          "description": "对应的节点名称",
+          "example": "充电点1"
+        },
+        "type": {
+          "type": "string",
+          "description": "绑定类型",
+          "enum": [
+            "CHARGE",
+            "STOP",
+            "ACTION",
+            "PRE_POINT",
+            "DETECT",
+            "CONNECT",
+            "WAIT",
+            "STOCK"
+          ],
+          "example": "CHARGE"
+        },
+        "chargerIp": {
+          "type": "string",
+          "description": "充电桩IP（type=CHARGE时使用）",
+          "example": "192.168.86.1"
+        },
+        "boundVehicleIps": {
+          "type": "array",
+          "description": "绑定的车辆IP列表",
+          "items": {
+            "type": "string"
+          },
+          "example": ["192.168.86.15", "192.168.86.16"]
+        },
+        "boundVehicleNames": {
+          "type": "array",
+          "description": "绑定的车辆名称列表（与boundVehicleIps一一对应）",
+          "items": {
+            "type": "string"
+          },
+          "example": ["叉车01号", "叉车02号"]
+        },
+        "actions": {
+          "type": "array",
+          "description": "ACTION/PRE_POINT的旧版动作列表；CONNECT使用方向设备动作",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/action"
+          }
+        },
+        "actionRules": {
+          "description": "方向动作规则（type=ACTION/PRE_POINT时使用）；fromNodeId表示直接前驱，toNodeId表示直接后继；任意规则均可省略两者，由软件决定规则选择",
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/definitions/actionRule"}
+        },
+        "boundCarports": {
+          "type": "array",
+          "description": "绑定的库位编号列表（type=PRE_POINT时使用）",
+          "items": {
+            "type": "string"
+          },
+          "example": ["A1"]
+        },
+        "stockProperties": {
+          "type": "object",
+          "description": "库位属性（type=STOCK时使用）",
+          "$ref": "#/definitions/stockProperty"
+        },
+        "geometry": {
+          "$ref": "#/definitions/completeGeometry",
+          "description": "库位或充电点的完整实体几何（type=STOCK/CHARGE时可选）"
+        },
+        "modules": {
+          "type": "array",
+          "description": "模块列表（type=DETECT/CONNECT时使用）",
+          "items": {
+            "$ref": "#/definitions/module"
+          }
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "启用标志（true开启，false关闭）",
+          "example": true
+        },
+        "actionType": {
+          "type": "integer",
+          "description": "动作类型",
+          "enum": [0, 1],
+          "example": 0
+        },
+        "actionMode": {
+          "type": "integer",
+          "description": "动作模式",
+          "example": 1
+        },
+        "walkRequest": {
+          "type": "integer",
+          "description": "行走请求（type=WAIT时使用）",
+          "example": 1
+        }
+      }
+    },
+    "action": {
+      "type": "object",
+      "description": "动作定义",
+      "required": ["type"],
+      "additionalProperties": true,
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "动作类型",
+          "enum": ["lift", "lower", "free_rotate", "rotate_left", "rotate_right", "stop", "wait", "arrivalOffset"],
+          "example": "lift"
+        },
+        "params": {
+          "type": "number",
+          "description": "动作参数（抬升/下降：米；旋转：预留值；等待：秒；arrivalOffset：沿路线方向的到点偏移距离，米）",
+          "example": 0.20
+        }
+      }
+    },
+    "connectAction": {
+      "type": "object",
+      "description": "CONNECT设备对接动作",
+      "required": [
+        "action",
+        "waitMode",
+        "waitSec",
+        "timeoutSec",
+        "maintainMode",
+        "maintainPeriodSec"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {"required": ["fromNodeId"]},
+        {"required": ["toNodeId"]}
+      ],
+      "properties": {
+        "fromNodeId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "description": "可选；路线进入当前对接点的前驱节点ID"
+        },
+        "toNodeId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "description": "可选；路线离开当前对接点的后继节点ID"
+        },
+        "action": {
+          "type": "string",
+          "enum": ["open", "close", "call", "transfer", "release", "reset"],
+          "description": "设备业务动作"
+        },
+        "doorMode": {
+          "type": "string",
+          "enum": ["front", "rear", "both"],
+          "default": "front",
+          "description": "仅电梯动作使用的门模式：front=前门，rear=后门，both=双门；省略时按前门处理"
+        },
+        "waitMode": {
+          "type": "string",
+          "enum": ["none", "timer", "feedback"],
+          "description": "动作完成等待方式"
+        },
+        "waitSec": {
+          "type": "number",
+          "minimum": 0,
+          "description": "timer模式等待时间，单位秒"
+        },
+        "timeoutSec": {
+          "type": "number",
+          "minimum": 0,
+          "description": "feedback模式首次反馈超时时间，单位秒"
+        },
+        "maintainMode": {
+          "type": "string",
+          "enum": ["once", "continuous"],
+          "description": "首次完成后是否持续发送保持命令"
+        },
+        "maintainPeriodSec": {
+          "type": "number",
+          "minimum": 0,
+          "description": "持续保持命令周期，单位秒"
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"maintainMode": {"const": "once"}}},
+          "then": {"properties": {"maintainPeriodSec": {"const": 0}}}
+        },
+        {
+          "if": {"properties": {"maintainMode": {"const": "continuous"}}},
+          "then": {"properties": {"maintainPeriodSec": {"exclusiveMinimum": 0}}}
+        }
+      ]
+    },
+    "actionRule": {
+      "type": "object",
+      "description": "动作触发规则",
+      "required": ["actions"],
+      "additionalProperties": false,
+      "properties": {
+        "fromNodeId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "description": "可选；车辆进入当前点时，规划路线中的直接前驱节点ID。未配置表示不限制进入方向"
+        },
+        "toNodeId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "description": "可选；车辆离开当前点时，规划路线中的直接后继节点ID。未配置表示不限制离开方向"
+        },
+        "actions": {
+          "type": "array",
+          "minItems": 1,
+          "description": "按数组顺序串行执行的动作",
+          "items": {"$ref": "#/definitions/action"}
+        }
+      }
+    },
+    "directionalActionRule": {
+      "description": "已停用的旧规则约束定义；actionRules 当前不再引用此定义",
+      "allOf": [
+        {"$ref": "#/definitions/actionRule"},
+        {
+          "anyOf": [
+            {"required": ["fromNodeId"]},
+            {"required": ["toNodeId"]}
+          ]
+        }
+      ]
+    },
+    "module": {
+      "type": "object",
+      "description": "模块定义",
+      "required": ["code", "type"],
+      "additionalProperties": true,
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "模块编码",
+          "example": "5dfsg"
+        },
+        "type": {
+          "type": "string",
+          "description": "模块类型",
+          "enum": ["elevator", "door", "lift", "conveyor", "sensor", "camera", "custom"],
+          "example": "elevator"
+        },
+        "geometry": {
+          "$ref": "#/definitions/completeGeometry",
+          "description": "模块的完整实体几何（可选）"
+        }
+      }
+    },
+    "connectModule": {
+      "allOf": [
+        {"$ref": "#/definitions/module"},
+        {
+          "properties": {
+            "actions": {
+              "type": "array",
+              "description": "该设备在当前对接点上的方向动作，按数组顺序串行执行",
+              "items": {"$ref": "#/definitions/connectAction"}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {"type": {"const": "elevator"}},
+            "required": ["type"]
+          },
+          "then": {
+            "properties": {
+              "connectRole": {
+                "type": "string",
+                "enum": ["elevator_hall", "elevator_cabin"],
+                "description": "可选；电梯对接点物理位置：elevator_hall=楼层厅外，elevator_cabin=电梯轿厢内"
+              }
+            }
+          },
+          "else": {
+            "not": {"required": ["connectRole"]},
+            "properties": {
+              "actions": {
+                "items": {"not": {"required": ["doorMode"]}}
+              }
+            }
+          }
+        }
+      ]
+    },
+    "completeGeometry": {
+      "type": "object",
+      "description": "完整的实体几何定义",
+      "required": ["shape", "size", "pose"],
+      "additionalProperties": false,
+      "properties": {
+        "shape": {
+          "type": "string",
+          "enum": ["box"],
+          "description": "几何形状，当前仅支持长方体"
+        },
+        "size": {
+          "$ref": "#/definitions/geometrySize"
+        },
+        "pose": {
+          "$ref": "#/definitions/completeGeometryPose"
+        }
+      }
+    },
+    "geometrySize": {
+      "type": "object",
+      "description": "局部X/Y/Z轴方向的尺寸（米）",
+      "required": ["x", "y", "z"],
+      "additionalProperties": false,
+      "properties": {
+        "x": {"type": "number", "exclusiveMinimum": 0},
+        "y": {"type": "number", "exclusiveMinimum": 0},
+        "z": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "completeGeometryPose": {
+      "type": "object",
+      "description": "相对于节点的完整局部位姿",
+      "required": ["position", "yaw"],
+      "additionalProperties": false,
+      "properties": {
+        "position": {
+          "$ref": "#/definitions/geometryPosition"
+        },
+        "yaw": {
+          "type": "number",
+          "description": "相对于节点朝向的附加偏航角（弧度）"
+        }
+      }
+    },
+    "geometryPosition": {
+      "type": "object",
+      "description": "从节点到包围盒中心的局部坐标偏移（米）",
+      "required": ["x", "y", "z"],
+      "additionalProperties": false,
+      "properties": {
+        "x": {"type": "number"},
+        "y": {"type": "number"},
+        "z": {"type": "number"}
+      }
+    },
+    "stockProperty": {
+      "type": "object",
+      "description": "库位属性定义",
+      "additionalProperties": true,
+      "properties": {
+        "shelfName": {
+          "type": "string",
+          "description": "库位名称",
+          "example": "A1库位"
+        },
+        "shelfCode": {
+          "type": "string",
+          "description": "库位编号",
+          "example": "A1"
+        },
+        "length": {
+          "type": "number",
+          "description": "已废弃：库位长度（米），新格式使用geometry.size.x",
+          "deprecated": true,
+          "example": 1.5
+        },
+        "width": {
+          "type": "number",
+          "description": "已废弃：库位宽度（米），新格式使用geometry.size.y",
+          "deprecated": true,
+          "example": 1.2
+        },
+        "height": {
+          "type": "number",
+          "description": "已废弃：库位高度（米），新格式使用geometry.size.z",
+          "deprecated": true,
+          "example": 2.0
+        },
+        "storageHeight": {
+          "type": "number",
+          "minimum": 0,
+          "description": "叉臂取放货使用的库位基准高度（米），与geometry.size.z的实体几何高度独立",
+          "example": 1.0
+        },
+        "passageWidth": {
+          "type": "number",
+          "description": "已废弃：通道宽度（米），新路线生成不再根据该字段计算靠边距离",
+          "deprecated": true,
+          "example": 3.5
+        },
+        "approachProfile": {
+          "$ref": "#/definitions/approachProfile",
+          "description": "库位转弯前的靠边路线参数（可选）"
+        },
+        "maxLoad": {
+          "type": "number",
+          "description": "最大负载（kg）",
+          "example": 1000
+        },
+        "actionGroup": {
+          "type": "object",
+          "description": "动作组（抬升/下降参数）",
+          "$ref": "#/definitions/actionGroup"
+        }
+      }
+    },
+    "approachProfile": {
+      "type": "object",
+      "description": "车辆直角转入库位前的三段式靠边路线参数",
+      "required": ["lateralDistance", "longitudinalDistance", "diagonalLongitudinalDistance"],
+      "additionalProperties": false,
+      "properties": {
+        "lateralDistance": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "主通道中心线到靠边路线的横向距离（米）",
+          "example": 0.3
+        },
+        "longitudinalDistance": {
+          "type": "number",
+          "minimum": 0,
+          "description": "完成横移后沿靠边路线直行到转弯点的纵向距离（米）",
+          "example": 1.0
+        },
+        "diagonalLongitudinalDistance": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "斜行段在主通道方向上的纵向投影距离（米）",
+          "example": 0.8
+        }
+      }
+    },
+    "actionGroup": {
+      "type": "object",
+      "description": "动作组定义",
+      "additionalProperties": true,
+      "properties": {
+        "liftSpeed": {
+          "type": "number",
+          "description": "抬升速度（米/秒）",
+          "example": 0.2
+        },
+        "lowerSpeed": {
+          "type": "number",
+          "description": "下降速度（米/秒）",
+          "example": 0.3
+        },
+        "liftHeight": {
+          "type": "number",
+          "description": "取货时抬升高度（相对于库位高度，米）",
+          "example": 0.5
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+[ INFO] [1791799188.140360846]: Stereo is NOT SUPPORTED
+[ INFO] [1791799188.142186008]: OpenGL device: llvmpipe (LLVM 12.0.0, 256 bits)
+[ INFO] [1791799188.142257596]: OpenGl version: 3.1 (GLSL 1.4).
+ONE then BOTH: edges=1 actual RViz arrows=2
+PASS ONE to BOTH preserves attributes, undo/redo and repeated submission clears preview
+PASS reverse ONE to BOTH keeps original endpoint order
+PASS opposite independent ONE paths plus BOTH produces only two arrows
+PASS mixed sequence, one-command undo/redo and invalid input rejection
+PASS real add-path dialog ONE to BOTH and save/reload
+PASS shortcut/dialog completion preserves reverse curve geometry
+ALL PATH UI CHECKS PASSED scale=1

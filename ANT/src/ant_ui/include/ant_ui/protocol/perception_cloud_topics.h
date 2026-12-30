@@ -11,13 +11,13 @@ namespace protocol
 inline bool isPerceptionCloudTopic(const QString& topic)
 {
   static const QStringList topics{
-      QStringLiteral("/forklift_perception/debug/bleft/calibration"),
-      QStringLiteral("/forklift_perception/debug/bright/calibration"),
-      QStringLiteral("/forklift_perception/debug/left/calibration"),
-      QStringLiteral("/forklift_perception/debug/right/calibration"),
-      QStringLiteral("/forklift_perception/debug/main/calibration"),
-      QStringLiteral("/forklift_perception/debug/top/calibration"),
-      QStringLiteral("/forklift_perception/debug/points_fused")};
+      QStringLiteral("/forklift_perception/bleft/filtered"),
+      QStringLiteral("/forklift_perception/bright/filtered"),
+      QStringLiteral("/forklift_perception/left/filtered"),
+      QStringLiteral("/forklift_perception/right/filtered"),
+      QStringLiteral("/forklift_perception/main/filtered"),
+      QStringLiteral("/forklift_perception/top/filtered"),
+      QStringLiteral("/forklift_perception/points_fused")};
   return topics.contains(topic);
 }
 

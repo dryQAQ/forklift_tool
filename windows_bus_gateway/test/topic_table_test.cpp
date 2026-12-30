@@ -374,13 +374,13 @@ publish:
       << error.toStdString();
 }
 
-TEST(TopicTableConfig, MigratesLegacyCalibrationCloudsOnly) {
+TEST(TopicTableConfig, MigratesConfiguredPerceptionCloudsOnly) {
   const std::string text = R"(
 topics:
-  - {tid: 20, name: /forklift_perception/debug/bleft/calibration, type: auto, rate_hz: 1}
-  - {tid: 26, name: /forklift_perception/debug/points_fused, type: sensor_msgs/PointCloud2, rate_hz: 1}
-  - {tid: 27, name: /forklift_perception/debug/other/calibration, type: auto, rate_hz: 1}
-  - {tid: 28, name: /forklift_perception/debug/main/calibration, type: sensor_msgs/PointCloud2, channel: 3, rate_hz: 7}
+  - {tid: 20, name: /forklift_perception/bleft/filtered, type: auto, rate_hz: 1}
+  - {tid: 26, name: /forklift_perception/points_fused, type: sensor_msgs/PointCloud2, rate_hz: 1}
+  - {tid: 27, name: /forklift_perception/other/filtered, type: auto, rate_hz: 1}
+  - {tid: 28, name: /forklift_perception/main/filtered, type: sensor_msgs/PointCloud2, channel: 3, rate_hz: 7}
 )";
   busgw::TopicTable table;
   QString error;

@@ -1,0 +1,78 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "地标列表",
+  "description": "地图中所有地标的定义，用于定位和导航",
+  "type": "object",
+  "required": ["landmarks"],
+  "additionalProperties": false,
+  "properties": {
+    "landmarks": {
+      "type": "array",
+      "description": "地标数组",
+      "items": {
+        "$ref": "#/definitions/landmark"
+      }
+    }
+  },
+  "definitions": {
+    "landmark": {
+      "type": "object",
+      "description": "地标定义",
+      "required": ["id", "type", "nodeId"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "地标唯一标识",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "example": "LM001"
+        },
+        "name": {
+          "type": "string",
+          "description": "地标名称",
+          "example": "反光柱1"
+        },
+        "type": {
+          "type": "string",
+          "description": "地标类型",
+          "enum": [
+            "REFLECTOR",
+            "QRCODE",
+            "LANDMARK",
+            "MAGNET",
+            "RFID",
+            "APRIL_TAG",
+            "CUSTOM"
+          ],
+          "example": "REFLECTOR"
+        },
+        "nodeId": {
+          "type": "string",
+          "description": "引用的节点ID",
+          "example": "N001"
+        },
+        "height": {
+          "type": "number",
+          "description": "高度（米，用于反光柱等）",
+          "minimum": 0,
+          "example": 1.8
+        },
+        "theta": {
+          "type": "number",
+          "description": "朝向角度（弧度，用于二维码等）",
+          "example": 0.0
+        },
+        "zoneId": {
+          "type": "string",
+          "description": "所属区域ID",
+          "example": "ZONE_STORAGE"
+        },
+        "properties": {
+          "type": "object",
+          "description": "扩展属性",
+          "additionalProperties": true
+        }
+      }
+    }
+  }
+}

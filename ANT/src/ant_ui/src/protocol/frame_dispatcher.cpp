@@ -340,12 +340,18 @@ void FrameDispatcher::process(const InboundFrame& frame)
     framesParsed_.fetch_add(1);
     return;
   }
-  // 显示点云是通道 3 的专用二进制帧，刻意不经过 JSON 解析。只有感知页
-  // 启用时才转发；旧页面/页面禁用时与原协议解析完全隔离。
-  if (!frame.fromClient && perceptionEnabled_.load() &&
-      ant_ui::perception::looksLikeCloudFrame(frame.body))
+  // 网关预览和反向连接的显示点云都使用通道 3 的二进制帧。
+  if (ant_ui::perception::looksLikeCloudFrame(frame.body))
   {
-    emit perceptionCloudFrame(frame.body, frame.channel, receivedAtMs);
+    if (frame.channel != static_cast<int>(Channel::Cloud))
+    {
+      parseErrors_.fetch_add(1);
+      emitIssue(QStringLiteral("感知预览点云帧必须使用通道 3"));
+    }
+    else if (perceptionEnabled_.load())
+    {
+      emit perceptionCloudFrame(frame.body, frame.channel, receivedAtMs);
+    }
     return;
   }
   QElapsedTimer parseTimer;

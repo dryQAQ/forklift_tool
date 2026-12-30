@@ -1,0 +1,12 @@
+[ INFO] [1791796696.245707918]: Stereo is NOT SUPPORTED
+[ INFO] [1791796696.247372710]: OpenGL device: llvmpipe (LLVM 12.0.0, 256 bits)
+[ INFO] [1791796696.247422739]: OpenGl version: 3.1 (GLSL 1.4).
+PASS existing curve opens unchanged from screen-selected endpoints
+PASS context menu edit, control dragging, cancellation restores original
+PASS edit confirm, retained metadata/heights, undo/redo, six-file save/reload
+PASS fresh curve uses 10cm after editing a 25cm original curve
+PASS reversed ONE curve retains original direction and controls
+PASS opposite ONE curve remains unchanged
+PASS multi-node original route fitting, replace, undo/redo
+PASS TXT curve panel/dialog defaults 10cm
+ALL JSON CURVE UI CHECKS PASSED scale=1

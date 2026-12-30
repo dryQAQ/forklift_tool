@@ -1,0 +1,228 @@
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from BoxSelectionUI
+[ RUN      ] BoxSelectionUI.FullTxtAndJsonScreenSelectionWorkflows
+[ INFO] [1791785349.732920474]: RvizEmbedWidget: Constructor START
+[ INFO] [1791785350.266139342]: Stereo is NOT SUPPORTED
+[ INFO] [1791785350.266177920]: OpenGL device: NVIDIA GeForce RTX 3060/PCIe/SSE2
+[ INFO] [1791785350.266191448]: OpenGl version: 4.6 (GLSL 4.6).
+[ INFO] [1791785350.366028335]: RvizEmbedWidget: Installed event filter on render_panel_
+[ INFO] [1791785350.366798434]: RvizEmbedWidget: Kept MoveCamera tool for pan/zoom
+[ INFO] [1791785350.367723550]: RvizEmbedWidget: Created TF display filtered to base_link
+[ INFO] [1791785350.380074911]: RvizEmbedWidget: Created Ruler Measure Markers display
+[ INFO] [1791785350.382765741]: RvizEmbedWidget: Created Curve Preview Markers display for /curve_preview_markers
+[ INFO] [1791785350.386293174]: RvizEmbedWidget: point cloud displays created: external=/points_map imported=/points_map_deploy_downsampled
+[ INFO] [1791785350.386612627]: RvizEmbedWidget: Set MoveCamera as current tool
+[ INFO] [1791785350.386628248]: RvizEmbedWidget: Initialization complete
+[ INFO] [1791785350.449355981]: PointCloudManager: /points_map_deploy publishers initialized
+[ INFO] [1791785350.449609371]: PointCloudManager: Current floor filter set to 1
+[ INFO] [1791785350.999391077]: RvizEmbedWidget: Set view type to: rviz/TopDownOrtho
+[ INFO] [1791785351.746584709]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785351.747221012]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785351.810423165]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=1 curveDrag=0
+[ INFO] [1791785351.810448284]: RvizEmbedWidget::eventFilter: === BOX SELECT FINISH === emitting boxSelectFinished
+[ INFO] [1791785352.283761758]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785352.283827923]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785352.349955471]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=1 curveDrag=0
+[ INFO] [1791785352.349996685]: RvizEmbedWidget::eventFilter: === BOX SELECT FINISH === emitting boxSelectFinished
+[ INFO] [1791785352.821966034]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785352.822030614]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785352.894250051]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=1 curveDrag=0
+[ INFO] [1791785352.894271401]: RvizEmbedWidget::eventFilter: === BOX SELECT FINISH === emitting boxSelectFinished
+[ INFO] [1791785353.367027035]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785353.367095101]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785353.433372245]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=1 curveDrag=0
+[ INFO] [1791785353.433395621]: RvizEmbedWidget::eventFilter: === BOX SELECT FINISH === emitting boxSelectFinished
+UI PASS json orbit=0 angle=0 all four drag directions, exact six IDs and floor filter
+[ INFO] [1791785353.877497541]: RvizEmbedWidget: Set view type to: rviz/TopDownOrtho
+[ INFO] [1791785354.625511652]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785354.625569635]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785354.953801007]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=1 curveDrag=0
+[ INFO] [1791785354.953825864]: RvizEmbedWidget::eventFilter: === BOX SELECT FINISH === emitting boxSelectFinished
+[ INFO] [1791785355.435246944]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785355.435302850]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785355.500204585]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=1 curveDrag=0
+[ INFO] [1791785355.500226025]: RvizEmbedWidget::eventFilter: === BOX SELECT FINISH === emitting boxSelectFinished
+[ INFO] [1791785355.973395724]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785355.973481882]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785356.050135059]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=1 curveDrag=0
+[ INFO] [1791785356.050156813]: RvizEmbedWidget::eventFilter: === BOX SELECT FINISH === emitting boxSelectFinished
+[ INFO] [1791785356.523620457]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785356.523679354]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785356.594693128]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=1 curveDrag=0
+[ INFO] [1791785356.594714404]: RvizEmbedWidget::eventFilter: === BOX SELECT FINISH === emitting boxSelectFinished
+UI PASS json orbit=0 angle=0.523599 all four drag directions, exact six IDs and floor filter
+[ INFO] [1791785357.298479875]: RvizEmbedWidget: Set view type to: rviz/TopDownOrtho
+[ INFO] [1791785358.046959608]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785358.047016033]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785358.111196744]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=1 curveDrag=0
+[ INFO] [1791785358.111217044]: RvizEmbedWidget::eventFilter: === BOX SELECT FINISH === emitting boxSelectFinished
+[ INFO] [1791785358.583796188]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785358.583853702]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785358.647013364]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=1 curveDrag=0
+[ INFO] [1791785358.647033414]: RvizEmbedWidget::eventFilter: === BOX SELECT FINISH === emitting boxSelectFinished
+[ INFO] [1791785359.118484906]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785359.118548365]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785359.183414203]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=1 curveDrag=0
+[ INFO] [1791785359.183448555]: RvizEmbedWidget::eventFilter: === BOX SELECT FINISH === emitting boxSelectFinished
+[ INFO] [1791785359.656939439]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785359.657005542]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785359.719970204]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=1 curveDrag=0
+[ INFO] [1791785359.719989234]: RvizEmbedWidget::eventFilter: === BOX SELECT FINISH === emitting boxSelectFinished
+UI PASS json orbit=0 angle=1.5708 all four drag directions, exact six IDs and floor filter
+[ INFO] [1791785360.176187326]: RvizEmbedWidget: Set view type to: rviz/TopDownOrtho
+[ INFO] [1791785360.924592057]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785360.924648647]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785360.989894496]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=1 curveDrag=0
+[ INFO] [1791785360.989912867]: RvizEmbedWidget::eventFilter: === BOX SELECT FINISH === emitting boxSelectFinished
+[ INFO] [1791785361.471238775]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785361.471299979]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785361.540566784]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=1 curveDrag=0
+[ INFO] [1791785361.540588918]: RvizEmbedWidget::eventFilter: === BOX SELECT FINISH === emitting boxSelectFinished
+[ INFO] [1791785362.027435046]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785362.027494727]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785362.100037703]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=1 curveDrag=0
+[ INFO] [1791785362.100087862]: RvizEmbedWidget::eventFilter: === BOX SELECT FINISH === emitting boxSelectFinished
+[ INFO] [1791785362.575417254]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785362.575476216]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785362.644563882]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=1 curveDrag=0
+[ INFO] [1791785362.644585332]: RvizEmbedWidget::eventFilter: === BOX SELECT FINISH === emitting boxSelectFinished
+UI PASS json orbit=0 angle=-0.785398 all four drag directions, exact six IDs and floor filter
+[ INFO] [1791785363.090298664]: RvizEmbedWidget: Set view type to: rviz/XYOrbit
+[ INFO] [1791785363.845358167]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785363.845413930]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785364.180947115]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=1 curveDrag=0
+[ INFO] [1791785364.180972854]: RvizEmbedWidget::eventFilter: === BOX SELECT FINISH === emitting boxSelectFinished
+[ INFO] [1791785364.652835908]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785364.652916804]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785364.723064902]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=1 curveDrag=0
+[ INFO] [1791785364.723084138]: RvizEmbedWidget::eventFilter: === BOX SELECT FINISH === emitting boxSelectFinished
+[ INFO] [1791785365.200081037]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785365.200139651]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785365.266712112]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=1 curveDrag=0
+[ INFO] [1791785365.266731884]: RvizEmbedWidget::eventFilter: === BOX SELECT FINISH === emitting boxSelectFinished
+[ INFO] [1791785365.739994861]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785365.740061448]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785365.816753553]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=1 curveDrag=0
+[ INFO] [1791785365.816778766]: RvizEmbedWidget::eventFilter: === BOX SELECT FINISH === emitting boxSelectFinished
+UI PASS json orbit=1 angle=0.4 all four drag directions, exact six IDs and floor filter
+[ INFO] [1791785366.525758133]: RvizEmbedWidget: Set view type to: rviz/XYOrbit
+[ INFO] [1791785367.274496497]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785367.274559028]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785367.345076966]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=1 curveDrag=0
+[ INFO] [1791785367.345097966]: RvizEmbedWidget::eventFilter: === BOX SELECT FINISH === emitting boxSelectFinished
+[ INFO] [1791785367.833759321]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785367.833836218]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785367.900095494]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=1 curveDrag=0
+[ INFO] [1791785367.900116090]: RvizEmbedWidget::eventFilter: === BOX SELECT FINISH === emitting boxSelectFinished
+[ INFO] [1791785368.373345794]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785368.373403845]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785368.449789876]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=1 curveDrag=0
+[ INFO] [1791785368.449810992]: RvizEmbedWidget::eventFilter: === BOX SELECT FINISH === emitting boxSelectFinished
+[ INFO] [179178536[ WARN] [1791785370.772512493]: RvizEmbedWidget::eventFilter: skip finish - left=1 editMode=1 boxDrag=0
+[ WARN] [1791785371.311150275]: RvizEmbedWidget::eventFilter: skip finish - left=1 editMode=1 boxDrag=0
+[ WARN] [1791785372.070131091]: RvizEmbedWidget::eventFilter: skip finish - left=1 editMode=1 boxDrag=0
+[ WARN] [1791785372.782918474]: RvizEmbedWidget::eventFilter: skip finish - left=1 editMode=1 boxDrag=0
+[ WARN] [1791785373.490865934]: RvizEmbedWidget::eventFilter: skip finish - left=1 editMode=1 boxDrag=0
+[ WARN] [1791785374.185972784]: RvizEmbedWidget::eventFilter: skip finish - left=1 editMode=1 boxDrag=0
+8.921980793]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785368.922067300]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785368.994323981]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=1 curveDrag=0
+[ INFO] [1791785368.994345070]: RvizEmbedWidget::eventFilter: === BOX SELECT FINISH === emitting boxSelectFinished
+UI PASS json orbit=1 angle=1.2 all four drag directions, exact six IDs and floor filter
+[ INFO] [1791785369.467532276]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785369.467591377]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785369.533387662]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=0 editMode=1 boxDrag=1 curveDrag=0
+[ INFO] [1791785369.533410029]: RvizEmbedWidget::eventFilter: === BOX SELECT FINISH === emitting boxSelectFinished
+[ INFO] [1791785370.005763582]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785370.005829934]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785370.070975687]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=0 editMode=1 boxDrag=1 curveDrag=0
+[ INFO] [1791785370.070998477]: RvizEmbedWidget::eventFilter: === BOX SELECT FINISH === emitting boxSelectFinished
+[ INFO] [1791785370.550567140]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785370.550628679]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785370.772486944]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=0 curveDrag=0
+[ INFO] [1791785371.243468006]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785371.243527109]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785371.311127352]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=0 curveDrag=0
+[ INFO] [1791785371.782781816]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785371.782841674]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785372.070107007]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=0 curveDrag=0
+[ INFO] [1791785372.540524236]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785372.540579573]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785372.782897000]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=0 curveDrag=0
+[ INFO] [1791785373.426099912]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785373.426158245]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785373.490829976]: RvizEmbedWidget: Set view type to: rviz/TopDownOrtho
+[ INFO] [1791785373.490859274]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=0 curveDrag=0
+[ INFO] [1791785373.967237156]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785373.967298409]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785374.030322513]: PointCloudManager: Current floor filter set to 2
+[ INFO] [1791785374.030395929]: RvizEmbedWidget: curve_control_mode_active_ = 0
+[ INFO] [1791785374.185945610]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=0 curveDrag=0
+[ INFO] [1791785374.624716789]: PointCloudManager: Current floor filter set to 1
+[ INFO] [1791785374.624770510]: RvizEmbedWidget: curve_control_mode_active_ = 0
+[ INFO] [1791785374.780019358]: RvizEmbedWidget: Set view type to: rviz/TopDownOrtho
+[ INFO] [1791785375.525775802]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785375.525850851]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785375.765668541]: RvizEmbedWidget::eventFilter:[ WARN] [1791785377.467985037]: RvizEmbedWidget::eventFilter: skip finish - left=1 editMode=1 boxDrag=0
+[ WARN] [1791785377.712583427]: RvizEmbedWidget::eventFilter: skip finish - left=1 editMode=1 boxDrag=0
+[ WARN] [1791785377.958103578]: RvizEmbedWidget::eventFilter: skip finish - left=1 editMode=0 boxDrag=0
+[UPDATE] Entry 0 : "移动 JSON 节点"
+[UPDATE] Entries count: 1
+[UPDATE] HTML length: 350
+[UPDATE] Entry 0 : "移动 JSON 节点"
+[UPDATE] Entry 1 : "撤销：移动 JSON 节点"
+[UPDATE] Entries count: 2
+[UPDATE] HTML length: 571
+[UPDATE] Entry 0 : "移动 JSON 节点"
+[UPDATE] Entry 1 : "撤销：移动 JSON 节点"
+[UPDATE] Entry 2 : "重做：移动 JSON 节点"
+[UPDATE] Entries count: 3
+[UPDATE] HTML length: 792
+[UPDATE] Entry 0 : "移动 JSON 节点"
+[UPDATE] Entry 1 : "撤销：移动 JSON 节点"
+[UPDATE] Entry 2 : "重做：移动 JSON 节点"
+[UPDATE] Entry 3 : "撤销：移动 JSON 节点"
+[UPDATE] Entries count: 4
+[UPDATE] HTML length: 1013
+[ WARN] [1791785380.576972879]: RvizEmbedWidget::eventFilter: skip finish - left=0 editMode=1 boxDrag=0
+[ WARN] [1791785380.894632842]: RvizEmbedWidget::eventFilter: skip finish - left=1 editMode=1 boxDrag=0
+ MouseRelease left=1 ctrl=1 editMode=1 boxDrag=1 curveDrag=0
+[ INFO] [1791785375.765717668]: RvizEmbedWidget::eventFilter: === BOX SELECT FINISH === emitting boxSelectFinished
+[ INFO] [1791785376.236338803]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785376.236400526]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785376.267221135]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=1 curveDrag=0
+[ INFO] [1791785376.267243547]: RvizEmbedWidget::eventFilter: === BOX SELECT FINISH === emitting boxSelectFinished
+[ INFO] [1791785376.889823204]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785376.889871673]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785376.966770233]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=1 curveDrag=0
+[ INFO] [1791785376.966790474]: RvizEmbedWidget::eventFilter: === BOX SELECT FINISH === emitting boxSelectFinished
+[ INFO] [1791785377.406455274]: RvizEmbedWidget: curve_control_mode_active_ = 1
+[ INFO] [1791785377.437272867]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785377.437297542]: RvizEmbedWidget::eventFilter: Curve control drag confirmed, skipping box selection
+[ INFO] [1791785377.467946206]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=0 curveDrag=1
+[ INFO] [1791785377.467974062]: RvizEmbedWidget::eventFilter: Clearing curve control drag flag on left button release
+[ INFO] [1791785377.651627755]: RvizEmbedWidget: curve_control_mode_active_ = 0
+[ INFO] [1791785377.712561395]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=0 curveDrag=0
+[ INFO] [1791785377.958083020]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=0 boxDrag=0 curveDrag=0
+[ INFO] [1791785378.142118484]: RvizEmbedWidget: Set view type to: rviz/TopDownOrtho
+[ INFO] [1791785378.889288336]: RvizEmbedWidget::eventFilter: Ctrl+Left intercepted, emitting curveControlPointClicked
+[ INFO] [1791785378.889354767]: RvizEmbedWidget::eventFilter: Box selection started
+[ INFO] [1791785378.952670269]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=1 editMode=1 boxDrag=1 curveDrag=0
+[ INFO] [1791785378.952691396]: RvizEmbedWidget::eventFilter: === BOX SELECT FINISH === emitting boxSelectFinished
+[ INFO] [1791785379.666445155]: RvizEmbedWidget::eventFilter: Ctrl pressed
+[ INFO] [1791785379.667125369]: RvizEmbedWidget::eventFilter: Ctrl released
+[ INFO] [1791785379.924875901]: RvizEmbedWidget::eventFilter: Ctrl pressed
+[ INFO] [1791785379.925598679]: RvizEmbedWidget::eventFilter: Ctrl released
+[ INFO] [1791785380.183698950]: RvizEmbedWidget::eventFilter: Ctrl pressed
+[ INFO] [1791785380.184454930]: RvizEmbedWidget::eventFilter: Ctrl released
+[ INFO] [1791785380.576940187]: RvizEmbedWidget::eventFilter: MouseRelease left=0 ctrl=0 editMode=1 boxDrag=0 curveDrag=0
+[ INFO] [1791785380.894608960]: RvizEmbedWidget::eventFilter: MouseRelease left=1 ctrl=0 editMode=1 boxDrag=0 curveDrag=0
+UI PASS json selected-node move, undo, redo, right-click menu, normal left-click clearing
+UI PASS json release endpoint, released Ctrl, Escape, focus loss, page switch, resize, zoom, wheel guard, zero/empty selection, curve priority, measure and display modes
+[       OK ] BoxSelectionUI.FullTxtAndJsonScreenSelectionWorkflows (31867 ms)
+[----------] 1 test from BoxSelectionUI (31867 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (31867 ms total)
+[  PASSED  ] 1 test.

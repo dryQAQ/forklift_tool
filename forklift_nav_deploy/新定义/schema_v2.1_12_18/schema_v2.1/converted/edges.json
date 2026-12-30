@@ -1,0 +1,8573 @@
+{
+  "edges": [
+    {
+      "id": 0,
+      "from": "N000",
+      "to": "N002",
+      "name": "边0_2",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 1,
+      "from": "N000",
+      "to": "N001",
+      "name": "边0_1",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 2,
+      "from": "N001",
+      "to": "N000",
+      "name": "边1_0",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 3,
+      "from": "N002",
+      "to": "N000",
+      "name": "边2_0",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 4,
+      "from": "N002",
+      "to": "N099",
+      "name": "边2_99",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 5,
+      "from": "N003",
+      "to": "N101",
+      "name": "边3_101",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 6,
+      "from": "N004",
+      "to": "N005",
+      "name": "边4_5",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 7,
+      "from": "N004",
+      "to": "N097",
+      "name": "边4_97",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 8,
+      "from": "N005",
+      "to": "N006",
+      "name": "边5_6",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 9,
+      "from": "N005",
+      "to": "N004",
+      "name": "边5_4",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 10,
+      "from": "N006",
+      "to": "N007",
+      "name": "边6_7",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 11,
+      "from": "N006",
+      "to": "N005",
+      "name": "边6_5",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 12,
+      "from": "N007",
+      "to": "N008",
+      "name": "边7_8",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 13,
+      "from": "N007",
+      "to": "N006",
+      "name": "边7_6",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 14,
+      "from": "N008",
+      "to": "N009",
+      "name": "边8_9",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 15,
+      "from": "N008",
+      "to": "N007",
+      "name": "边8_7",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 16,
+      "from": "N009",
+      "to": "N010",
+      "name": "边9_10",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 17,
+      "from": "N009",
+      "to": "N008",
+      "name": "边9_8",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 18,
+      "from": "N010",
+      "to": "N011",
+      "name": "边10_11",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 19,
+      "from": "N010",
+      "to": "N009",
+      "name": "边10_9",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 20,
+      "from": "N011",
+      "to": "N012",
+      "name": "边11_12",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 21,
+      "from": "N011",
+      "to": "N010",
+      "name": "边11_10",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 22,
+      "from": "N012",
+      "to": "N013",
+      "name": "边12_13",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 23,
+      "from": "N012",
+      "to": "N011",
+      "name": "边12_11",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 24,
+      "from": "N013",
+      "to": "N014",
+      "name": "边13_14",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 25,
+      "from": "N013",
+      "to": "N012",
+      "name": "边13_12",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 26,
+      "from": "N014",
+      "to": "N015",
+      "name": "边14_15",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 27,
+      "from": "N014",
+      "to": "N013",
+      "name": "边14_13",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 28,
+      "from": "N015",
+      "to": "N016",
+      "name": "边15_16",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 29,
+      "from": "N015",
+      "to": "N014",
+      "name": "边15_14",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 30,
+      "from": "N016",
+      "to": "N017",
+      "name": "边16_17",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 31,
+      "from": "N016",
+      "to": "N015",
+      "name": "边16_15",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 32,
+      "from": "N017",
+      "to": "N018",
+      "name": "边17_18",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 33,
+      "from": "N017",
+      "to": "N016",
+      "name": "边17_16",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 34,
+      "from": "N018",
+      "to": "N021",
+      "name": "边18_21",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 35,
+      "from": "N018",
+      "to": "N017",
+      "name": "边18_17",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 36,
+      "from": "N019",
+      "to": "N154",
+      "name": "边19_154",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 37,
+      "from": "N019",
+      "to": "N228",
+      "name": "边19_228",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 38,
+      "from": "N020",
+      "to": "N154",
+      "name": "边20_154",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 39,
+      "from": "N021",
+      "to": "N018",
+      "name": "边21_18",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 40,
+      "from": "N022",
+      "to": "N228",
+      "name": "边22_228",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 41,
+      "from": "N022",
+      "to": "N023",
+      "name": "边22_23",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 42,
+      "from": "N023",
+      "to": "N236",
+      "name": "边23_236",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 43,
+      "from": "N024",
+      "to": "N042",
+      "name": "边24_42",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 44,
+      "from": "N024",
+      "to": "N227",
+      "name": "边24_227",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 45,
+      "from": "N025",
+      "to": "N040",
+      "name": "边25_40",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 46,
+      "from": "N025",
+      "to": "N136",
+      "name": "边25_136",
+      "type": [
+        "turn_around"
+      ],
+      "maxSpeed": 3.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 47,
+      "from": "N025",
+      "to": "N235",
+      "name": "边25_235",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 48,
+      "from": "N026",
+      "to": "N027",
+      "name": "边26_27",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 49,
+      "from": "N026",
+      "to": "N144",
+      "name": "边26_144",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 50,
+      "from": "N027",
+      "to": "N026",
+      "name": "边27_26",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 51,
+      "from": "N027",
+      "to": "N137",
+      "name": "边27_137",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 52,
+      "from": "N028",
+      "to": "N029",
+      "name": "边28_29",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 53,
+      "from": "N028",
+      "to": "N141",
+      "name": "边28_141",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 54,
+      "from": "N029",
+      "to": "N028",
+      "name": "边29_28",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 5.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 55,
+      "from": "N029",
+      "to": "N030",
+      "name": "边29_30",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 56,
+      "from": "N030",
+      "to": "N029",
+      "name": "边30_29",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 57,
+      "from": "N030",
+      "to": "N031",
+      "name": "边30_31",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 58,
+      "from": "N031",
+      "to": "N030",
+      "name": "边31_30",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 59,
+      "from": "N031",
+      "to": "N032",
+      "name": "边31_32",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 60,
+      "from": "N032",
+      "to": "N031",
+      "name": "边32_31",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 61,
+      "from": "N032",
+      "to": "N033",
+      "name": "边32_33",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 62,
+      "from": "N033",
+      "to": "N032",
+      "name": "边33_32",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 63,
+      "from": "N033",
+      "to": "N251",
+      "name": "边33_251",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 64,
+      "from": "N034",
+      "to": "N035",
+      "name": "边34_35",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 5.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 65,
+      "from": "N034",
+      "to": "N210",
+      "name": "边34_210",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 1.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 66,
+      "from": "N035",
+      "to": "N034",
+      "name": "边35_34",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 3.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 67,
+      "from": "N035",
+      "to": "N038",
+      "name": "边35_38",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 68,
+      "from": "N036",
+      "to": "N037",
+      "name": "边36_37",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 69,
+      "from": "N036",
+      "to": "N104",
+      "name": "边36_104",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 3.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 70,
+      "from": "N037",
+      "to": "N036",
+      "name": "边37_36",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 71,
+      "from": "N037",
+      "to": "N038",
+      "name": "边37_38",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 72,
+      "from": "N038",
+      "to": "N035",
+      "name": "边38_35",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 73,
+      "from": "N038",
+      "to": "N037",
+      "name": "边38_37",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 74,
+      "from": "N039",
+      "to": "N213",
+      "name": "边39_213",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 75,
+      "from": "N039",
+      "to": "N214",
+      "name": "边39_214",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 3.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 76,
+      "from": "N040",
+      "to": "N133",
+      "name": "边40_133",
+      "type": [
+        "turn_around"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 77,
+      "from": "N040",
+      "to": "N213",
+      "name": "边40_213",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 78,
+      "from": "N040",
+      "to": "N025",
+      "name": "边40_25",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 79,
+      "from": "N040",
+      "to": "N211",
+      "name": "边40_211",
+      "type": [
+        "turn_around"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 80,
+      "from": "N042",
+      "to": "N024",
+      "name": "边42_24",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 81,
+      "from": "N042",
+      "to": "N235",
+      "name": "边42_235",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 82,
+      "from": "N043",
+      "to": "N052",
+      "name": "边43_52",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 83,
+      "from": "N043",
+      "to": "N086",
+      "name": "边43_86",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 84,
+      "from": "N044",
+      "to": "N045",
+      "name": "边44_45",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 85,
+      "from": "N045",
+      "to": "N044",
+      "name": "边45_44",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 86,
+      "from": "N045",
+      "to": "N089",
+      "name": "边45_89",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 87,
+      "from": "N046",
+      "to": "N047",
+      "name": "边46_47",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 88,
+      "from": "N047",
+      "to": "N051",
+      "name": "边47_51",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 89,
+      "from": "N047",
+      "to": "N046",
+      "name": "边47_46",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 90,
+      "from": "N048",
+      "to": "N049",
+      "name": "边48_49",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 91,
+      "from": "N049",
+      "to": "N051",
+      "name": "边49_51",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 92,
+      "from": "N049",
+      "to": "N048",
+      "name": "边49_48",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 93,
+      "from": "N049",
+      "to": "N087",
+      "name": "边49_87",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 1.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 94,
+      "from": "N050",
+      "to": "N051",
+      "name": "边50_51",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 95,
+      "from": "N051",
+      "to": "N047",
+      "name": "边51_47",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 96,
+      "from": "N051",
+      "to": "N049",
+      "name": "边51_49",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 97,
+      "from": "N051",
+      "to": "N050",
+      "name": "边51_50",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 98,
+      "from": "N052",
+      "to": "N043",
+      "name": "边52_43",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 99,
+      "from": "N052",
+      "to": "N253",
+      "name": "边52_253",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 100,
+      "from": "N053",
+      "to": "N123",
+      "name": "边53_123",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 101,
+      "from": "N053",
+      "to": "N253",
+      "name": "边53_253",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 102,
+      "from": "N054",
+      "to": "N055",
+      "name": "边54_55",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 103,
+      "from": "N054",
+      "to": "N127",
+      "name": "边54_127",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 104,
+      "from": "N055",
+      "to": "N056",
+      "name": "边55_56",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 105,
+      "from": "N055",
+      "to": "N054",
+      "name": "边55_54",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 106,
+      "from": "N056",
+      "to": "N057",
+      "name": "边56_57",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 107,
+      "from": "N056",
+      "to": "N055",
+      "name": "边56_55",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 108,
+      "from": "N057",
+      "to": "N083",
+      "name": "边57_83",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 109,
+      "from": "N057",
+      "to": "N056",
+      "name": "边57_56",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 110,
+      "from": "N058",
+      "to": "N083",
+      "name": "边58_83",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 111,
+      "from": "N058",
+      "to": "N116",
+      "name": "边58_116",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 112,
+      "from": "N059",
+      "to": "N118",
+      "name": "边59_118",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 113,
+      "from": "N059",
+      "to": "N252",
+      "name": "边59_252",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 114,
+      "from": "N060",
+      "to": "N061",
+      "name": "边60_61",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 115,
+      "from": "N060",
+      "to": "N252",
+      "name": "边60_252",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 116,
+      "from": "N061",
+      "to": "N060",
+      "name": "边61_60",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 117,
+      "from": "N061",
+      "to": "N110",
+      "name": "边61_110",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 118,
+      "from": "N062",
+      "to": "N063",
+      "name": "边62_63",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 119,
+      "from": "N062",
+      "to": "N108",
+      "name": "边62_108",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 120,
+      "from": "N063",
+      "to": "N062",
+      "name": "边63_62",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 121,
+      "from": "N063",
+      "to": "N254",
+      "name": "边63_254",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 122,
+      "from": "N064",
+      "to": "N065",
+      "name": "边64_65",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 123,
+      "from": "N064",
+      "to": "N254",
+      "name": "边64_254",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 124,
+      "from": "N065",
+      "to": "N064",
+      "name": "边65_64",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 125,
+      "from": "N065",
+      "to": "N113",
+      "name": "边65_113",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 3.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 126,
+      "from": "N066",
+      "to": "N113",
+      "name": "边66_113",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 127,
+      "from": "N066",
+      "to": "N114",
+      "name": "边66_114",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 128,
+      "from": "N067",
+      "to": "N081",
+      "name": "边67_81",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 129,
+      "from": "N067",
+      "to": "N106",
+      "name": "边67_106",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 130,
+      "from": "N068",
+      "to": "N070",
+      "name": "边68_70",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 131,
+      "from": "N068",
+      "to": "N196",
+      "name": "边68_196",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 132,
+      "from": "N069",
+      "to": "N070",
+      "name": "边69_70",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 133,
+      "from": "N070",
+      "to": "N072",
+      "name": "边70_72",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 134,
+      "from": "N070",
+      "to": "N069",
+      "name": "边70_69",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 135,
+      "from": "N070",
+      "to": "N068",
+      "name": "边70_68",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 136,
+      "from": "N071",
+      "to": "N072",
+      "name": "边71_72",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 137,
+      "from": "N072",
+      "to": "N071",
+      "name": "边72_71",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 138,
+      "from": "N072",
+      "to": "N070",
+      "name": "边72_70",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 139,
+      "from": "N072",
+      "to": "N091",
+      "name": "边72_91",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 140,
+      "from": "N073",
+      "to": "N074",
+      "name": "边73_74",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 141,
+      "from": "N074",
+      "to": "N075",
+      "name": "边74_75",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 142,
+      "from": "N074",
+      "to": "N073",
+      "name": "边74_73",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 143,
+      "from": "N074",
+      "to": "N091",
+      "name": "边74_91",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 144,
+      "from": "N075",
+      "to": "N076",
+      "name": "边75_76",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 145,
+      "from": "N075",
+      "to": "N074",
+      "name": "边75_74",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 146,
+      "from": "N075",
+      "to": "N184",
+      "name": "边75_184",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 147,
+      "from": "N076",
+      "to": "N075",
+      "name": "边76_75",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 148,
+      "from": "N076",
+      "to": "N093",
+      "name": "边76_93",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 149,
+      "from": "N076",
+      "to": "N185",
+      "name": "边76_185",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 150,
+      "from": "N077",
+      "to": "N078",
+      "name": "边77_78",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 151,
+      "from": "N078",
+      "to": "N077",
+      "name": "边78_77",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 152,
+      "from": "N078",
+      "to": "N093",
+      "name": "边78_93",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 153,
+      "from": "N078",
+      "to": "N096",
+      "name": "边78_96",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 154,
+      "from": "N079",
+      "to": "N080",
+      "name": "边79_80",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 155,
+      "from": "N080",
+      "to": "N079",
+      "name": "边80_79",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 156,
+      "from": "N080",
+      "to": "N096",
+      "name": "边80_96",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 157,
+      "from": "N080",
+      "to": "N205",
+      "name": "边80_205",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 3.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 158,
+      "from": "N081",
+      "to": "N067",
+      "name": "边81_67",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 159,
+      "from": "N081",
+      "to": "N082",
+      "name": "边81_82",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 160,
+      "from": "N082",
+      "to": "N081",
+      "name": "边82_81",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 161,
+      "from": "N082",
+      "to": "N188",
+      "name": "边82_188",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 162,
+      "from": "N083",
+      "to": "N058",
+      "name": "边83_58",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 163,
+      "from": "N083",
+      "to": "N057",
+      "name": "边83_57",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 164,
+      "from": "N084",
+      "to": "N085",
+      "name": "边84_85",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 165,
+      "from": "N084",
+      "to": "N214",
+      "name": "边84_214",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 166,
+      "from": "N085",
+      "to": "N084",
+      "name": "边85_84",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 167,
+      "from": "N085",
+      "to": "N132",
+      "name": "边85_132",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 168,
+      "from": "N086",
+      "to": "N087",
+      "name": "边86_87",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 169,
+      "from": "N087",
+      "to": "N049",
+      "name": "边87_49",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 170,
+      "from": "N087",
+      "to": "N088",
+      "name": "边87_88",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 171,
+      "from": "N087",
+      "to": "N089",
+      "name": "边87_89",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 172,
+      "from": "N088",
+      "to": "N052",
+      "name": "边88_52",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 173,
+      "from": "N089",
+      "to": "N087",
+      "name": "边89_87",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 1.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 174,
+      "from": "N089",
+      "to": "N045",
+      "name": "边89_45",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 175,
+      "from": "N090",
+      "to": "N091",
+      "name": "边90_91",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 176,
+      "from": "N091",
+      "to": "N090",
+      "name": "边91_90",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 177,
+      "from": "N091",
+      "to": "N072",
+      "name": "边91_72",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 178,
+      "from": "N091",
+      "to": "N074",
+      "name": "边91_74",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 179,
+      "from": "N092",
+      "to": "N093",
+      "name": "边92_93",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 180,
+      "from": "N093",
+      "to": "N076",
+      "name": "边93_76",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 181,
+      "from": "N093",
+      "to": "N092",
+      "name": "边93_92",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 182,
+      "from": "N093",
+      "to": "N078",
+      "name": "边93_78",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 183,
+      "from": "N094",
+      "to": "N142",
+      "name": "边94_142",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 184,
+      "from": "N095",
+      "to": "N096",
+      "name": "边95_96",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 185,
+      "from": "N096",
+      "to": "N078",
+      "name": "边96_78",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 186,
+      "from": "N096",
+      "to": "N080",
+      "name": "边96_80",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 187,
+      "from": "N096",
+      "to": "N095",
+      "name": "边96_95",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 188,
+      "from": "N097",
+      "to": "N003",
+      "name": "边97_3",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 189,
+      "from": "N098",
+      "to": "N100",
+      "name": "边98_100",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 190,
+      "from": "N099",
+      "to": "N100",
+      "name": "边99_100",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 191,
+      "from": "N099",
+      "to": "N002",
+      "name": "边99_2",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 192,
+      "from": "N100",
+      "to": "N098",
+      "name": "边100_98",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 193,
+      "from": "N100",
+      "to": "N099",
+      "name": "边100_99",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 194,
+      "from": "N100",
+      "to": "N103",
+      "name": "边100_103",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 195,
+      "from": "N101",
+      "to": "N004",
+      "name": "边101_4",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 196,
+      "from": "N102",
+      "to": "N103",
+      "name": "边102_103",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 197,
+      "from": "N103",
+      "to": "N100",
+      "name": "边103_100",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 198,
+      "from": "N103",
+      "to": "N102",
+      "name": "边103_102",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 199,
+      "from": "N104",
+      "to": "N036",
+      "name": "边104_36",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 15.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 200,
+      "from": "N104",
+      "to": "N143",
+      "name": "边104_143",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 201,
+      "from": "N105",
+      "to": "N208",
+      "name": "边105_208",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 202,
+      "from": "N105",
+      "to": "N251",
+      "name": "边105_251",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 203,
+      "from": "N106",
+      "to": "N111",
+      "name": "边106_111",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 204,
+      "from": "N107",
+      "to": "N066",
+      "name": "边107_66",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 5.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 205,
+      "from": "N108",
+      "to": "N109",
+      "name": "边108_109",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 206,
+      "from": "N108",
+      "to": "N062",
+      "name": "边108_62",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 207,
+      "from": "N109",
+      "to": "N110",
+      "name": "边109_110",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 208,
+      "from": "N109",
+      "to": "N108",
+      "name": "边109_108",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 209,
+      "from": "N110",
+      "to": "N061",
+      "name": "边110_61",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 210,
+      "from": "N110",
+      "to": "N109",
+      "name": "边110_109",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 211,
+      "from": "N111",
+      "to": "N112",
+      "name": "边111_112",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 212,
+      "from": "N112",
+      "to": "N107",
+      "name": "边112_107",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 213,
+      "from": "N113",
+      "to": "N065",
+      "name": "边113_65",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 3.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 214,
+      "from": "N113",
+      "to": "N066",
+      "name": "边113_66",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 215,
+      "from": "N114",
+      "to": "N115",
+      "name": "边114_115",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 216,
+      "from": "N115",
+      "to": "N067",
+      "name": "边115_67",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 217,
+      "from": "N116",
+      "to": "N058",
+      "name": "边116_58",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 218,
+      "from": "N116",
+      "to": "N122",
+      "name": "边116_122",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 219,
+      "from": "N117",
+      "to": "N205",
+      "name": "边117_205",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 220,
+      "from": "N118",
+      "to": "N119",
+      "name": "边118_119",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 221,
+      "from": "N118",
+      "to": "N059",
+      "name": "边118_59",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 222,
+      "from": "N119",
+      "to": "N120",
+      "name": "边119_120",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 223,
+      "from": "N119",
+      "to": "N118",
+      "name": "边119_118",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 224,
+      "from": "N120",
+      "to": "N121",
+      "name": "边120_121",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 225,
+      "from": "N120",
+      "to": "N119",
+      "name": "边120_119",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 226,
+      "from": "N121",
+      "to": "N122",
+      "name": "边121_122",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 227,
+      "from": "N121",
+      "to": "N120",
+      "name": "边121_120",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 228,
+      "from": "N122",
+      "to": "N116",
+      "name": "边122_116",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 229,
+      "from": "N122",
+      "to": "N121",
+      "name": "边122_121",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 230,
+      "from": "N123",
+      "to": "N053",
+      "name": "边123_53",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 231,
+      "from": "N123",
+      "to": "N124",
+      "name": "边123_124",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 232,
+      "from": "N124",
+      "to": "N125",
+      "name": "边124_125",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 233,
+      "from": "N125",
+      "to": "N126",
+      "name": "边125_126",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 234,
+      "from": "N126",
+      "to": "N127",
+      "name": "边126_127",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 235,
+      "from": "N127",
+      "to": "N054",
+      "name": "边127_54",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 236,
+      "from": "N127",
+      "to": "N128",
+      "name": "边127_128",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 237,
+      "from": "N128",
+      "to": "N123",
+      "name": "边128_123",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 238,
+      "from": "N129",
+      "to": "N130",
+      "name": "边129_130",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 239,
+      "from": "N129",
+      "to": "N205",
+      "name": "边129_205",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 240,
+      "from": "N130",
+      "to": "N131",
+      "name": "边130_131",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 5.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 241,
+      "from": "N130",
+      "to": "N129",
+      "name": "边130_129",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 242,
+      "from": "N131",
+      "to": "N132",
+      "name": "边131_132",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 3.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 243,
+      "from": "N131",
+      "to": "N130",
+      "name": "边131_130",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 244,
+      "from": "N132",
+      "to": "N085",
+      "name": "边132_85",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 245,
+      "from": "N132",
+      "to": "N131",
+      "name": "边132_131",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 246,
+      "from": "N133",
+      "to": "N134",
+      "name": "边133_134",
+      "type": [
+        "turn_around"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 247,
+      "from": "N133",
+      "to": "N040",
+      "name": "边133_40",
+      "type": [
+        "turn_around"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 248,
+      "from": "N134",
+      "to": "N135",
+      "name": "边134_135",
+      "type": [
+        "turn_around"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 249,
+      "from": "N134",
+      "to": "N133",
+      "name": "边134_133",
+      "type": [
+        "turn_around"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 250,
+      "from": "N135",
+      "to": "N136",
+      "name": "边135_136",
+      "type": [
+        "turn_around"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 251,
+      "from": "N135",
+      "to": "N134",
+      "name": "边135_134",
+      "type": [
+        "turn_around"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 252,
+      "from": "N136",
+      "to": "N151",
+      "name": "边136_151",
+      "type": [
+        "turn_around"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 253,
+      "from": "N136",
+      "to": "N135",
+      "name": "边136_135",
+      "type": [
+        "turn_around"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 254,
+      "from": "N136",
+      "to": "N025",
+      "name": "边136_25",
+      "type": [
+        "turn_around"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 255,
+      "from": "N137",
+      "to": "N138",
+      "name": "边137_138",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 256,
+      "from": "N137",
+      "to": "N027",
+      "name": "边137_27",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 257,
+      "from": "N138",
+      "to": "N139",
+      "name": "边138_139",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 258,
+      "from": "N138",
+      "to": "N137",
+      "name": "边138_137",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 259,
+      "from": "N139",
+      "to": "N140",
+      "name": "边139_140",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 260,
+      "from": "N139",
+      "to": "N138",
+      "name": "边139_138",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 261,
+      "from": "N140",
+      "to": "N141",
+      "name": "边140_141",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 262,
+      "from": "N140",
+      "to": "N139",
+      "name": "边140_139",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 263,
+      "from": "N141",
+      "to": "N028",
+      "name": "边141_28",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 264,
+      "from": "N141",
+      "to": "N140",
+      "name": "边141_140",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 265,
+      "from": "N142",
+      "to": "N207",
+      "name": "边142_207",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 266,
+      "from": "N143",
+      "to": "N104",
+      "name": "边143_104",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 267,
+      "from": "N144",
+      "to": "N026",
+      "name": "边144_26",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 268,
+      "from": "N144",
+      "to": "N145",
+      "name": "边144_145",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 269,
+      "from": "N145",
+      "to": "N144",
+      "name": "边145_144",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 270,
+      "from": "N145",
+      "to": "N146",
+      "name": "边145_146",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 271,
+      "from": "N146",
+      "to": "N145",
+      "name": "边146_145",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 272,
+      "from": "N146",
+      "to": "N147",
+      "name": "边146_147",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 273,
+      "from": "N147",
+      "to": "N146",
+      "name": "边147_146",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 274,
+      "from": "N147",
+      "to": "N148",
+      "name": "边147_148",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 275,
+      "from": "N148",
+      "to": "N147",
+      "name": "边148_147",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 276,
+      "from": "N148",
+      "to": "N149",
+      "name": "边148_149",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 277,
+      "from": "N149",
+      "to": "N148",
+      "name": "边149_148",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 278,
+      "from": "N149",
+      "to": "N150",
+      "name": "边149_150",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 279,
+      "from": "N150",
+      "to": "N149",
+      "name": "边150_149",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 280,
+      "from": "N150",
+      "to": "N151",
+      "name": "边150_151",
+      "type": [
+        "turn_around"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 281,
+      "from": "N151",
+      "to": "N150",
+      "name": "边151_150",
+      "type": [
+        "turn_around"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 282,
+      "from": "N151",
+      "to": "N136",
+      "name": "边151_136",
+      "type": [
+        "turn_around"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 283,
+      "from": "N152",
+      "to": "N153",
+      "name": "边152_153",
+      "type": [
+        "turn_around"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 284,
+      "from": "N153",
+      "to": "N152",
+      "name": "边153_152",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 285,
+      "from": "N153",
+      "to": "N159",
+      "name": "边153_159",
+      "type": [
+        "turn_around"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 286,
+      "from": "N154",
+      "to": "N155",
+      "name": "边154_155",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 287,
+      "from": "N154",
+      "to": "N020",
+      "name": "边154_20",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 288,
+      "from": "N154",
+      "to": "N019",
+      "name": "边154_19",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 289,
+      "from": "N155",
+      "to": "N156",
+      "name": "边155_156",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 290,
+      "from": "N155",
+      "to": "N154",
+      "name": "边155_154",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 291,
+      "from": "N156",
+      "to": "N157",
+      "name": "边156_157",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 292,
+      "from": "N156",
+      "to": "N155",
+      "name": "边156_155",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 293,
+      "from": "N157",
+      "to": "N158",
+      "name": "边157_158",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 294,
+      "from": "N157",
+      "to": "N156",
+      "name": "边157_156",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 295,
+      "from": "N157",
+      "to": "N160",
+      "name": "边157_160",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 2.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 296,
+      "from": "N158",
+      "to": "N159",
+      "name": "边158_159",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 297,
+      "from": "N158",
+      "to": "N157",
+      "name": "边158_157",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 298,
+      "from": "N159",
+      "to": "N153",
+      "name": "边159_153",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 299,
+      "from": "N159",
+      "to": "N158",
+      "name": "边159_158",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 300,
+      "from": "N160",
+      "to": "N161",
+      "name": "边160_161",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 3.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 301,
+      "from": "N160",
+      "to": "N157",
+      "name": "边160_157",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 302,
+      "from": "N161",
+      "to": "N162",
+      "name": "边161_162",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 2.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 303,
+      "from": "N161",
+      "to": "N160",
+      "name": "边161_160",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 5.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 304,
+      "from": "N162",
+      "to": "N163",
+      "name": "边162_163",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 3.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 305,
+      "from": "N162",
+      "to": "N161",
+      "name": "边162_161",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 306,
+      "from": "N163",
+      "to": "N164",
+      "name": "边163_164",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 3.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 307,
+      "from": "N163",
+      "to": "N162",
+      "name": "边163_162",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 308,
+      "from": "N164",
+      "to": "N165",
+      "name": "边164_165",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 3.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 309,
+      "from": "N164",
+      "to": "N163",
+      "name": "边164_163",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 310,
+      "from": "N165",
+      "to": "N166",
+      "name": "边165_166",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 311,
+      "from": "N165",
+      "to": "N164",
+      "name": "边165_164",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 312,
+      "from": "N166",
+      "to": "N167",
+      "name": "边166_167",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 313,
+      "from": "N166",
+      "to": "N165",
+      "name": "边166_165",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 314,
+      "from": "N167",
+      "to": "N168",
+      "name": "边167_168",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 315,
+      "from": "N167",
+      "to": "N166",
+      "name": "边167_166",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 316,
+      "from": "N168",
+      "to": "N169",
+      "name": "边168_169",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 317,
+      "from": "N168",
+      "to": "N167",
+      "name": "边168_167",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 318,
+      "from": "N169",
+      "to": "N170",
+      "name": "边169_170",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 319,
+      "from": "N169",
+      "to": "N168",
+      "name": "边169_168",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 320,
+      "from": "N170",
+      "to": "N171",
+      "name": "边170_171",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 321,
+      "from": "N170",
+      "to": "N169",
+      "name": "边170_169",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 322,
+      "from": "N171",
+      "to": "N172",
+      "name": "边171_172",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 323,
+      "from": "N171",
+      "to": "N170",
+      "name": "边171_170",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 324,
+      "from": "N172",
+      "to": "N173",
+      "name": "边172_173",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 325,
+      "from": "N172",
+      "to": "N171",
+      "name": "边172_171",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 1.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 326,
+      "from": "N173",
+      "to": "N174",
+      "name": "边173_174",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 327,
+      "from": "N173",
+      "to": "N172",
+      "name": "边173_172",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 328,
+      "from": "N174",
+      "to": "N175",
+      "name": "边174_175",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 329,
+      "from": "N174",
+      "to": "N173",
+      "name": "边174_173",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 330,
+      "from": "N175",
+      "to": "N176",
+      "name": "边175_176",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 331,
+      "from": "N175",
+      "to": "N174",
+      "name": "边175_174",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 332,
+      "from": "N176",
+      "to": "N177",
+      "name": "边176_177",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 333,
+      "from": "N176",
+      "to": "N175",
+      "name": "边176_175",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 334,
+      "from": "N177",
+      "to": "N178",
+      "name": "边177_178",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 335,
+      "from": "N177",
+      "to": "N176",
+      "name": "边177_176",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 336,
+      "from": "N178",
+      "to": "N179",
+      "name": "边178_179",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 337,
+      "from": "N178",
+      "to": "N177",
+      "name": "边178_177",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 338,
+      "from": "N179",
+      "to": "N180",
+      "name": "边179_180",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 339,
+      "from": "N179",
+      "to": "N178",
+      "name": "边179_178",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 340,
+      "from": "N180",
+      "to": "N181",
+      "name": "边180_181",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 341,
+      "from": "N180",
+      "to": "N179",
+      "name": "边180_179",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 342,
+      "from": "N181",
+      "to": "N182",
+      "name": "边181_182",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 343,
+      "from": "N181",
+      "to": "N180",
+      "name": "边181_180",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 344,
+      "from": "N182",
+      "to": "N181",
+      "name": "边182_181",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 345,
+      "from": "N182",
+      "to": "N215",
+      "name": "边182_215",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 346,
+      "from": "N183",
+      "to": "N197",
+      "name": "边183_197",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 347,
+      "from": "N183",
+      "to": "N222",
+      "name": "边183_222",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 348,
+      "from": "N184",
+      "to": "N075",
+      "name": "边184_75",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 349,
+      "from": "N185",
+      "to": "N076",
+      "name": "边185_76",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 350,
+      "from": "N186",
+      "to": "N187",
+      "name": "边186_187",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 351,
+      "from": "N186",
+      "to": "N204",
+      "name": "边186_204",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 352,
+      "from": "N187",
+      "to": "N186",
+      "name": "边187_186",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 353,
+      "from": "N188",
+      "to": "N189",
+      "name": "边188_189",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 354,
+      "from": "N188",
+      "to": "N082",
+      "name": "边188_82",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 355,
+      "from": "N189",
+      "to": "N190",
+      "name": "边189_190",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 356,
+      "from": "N189",
+      "to": "N188",
+      "name": "边189_188",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 357,
+      "from": "N190",
+      "to": "N191",
+      "name": "边190_191",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 358,
+      "from": "N190",
+      "to": "N189",
+      "name": "边190_189",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 359,
+      "from": "N191",
+      "to": "N192",
+      "name": "边191_192",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 360,
+      "from": "N191",
+      "to": "N190",
+      "name": "边191_190",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 361,
+      "from": "N192",
+      "to": "N193",
+      "name": "边192_193",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 362,
+      "from": "N192",
+      "to": "N191",
+      "name": "边192_191",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 363,
+      "from": "N193",
+      "to": "N192",
+      "name": "边193_192",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 364,
+      "from": "N193",
+      "to": "N194",
+      "name": "边193_194",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 365,
+      "from": "N194",
+      "to": "N195",
+      "name": "边194_195",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 366,
+      "from": "N194",
+      "to": "N193",
+      "name": "边194_193",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 367,
+      "from": "N195",
+      "to": "N196",
+      "name": "边195_196",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 368,
+      "from": "N195",
+      "to": "N194",
+      "name": "边195_194",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 369,
+      "from": "N196",
+      "to": "N195",
+      "name": "边196_195",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 370,
+      "from": "N196",
+      "to": "N068",
+      "name": "边196_68",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 371,
+      "from": "N197",
+      "to": "N198",
+      "name": "边197_198",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 372,
+      "from": "N197",
+      "to": "N183",
+      "name": "边197_183",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 373,
+      "from": "N198",
+      "to": "N199",
+      "name": "边198_199",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 374,
+      "from": "N198",
+      "to": "N197",
+      "name": "边198_197",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 375,
+      "from": "N199",
+      "to": "N200",
+      "name": "边199_200",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 376,
+      "from": "N199",
+      "to": "N198",
+      "name": "边199_198",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 377,
+      "from": "N200",
+      "to": "N201",
+      "name": "边200_201",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 378,
+      "from": "N200",
+      "to": "N199",
+      "name": "边200_199",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 379,
+      "from": "N201",
+      "to": "N202",
+      "name": "边201_202",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 380,
+      "from": "N201",
+      "to": "N200",
+      "name": "边201_200",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 381,
+      "from": "N202",
+      "to": "N201",
+      "name": "边202_201",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 382,
+      "from": "N202",
+      "to": "N203",
+      "name": "边202_203",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 383,
+      "from": "N203",
+      "to": "N204",
+      "name": "边203_204",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 384,
+      "from": "N203",
+      "to": "N202",
+      "name": "边203_202",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 385,
+      "from": "N204",
+      "to": "N186",
+      "name": "边204_186",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 386,
+      "from": "N204",
+      "to": "N203",
+      "name": "边204_203",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 387,
+      "from": "N205",
+      "to": "N080",
+      "name": "边205_80",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 388,
+      "from": "N205",
+      "to": "N117",
+      "name": "边205_117",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 389,
+      "from": "N205",
+      "to": "N129",
+      "name": "边205_129",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 390,
+      "from": "N207",
+      "to": "N105",
+      "name": "边207_105",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 391,
+      "from": "N208",
+      "to": "N094",
+      "name": "边208_94",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 392,
+      "from": "N208",
+      "to": "N210",
+      "name": "边208_210",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 393,
+      "from": "N209",
+      "to": "N210",
+      "name": "边209_210",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 394,
+      "from": "N210",
+      "to": "N209",
+      "name": "边210_209",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 395,
+      "from": "N210",
+      "to": "N034",
+      "name": "边210_34",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 396,
+      "from": "N210",
+      "to": "N208",
+      "name": "边210_208",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 397,
+      "from": "N211",
+      "to": "N212",
+      "name": "边211_212",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 398,
+      "from": "N212",
+      "to": "N247",
+      "name": "边212_247",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 399,
+      "from": "N213",
+      "to": "N040",
+      "name": "边213_40",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 400,
+      "from": "N213",
+      "to": "N039",
+      "name": "边213_39",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 401,
+      "from": "N214",
+      "to": "N084",
+      "name": "边214_84",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 402,
+      "from": "N214",
+      "to": "N039",
+      "name": "边214_39",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 403,
+      "from": "N215",
+      "to": "N216",
+      "name": "边215_216",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 404,
+      "from": "N216",
+      "to": "N217",
+      "name": "边216_217",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 405,
+      "from": "N217",
+      "to": "N218",
+      "name": "边217_218",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 406,
+      "from": "N218",
+      "to": "N219",
+      "name": "边218_219",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 407,
+      "from": "N219",
+      "to": "N220",
+      "name": "边219_220",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 408,
+      "from": "N220",
+      "to": "N221",
+      "name": "边220_221",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 409,
+      "from": "N221",
+      "to": "N183",
+      "name": "边221_183",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 410,
+      "from": "N222",
+      "to": "N223",
+      "name": "边222_223",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 411,
+      "from": "N223",
+      "to": "N224",
+      "name": "边223_224",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 412,
+      "from": "N224",
+      "to": "N225",
+      "name": "边224_225",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 413,
+      "from": "N225",
+      "to": "N226",
+      "name": "边225_226",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 414,
+      "from": "N226",
+      "to": "N182",
+      "name": "边226_182",
+      "type": [
+        "turn_right"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 415,
+      "from": "N227",
+      "to": "N024",
+      "name": "边227_24",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 416,
+      "from": "N227",
+      "to": "N236",
+      "name": "边227_236",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 417,
+      "from": "N228",
+      "to": "N019",
+      "name": "边228_19",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 418,
+      "from": "N228",
+      "to": "N022",
+      "name": "边228_22",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 5.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 419,
+      "from": "N229",
+      "to": "N230",
+      "name": "边229_230",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 420,
+      "from": "N230",
+      "to": "N231",
+      "name": "边230_231",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 421,
+      "from": "N231",
+      "to": "N232",
+      "name": "边231_232",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 422,
+      "from": "N232",
+      "to": "N233",
+      "name": "边232_233",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 423,
+      "from": "N233",
+      "to": "N234",
+      "name": "边233_234",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 424,
+      "from": "N234",
+      "to": "N235",
+      "name": "边234_235",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 425,
+      "from": "N235",
+      "to": "N042",
+      "name": "边235_42",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 426,
+      "from": "N235",
+      "to": "N025",
+      "name": "边235_25",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 427,
+      "from": "N236",
+      "to": "N227",
+      "name": "边236_227",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 428,
+      "from": "N236",
+      "to": "N237",
+      "name": "边236_237",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 3.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 429,
+      "from": "N237",
+      "to": "N238",
+      "name": "边237_238",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 3.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 430,
+      "from": "N238",
+      "to": "N239",
+      "name": "边238_239",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 3.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 431,
+      "from": "N239",
+      "to": "N240",
+      "name": "边239_240",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 3.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 432,
+      "from": "N240",
+      "to": "N241",
+      "name": "边240_241",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 3.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 433,
+      "from": "N241",
+      "to": "N242",
+      "name": "边241_242",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 3.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 434,
+      "from": "N242",
+      "to": "N243",
+      "name": "边242_243",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 3.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 435,
+      "from": "N243",
+      "to": "N244",
+      "name": "边243_244",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 3.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 436,
+      "from": "N244",
+      "to": "N245",
+      "name": "边244_245",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 3.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 437,
+      "from": "N245",
+      "to": "N246",
+      "name": "边245_246",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 3.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 438,
+      "from": "N246",
+      "to": "N022",
+      "name": "边246_22",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 3.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 439,
+      "from": "N247",
+      "to": "N248",
+      "name": "边247_248",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 440,
+      "from": "N248",
+      "to": "N249",
+      "name": "边248_249",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 441,
+      "from": "N249",
+      "to": "N250",
+      "name": "边249_250",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 442,
+      "from": "N250",
+      "to": "N039",
+      "name": "边250_39",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 443,
+      "from": "N251",
+      "to": "N033",
+      "name": "边251_33",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 444,
+      "from": "N251",
+      "to": "N105",
+      "name": "边251_105",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 1.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 445,
+      "from": "N252",
+      "to": "N060",
+      "name": "边252_60",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 446,
+      "from": "N252",
+      "to": "N059",
+      "name": "边252_59",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 447,
+      "from": "N253",
+      "to": "N052",
+      "name": "边253_52",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 448,
+      "from": "N253",
+      "to": "N053",
+      "name": "边253_53",
+      "type": [
+        "turn_left"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 449,
+      "from": "N254",
+      "to": "N063",
+      "name": "边254_63",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 20.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    },
+    {
+      "id": 450,
+      "from": "N254",
+      "to": "N064",
+      "name": "边254_64",
+      "type": [
+        "standard"
+      ],
+      "maxSpeed": 5.0,
+      "direction": "BOTH",
+      "avoidance": {
+        "enabled": true,
+        "left": 0.3,
+        "right": 0.3,
+        "front": 1.0,
+        "rear": 0.5
+      },
+      "rotationAllowed": false
+    }
+  ]
+}

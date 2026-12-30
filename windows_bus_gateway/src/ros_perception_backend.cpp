@@ -807,10 +807,7 @@ struct RosPerceptionBackend::Impl
     serviceWatchCv.notify_all();
     if (serviceWatchThread.joinable()) serviceWatchThread.join();
     displayTimer.stop();
-    {
-      std::lock_guard<std::mutex> lock(displayMutex);
-      closeAllDisplaysLocked();
-    }
+    closeAllDisplays();
     if (spinner) spinner->stop();
     std::vector<std::thread> pending;
     {
@@ -1393,21 +1390,30 @@ struct RosPerceptionBackend::Impl
     postComplete(request, result);
   }
 
-  void closeDisplayLocked(quint64 connId)
+  void closeDisplay(quint64 connId, const QString& sessionId = QString())
   {
-    const auto it = displays.find(connId);
-    if (it == displays.end()) return;
-    for (auto& subscriber : it.value()->subscribers) subscriber.shutdown();
-    displays.erase(it);
+    std::shared_ptr<DisplayState> detached;
+    {
+      std::lock_guard<std::mutex> lock(displayMutex);
+      const auto it = displays.find(connId);
+      if (it == displays.end() || (!sessionId.isEmpty() && it.value()->sessionId != sessionId))
+        return;
+      detached = std::move(it.value());
+      displays.erase(it);
+    }
+    // shutdown() may wait for a ROS callback that is about to lock displayMutex.
+    for (auto& subscriber : detached->subscribers) subscriber.shutdown();
   }
 
-  void closeAllDisplaysLocked()
+  void closeAllDisplays()
   {
-    for (auto it = displays.begin(); it != displays.end(); ++it)
+    QHash<quint64, std::shared_ptr<DisplayState>> detached;
     {
-      for (auto& subscriber : it.value()->subscribers) subscriber.shutdown();
+      std::lock_guard<std::mutex> lock(displayMutex);
+      displays.swap(detached);
     }
-    displays.clear();
+    for (const auto& state : detached)
+      for (auto& subscriber : state->subscribers) subscriber.shutdown();
   }
 
   void onDisplayCloud(const std::shared_ptr<DisplayState>& state, const QString& sourceTag,
@@ -1637,9 +1643,11 @@ struct RosPerceptionBackend::Impl
       }
     }
 
-    std::lock_guard<std::mutex> lock(displayMutex);
-    closeDisplayLocked(request.connId);
-    displays.insert(request.connId, state);
+    closeDisplay(request.connId);
+    {
+      std::lock_guard<std::mutex> lock(displayMutex);
+      displays.insert(request.connId, state);
+    }
     try
     {
       if (showIntrusion)
@@ -1661,7 +1669,7 @@ struct RosPerceptionBackend::Impl
       {
         std::weak_ptr<DisplayState> weak = state;
         state->subscribers.push_back(node.subscribe<sensor_msgs::PointCloud2>(
-            "/forklift_perception/debug/points_fused", 1,
+            "/forklift_perception/points_fused", 1,
             [this, weak](const sensor_msgs::PointCloud2::ConstPtr& message) {
               if (auto locked = weak.lock())
                 onDisplayCloud(locked, QString(), QString(), 2, message);
@@ -1670,7 +1678,7 @@ struct RosPerceptionBackend::Impl
     }
     catch (const std::exception& exception)
     {
-      closeDisplayLocked(request.connId);
+      closeDisplay(request.connId);
       postFail(request, QStringLiteral("display-unavailable"),
                QStringLiteral("无法订阅显示点云: %1").arg(QString::fromUtf8(exception.what())));
       return;
@@ -1682,15 +1690,7 @@ struct RosPerceptionBackend::Impl
 
   void stopDisplay(const PerceptionRequest& request)
   {
-    {
-      std::lock_guard<std::mutex> lock(displayMutex);
-      const auto it = displays.constFind(request.connId);
-      if (it != displays.constEnd() &&
-          (request.params.value(QStringLiteral("session_id")).toString().isEmpty() ||
-           it.value()->sessionId ==
-               request.params.value(QStringLiteral("session_id")).toString()))
-        closeDisplayLocked(request.connId);
-    }
+    closeDisplay(request.connId, request.params.value(QStringLiteral("session_id")).toString());
     postComplete(request, QJsonObject());
   }
 
@@ -2077,10 +2077,7 @@ void RosPerceptionBackend::request(const PerceptionRequest& request)
 void RosPerceptionBackend::connectionClosed(quint64 connId)
 {
   if (!impl_) return;
-  {
-    std::lock_guard<std::mutex> lock(impl_->displayMutex);
-    impl_->closeDisplayLocked(connId);
-  }
+  impl_->closeDisplay(connId);
   {
     std::lock_guard<std::mutex> lock(impl_->bundlesMutex);
     impl_->bundles.remove(connId);

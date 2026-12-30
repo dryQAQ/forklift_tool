@@ -198,14 +198,14 @@ topics:
   - {tid: 18, name: /points_map_deploy, type: sensor_msgs/PointCloud2, rate_hz: 1, retain: true, enabled: false}  # 原始合并点云（供外部工具）
   - {tid: 19, name: /points_map_deploy_downsampled, type: sensor_msgs/PointCloud2, rate_hz: 1, retain: true, enabled: false}  # 降采样点云（旧 RViz 默认显示）
 
-  # ---- 感知控制台标定点云（7 条，通道 3，按最新帧推送）----
-  - {tid: 20, name: /forklift_perception/debug/bleft/calibration, type: sensor_msgs/PointCloud2, channel: 3, rate_hz: 10, retain: false, enabled: true}
-  - {tid: 21, name: /forklift_perception/debug/main/calibration, type: sensor_msgs/PointCloud2, channel: 3, rate_hz: 10, retain: false, enabled: true}
-  - {tid: 22, name: /forklift_perception/debug/top/calibration, type: sensor_msgs/PointCloud2, channel: 3, rate_hz: 10, retain: false, enabled: true}
-  - {tid: 23, name: /forklift_perception/debug/bright/calibration, type: sensor_msgs/PointCloud2, channel: 3, rate_hz: 10, retain: false, enabled: true}
-  - {tid: 24, name: /forklift_perception/debug/left/calibration, type: sensor_msgs/PointCloud2, channel: 3, rate_hz: 10, retain: false, enabled: true}
-  - {tid: 25, name: /forklift_perception/debug/right/calibration, type: sensor_msgs/PointCloud2, channel: 3, rate_hz: 10, retain: false, enabled: true}
-  - {tid: 26, name: /forklift_perception/debug/points_fused, type: sensor_msgs/PointCloud2, channel: 3, rate_hz: 10, retain: false, enabled: true}
+  # ---- 感知控制台实时点云（7 条，通道 3，按最新帧推送）----
+  - {tid: 20, name: /forklift_perception/bleft/filtered, type: sensor_msgs/PointCloud2, channel: 3, rate_hz: 10, retain: false, enabled: true}
+  - {tid: 21, name: /forklift_perception/main/filtered, type: sensor_msgs/PointCloud2, channel: 3, rate_hz: 10, retain: false, enabled: true}
+  - {tid: 22, name: /forklift_perception/top/filtered, type: sensor_msgs/PointCloud2, channel: 3, rate_hz: 10, retain: false, enabled: true}
+  - {tid: 23, name: /forklift_perception/bright/filtered, type: sensor_msgs/PointCloud2, channel: 3, rate_hz: 10, retain: false, enabled: true}
+  - {tid: 24, name: /forklift_perception/left/filtered, type: sensor_msgs/PointCloud2, channel: 3, rate_hz: 10, retain: false, enabled: true}
+  - {tid: 25, name: /forklift_perception/right/filtered, type: sensor_msgs/PointCloud2, channel: 3, rate_hz: 10, retain: false, enabled: true}
+  - {tid: 26, name: /forklift_perception/points_fused, type: sensor_msgs/PointCloud2, channel: 3, rate_hz: 10, retain: false, enabled: true}
 
 # ============================================================================
 # [5] 话题通行白名单（topic_allowlist:）
@@ -247,14 +247,14 @@ topic_allowlist:
     - /forklift_perception/trajectory_avoidance_status
     - /forklift_perception/route_attribute_status
     - /forklift_perception/operating_condition_status
-    # 感知控制台标定点云（静态话题）
-    - /forklift_perception/debug/bleft/calibration
-    - /forklift_perception/debug/main/calibration
-    - /forklift_perception/debug/top/calibration
-    - /forklift_perception/debug/bright/calibration
-    - /forklift_perception/debug/left/calibration
-    - /forklift_perception/debug/right/calibration
-    - /forklift_perception/debug/points_fused
+    # 感知控制台实时点云（静态话题）
+    - /forklift_perception/bleft/filtered
+    - /forklift_perception/main/filtered
+    - /forklift_perception/top/filtered
+    - /forklift_perception/bright/filtered
+    - /forklift_perception/left/filtered
+    - /forklift_perception/right/filtered
+    - /forklift_perception/points_fused
 
 # ============================================================================
 # [6] 下行发布（publish:）

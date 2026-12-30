@@ -153,7 +153,7 @@ void PerceptionController::setGatewayConnected(bool connected)
   }
   else
   {
-    setLink(LinkState::Unsupported, QStringLiteral("等待网关在 pong 中声明感知能力"));
+    setLink(LinkState::Unsupported, QStringLiteral("正在等待车体感知服务就绪…"));
   }
   emit stateChanged();
 }

@@ -1,0 +1,327 @@
+{
+  "bindings": [
+    {
+      "pointId": "N044",
+      "pointName": "库位0",
+      "type": "STOCK",
+      "stockProperties": {
+        "shelfName": "库位0",
+        "shelfCode": "0",
+        "length": "",
+        "width": "",
+        "height": "",
+        "passageWidth": "",
+        "maxLoad": "",
+        "actionGroup": {
+          "liftSpeed": 0.2,
+          "lowerSpeed": 0.2,
+          "liftHeight": ""
+        }
+      }
+    },
+    {
+      "pointId": "N046",
+      "pointName": "库位1",
+      "type": "STOCK",
+      "stockProperties": {
+        "shelfName": "库位1",
+        "shelfCode": "1",
+        "length": "",
+        "width": "",
+        "height": "",
+        "passageWidth": "",
+        "maxLoad": "",
+        "actionGroup": {
+          "liftSpeed": 0.2,
+          "lowerSpeed": 0.2,
+          "liftHeight": ""
+        }
+      }
+    },
+    {
+      "pointId": "N048",
+      "pointName": "库位2",
+      "type": "STOCK",
+      "stockProperties": {
+        "shelfName": "库位2",
+        "shelfCode": "2",
+        "length": "",
+        "width": "",
+        "height": "",
+        "passageWidth": "",
+        "maxLoad": "",
+        "actionGroup": {
+          "liftSpeed": 0.2,
+          "lowerSpeed": 0.2,
+          "liftHeight": ""
+        }
+      }
+    },
+    {
+      "pointId": "N050",
+      "pointName": "库位3",
+      "type": "STOCK",
+      "stockProperties": {
+        "shelfName": "库位3",
+        "shelfCode": "3",
+        "length": "",
+        "width": "",
+        "height": "",
+        "passageWidth": "",
+        "maxLoad": "",
+        "actionGroup": {
+          "liftSpeed": 0.2,
+          "lowerSpeed": 0.2,
+          "liftHeight": ""
+        }
+      }
+    },
+    {
+      "pointId": "N069",
+      "pointName": "库位4",
+      "type": "STOCK",
+      "stockProperties": {
+        "shelfName": "库位4",
+        "shelfCode": "4",
+        "length": "",
+        "width": "",
+        "height": "",
+        "passageWidth": "",
+        "maxLoad": "",
+        "actionGroup": {
+          "liftSpeed": 0.2,
+          "lowerSpeed": 0.2,
+          "liftHeight": ""
+        }
+      }
+    },
+    {
+      "pointId": "N071",
+      "pointName": "库位5",
+      "type": "STOCK",
+      "stockProperties": {
+        "shelfName": "库位5",
+        "shelfCode": "5",
+        "length": "",
+        "width": "",
+        "height": "",
+        "passageWidth": "",
+        "maxLoad": "",
+        "actionGroup": {
+          "liftSpeed": 0.2,
+          "lowerSpeed": 0.2,
+          "liftHeight": ""
+        }
+      }
+    },
+    {
+      "pointId": "N073",
+      "pointName": "库位6",
+      "type": "STOCK",
+      "stockProperties": {
+        "shelfName": "库位6",
+        "shelfCode": "6",
+        "length": "",
+        "width": "",
+        "height": "",
+        "passageWidth": "",
+        "maxLoad": "",
+        "actionGroup": {
+          "liftSpeed": 0.2,
+          "lowerSpeed": 0.2,
+          "liftHeight": ""
+        }
+      }
+    },
+    {
+      "pointId": "N077",
+      "pointName": "库位7",
+      "type": "STOCK",
+      "stockProperties": {
+        "shelfName": "库位7",
+        "shelfCode": "7",
+        "length": "",
+        "width": "",
+        "height": "",
+        "passageWidth": "",
+        "maxLoad": "",
+        "actionGroup": {
+          "liftSpeed": 0.2,
+          "lowerSpeed": 0.2,
+          "liftHeight": ""
+        }
+      }
+    },
+    {
+      "pointId": "N079",
+      "pointName": "库位8",
+      "type": "STOCK",
+      "stockProperties": {
+        "shelfName": "库位8",
+        "shelfCode": "8",
+        "length": "",
+        "width": "",
+        "height": "",
+        "passageWidth": "",
+        "maxLoad": "",
+        "actionGroup": {
+          "liftSpeed": 0.2,
+          "lowerSpeed": 0.2,
+          "liftHeight": ""
+        }
+      }
+    },
+    {
+      "pointId": "N090",
+      "pointName": "库位9",
+      "type": "STOCK",
+      "stockProperties": {
+        "shelfName": "库位9",
+        "shelfCode": "9",
+        "length": "",
+        "width": "",
+        "height": "",
+        "passageWidth": "",
+        "maxLoad": "",
+        "actionGroup": {
+          "liftSpeed": 0.2,
+          "lowerSpeed": 0.2,
+          "liftHeight": ""
+        }
+      }
+    },
+    {
+      "pointId": "N092",
+      "pointName": "库位10",
+      "type": "STOCK",
+      "stockProperties": {
+        "shelfName": "库位10",
+        "shelfCode": "10",
+        "length": "",
+        "width": "",
+        "height": "",
+        "passageWidth": "",
+        "maxLoad": "",
+        "actionGroup": {
+          "liftSpeed": 0.2,
+          "lowerSpeed": 0.2,
+          "liftHeight": ""
+        }
+      }
+    },
+    {
+      "pointId": "N095",
+      "pointName": "库位11",
+      "type": "STOCK",
+      "stockProperties": {
+        "shelfName": "库位11",
+        "shelfCode": "11",
+        "length": "",
+        "width": "",
+        "height": "",
+        "passageWidth": "",
+        "maxLoad": "",
+        "actionGroup": {
+          "liftSpeed": 0.2,
+          "lowerSpeed": 0.2,
+          "liftHeight": ""
+        }
+      }
+    },
+    {
+      "pointId": "N098",
+      "pointName": "库位12",
+      "type": "STOCK",
+      "stockProperties": {
+        "shelfName": "库位12",
+        "shelfCode": "12",
+        "length": "",
+        "width": "",
+        "height": "",
+        "passageWidth": "",
+        "maxLoad": "",
+        "actionGroup": {
+          "liftSpeed": 0.2,
+          "lowerSpeed": 0.2,
+          "liftHeight": ""
+        }
+      }
+    },
+    {
+      "pointId": "N102",
+      "pointName": "库位13",
+      "type": "STOCK",
+      "stockProperties": {
+        "shelfName": "库位13",
+        "shelfCode": "13",
+        "length": "",
+        "width": "",
+        "height": "",
+        "passageWidth": "",
+        "maxLoad": "",
+        "actionGroup": {
+          "liftSpeed": 0.2,
+          "lowerSpeed": 0.2,
+          "liftHeight": ""
+        }
+      }
+    },
+    {
+      "pointId": "N143",
+      "pointName": "库位14",
+      "type": "STOCK",
+      "stockProperties": {
+        "shelfName": "库位14",
+        "shelfCode": "14",
+        "length": "",
+        "width": "",
+        "height": "",
+        "passageWidth": "",
+        "maxLoad": "",
+        "actionGroup": {
+          "liftSpeed": 0.2,
+          "lowerSpeed": 0.2,
+          "liftHeight": ""
+        }
+      }
+    },
+    {
+      "pointId": "N152",
+      "pointName": "库位15",
+      "type": "STOCK",
+      "stockProperties": {
+        "shelfName": "库位15",
+        "shelfCode": "15",
+        "length": "",
+        "width": "",
+        "height": "",
+        "passageWidth": "",
+        "maxLoad": "",
+        "actionGroup": {
+          "liftSpeed": 0.2,
+          "lowerSpeed": 0.2,
+          "liftHeight": ""
+        }
+      }
+    },
+    {
+      "pointId": "N209",
+      "pointName": "库位16",
+      "type": "STOCK",
+      "stockProperties": {
+        "shelfName": "库位16",
+        "shelfCode": "16",
+        "length": "",
+        "width": "",
+        "height": "",
+        "passageWidth": "",
+        "maxLoad": "",
+        "actionGroup": {
+          "liftSpeed": 0.2,
+          "lowerSpeed": 0.2,
+          "liftHeight": ""
+        }
+      }
+    }
+  ]
+}

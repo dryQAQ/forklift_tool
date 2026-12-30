@@ -1,0 +1,4 @@
+[ INFO] [1791796116.250345043]: Stereo is NOT SUPPORTED
+[ INFO] [1791796116.251846096]: OpenGL device: llvmpipe (LLVM 12.0.0, 256 bits)
+[ INFO] [1791796116.251898140]: OpenGl version: 3.1 (GLSL 1.4).
+FAIL existing curve controls replaced by default curve

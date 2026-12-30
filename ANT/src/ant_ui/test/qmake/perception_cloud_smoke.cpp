@@ -1,4 +1,6 @@
+#include "ant_ui/perception/perception_controller.h"
 #include "ant_ui/perception/perception_page.h"
+#include "ant_ui/perception/perception_protocol.h"
 #include "ant_ui/perception/perception_scene_widget.h"
 
 #include <QApplication>
@@ -6,6 +8,8 @@
 #include <QDataStream>
 #include <QElapsedTimer>
 #include <QJsonArray>
+#include <QJsonDocument>
+#include <QLabel>
 #include <QSurfaceFormat>
 #include <QThread>
 
@@ -112,13 +116,43 @@ int main(int argc, char** argv)
     if (button->text() == QStringLiteral("侵入点云")) intrusion = button;
   }
   check(full && intrusion, "cloud buttons");
+
+  auto* message = page.findChild<QLabel*>(QStringLiteral("percMessage"));
+  check(message && message->text() == QStringLiteral("未连接车体网关。"), "initial connection message");
+  page.setGatewayConnected(true);
+  check(message->text() == QStringLiteral("正在等待车体感知服务就绪…"), "waiting for gateway");
+  page.setGatewayPong({});
+  check(message->text().contains(QStringLiteral("车体感知服务未运行")), "missing gateway capability");
+  QString helloId;
+  auto capture = QObject::connect(page.controller(), &PerceptionController::sendFramesRequested,
+                                   &page, [&helloId](const QVector<QByteArray>& frames, int) {
+    const auto content = QJsonDocument::fromJson(frames.value(0)).object()
+                             .value(QStringLiteral("content")).toObject();
+    if (content.value(QStringLiteral("method")).toString() == QStringLiteral("hello"))
+      helloId = content.value(QStringLiteral("id")).toString();
+  });
+  page.setGatewayPong({{QStringLiteral("capabilities"), QJsonArray{QStringLiteral("perception-console")}}});
+  QObject::disconnect(capture);
+  check(!helloId.isEmpty() && message->text() == QStringLiteral("正在等待车体感知服务就绪…"),
+        "handshake connection message");
+  const QJsonObject helloResult{{QStringLiteral("protocol"), kPerceptionProtocol},
+                                {QStringLiteral("model_schema"), kPerceptionModelSchema},
+                                {QStringLiteral("features"), QJsonArray{}}};
+  page.handleGatewayFrame(wrapPerceptionEnvelope(makeResponseContent(helloId, helloResult)));
+  check(message->text() == QStringLiteral("感知服务已连接，正在通过车体网关接收数据。"),
+        "ready connection message");
+  page.controller()->setCalibrationDisplayEnabled(true);
+  check(message->text().contains(QStringLiteral("车端未开放点云预览能力")), "operation warning remains visible");
+  page.setGatewayConnected(false);
+  check(message->text() == QStringLiteral("未连接车体网关。"), "connection message after disconnect");
+
   page.setVehicleLinkState(true);
   QStringList topics;
   QJsonArray advertised;
-  for (const auto* part : {"bleft/calibration", "bright/calibration", "left/calibration",
-                           "right/calibration", "main/calibration", "top/calibration", "points_fused"})
+  for (const auto* part : {"bleft/filtered", "bright/filtered", "left/filtered",
+                           "right/filtered", "main/filtered", "top/filtered", "points_fused"})
   {
-    topics << QStringLiteral("/forklift_perception/debug/") + part;
+    topics << QStringLiteral("/forklift_perception/") + part;
     advertised.append(QJsonObject{{"topic", topics.last()}, {"channel", 3}});
   }
   page.setGatewayPong({{"capabilities", QJsonArray{"cloud-topics"}}, {"topics", advertised}});

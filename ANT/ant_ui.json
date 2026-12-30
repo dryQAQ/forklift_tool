@@ -572,14 +572,14 @@
       // 车体活动错误码（std_msgs/String）：状态栏显示；超时判定见
       // active_code_timeout_ms（旧工具默认 2000 ms）。外部输入。
       { "name": "/signal_controller/active_code" },
-      // 感知控制台标定点云（v2 通道 3，列表模式下也保留订阅）。
-      { "name": "/forklift_perception/debug/bleft/calibration" },
-      { "name": "/forklift_perception/debug/main/calibration" },
-      { "name": "/forklift_perception/debug/top/calibration" },
-      { "name": "/forklift_perception/debug/bright/calibration" },
-      { "name": "/forklift_perception/debug/left/calibration" },
-      { "name": "/forklift_perception/debug/right/calibration" },
-      { "name": "/forklift_perception/debug/points_fused" }
+      // 感知控制台实时点云（v2 通道 3，列表模式下也保留订阅）。
+      { "name": "/forklift_perception/bleft/filtered" },
+      { "name": "/forklift_perception/main/filtered" },
+      { "name": "/forklift_perception/top/filtered" },
+      { "name": "/forklift_perception/bright/filtered" },
+      { "name": "/forklift_perception/left/filtered" },
+      { "name": "/forklift_perception/right/filtered" },
+      { "name": "/forklift_perception/points_fused" }
     ]
 
     // ---------------------------------------------------------------------

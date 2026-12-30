@@ -35,6 +35,8 @@ LIBS += -L$$GTEST_ROOT/lib -lgtest
 
 SOURCES += \
     $$PKG/test/unit/frame_dispatcher_test.cpp \
+    $$PKG/src/perception/perception_protocol.cpp \
+    $$PKG/src/perception/perception_types.cpp \
     $$PKG/src/protocol/frame_queue.cpp \
     $$PKG/src/protocol/frame_dispatcher.cpp \
     $$PKG/src/protocol/topic_router.cpp \

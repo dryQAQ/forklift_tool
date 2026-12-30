@@ -502,17 +502,17 @@ bool TopicTable::loadFromText(const std::string& yamlText, QString* error) {
       if (error) *error = QStringLiteral("topics[%1] 话题 %2 重复").arg(index).arg(fromStd(spec.name));
       return false;
     }
-    // 旧车体的静态标定条目没有 channel，按普通话题展开 PointCloud2 会阻塞心跳。
+    // 现场配置可能省略通道，按普通话题展开 PointCloud2 会阻塞心跳。
     // 仅迁移这七路，保留其它现场参数和启用开关，不写回车体配置文件。
-    static const std::unordered_set<std::string> calibrationTopics{
-        "/forklift_perception/debug/bleft/calibration",
-        "/forklift_perception/debug/bright/calibration",
-        "/forklift_perception/debug/main/calibration",
-        "/forklift_perception/debug/top/calibration",
-        "/forklift_perception/debug/left/calibration",
-        "/forklift_perception/debug/right/calibration",
-        "/forklift_perception/debug/points_fused"};
-    if (!node["channel"] && calibrationTopics.count(spec.name) &&
+    static const std::unordered_set<std::string> perceptionCloudTopics{
+        "/forklift_perception/bleft/filtered",
+        "/forklift_perception/bright/filtered",
+        "/forklift_perception/main/filtered",
+        "/forklift_perception/top/filtered",
+        "/forklift_perception/left/filtered",
+        "/forklift_perception/right/filtered",
+        "/forklift_perception/points_fused"};
+    if (!node["channel"] && perceptionCloudTopics.count(spec.name) &&
         (spec.type == "sensor_msgs/PointCloud2" || spec.type == "auto")) {
       spec.type = "sensor_msgs/PointCloud2";
       spec.cloudChannel = true;

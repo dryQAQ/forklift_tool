@@ -128,9 +128,9 @@ cmake -S . -B build -DWBGW_ENABLE_PERCEPTION_BRIDGE=OFF
 ## 话题自动发现（方案 3，默认开启）
 
 网关每 3 s 拉一次 ROS master 的话题目录，把新话题自动订阅进来；`bus.yaml` 的
-`topics:` 默认启用 2 个核心话题和 7 个感知标定点云话题。旧工具其余话题登记为
+`topics:` 默认启用 2 个核心话题和 7 个感知实时点云话题。旧工具其余话题登记为
 `enabled: false` 供按需启用。客户端可用 `ant_ui.json` 的 `topics` 段选择订阅话题。
-标定点云同时列入 `topic_allowlist.topics`，静态订阅绕过自动发现的 `PointCloud2`
+六个滤波点云和一个融合点云话题同时列入 `topic_allowlist.topics`，静态订阅绕过自动发现的 `PointCloud2`
 类型过滤。它们通过 v2 通道 3 按话题传输原始 ROS1 点云消息，每路默认最高 10 Hz，
 发送最新尚未发送的帧。感知页的两个按钮只控制客户端点云过滤，切换或关闭显示
 均保持通道 3 订阅。关闭后客户端在拆帧时丢弃这七路消息，继续确认收到的帧，

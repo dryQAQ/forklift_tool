@@ -1101,7 +1101,7 @@ void PerceptionPage::buildUi()
 
   scene_ = new PerceptionSceneWidget();
   centerLayout->addWidget(scene_, 1);
-  messageLabel_ = new QLabel(QStringLiteral("等待网关声明感知能力。当前页面不会发送原始 ROS 话题。"));
+  messageLabel_ = new QLabel();
   messageLabel_->setObjectName(QStringLiteral("percMessage"));
   messageLabel_->setTextFormat(Qt::PlainText);
   messageLabel_->setWordWrap(true);
@@ -1866,6 +1866,29 @@ void PerceptionPage::syncHeader()
   }
   setPillState(linkPill_, pillState, linkText);
   linkPill_->setToolTip(controller_->linkDetail());
+
+  QString message = controller_->linkDetail();
+  if (controller_->isTraining())
+  {
+    message = QStringLiteral("当前处于离线训练模式。");
+  }
+  else if (state == LinkState::Ready)
+  {
+    message = QStringLiteral("感知服务已连接，正在通过车体网关接收数据。");
+  }
+  else if (state == LinkState::Handshaking)
+  {
+    message = QStringLiteral("正在等待车体感知服务就绪…");
+  }
+  else if (state == LinkState::Disconnected)
+  {
+    message = QStringLiteral("未连接车体网关。");
+  }
+  if (connectionMessage_ != message)
+  {
+    connectionMessage_ = message;
+    showNoticeMessage(QStringLiteral("info"), message);
+  }
 
   if (controller_->isTraining())
   {

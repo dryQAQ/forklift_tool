@@ -368,6 +368,7 @@ private:
   QPushButton* resetViewButton_{nullptr};
   QPushButton* adminButton_{nullptr};
   QLabel* messageLabel_{nullptr};
+  QString connectionMessage_;
   QCheckBox* zoneCheck_{nullptr};
   QCheckBox* routeCheck_{nullptr};
   QCheckBox* intrusionCheck_{nullptr};

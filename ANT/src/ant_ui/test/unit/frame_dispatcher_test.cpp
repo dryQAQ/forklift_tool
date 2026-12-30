@@ -4,6 +4,7 @@
 #include <QElapsedTimer>
 #include <QEventLoop>
 #include <QJsonObject>
+#include <QStringList>
 #include <QThread>
 
 #include <functional>
@@ -227,7 +228,7 @@ TEST(FrameDispatcher, RosPointCloudTopicRequiresCloudChannel)
                    });
   dispatcher.start();
 
-  const QString topic = QStringLiteral("/forklift_perception/debug/points_fused");
+  const QString topic = QStringLiteral("/forklift_perception/points_fused");
   const QByteArray message(1024 * 1024, '\0');
   const QByteArray body = QByteArrayLiteral("ANTROS1\n") + topic.toUtf8() + '\0' + message;
   auto wrongChannel = makeFrame(body);
@@ -241,6 +242,43 @@ TEST(FrameDispatcher, RosPointCloudTopicRequiresCloudChannel)
   }));
   EXPECT_EQ(receivedTopic, topic);
   EXPECT_EQ(received.first(), message);
+  dispatcher.stop();
+}
+
+TEST(FrameDispatcher, RoutesBinaryPreviewFromVehicle)
+{
+  auto queue = std::make_shared<ant_ui::protocol::FrameQueue>();
+  ant_ui::protocol::FrameDispatcher dispatcher;
+  dispatcher.setQueue(queue);
+  dispatcher.setPerceptionEnabled(true);
+
+  QVector<QByteArray> received;
+  QStringList issues;
+  QObject::connect(&dispatcher, &ant_ui::protocol::FrameDispatcher::perceptionCloudFrame,
+                   [&](const QByteArray& body, int channel, qint64) {
+                     EXPECT_EQ(channel, 3);
+                     received.append(body);
+                   });
+  QObject::connect(&dispatcher, &ant_ui::protocol::FrameDispatcher::protocolIssue,
+                   [&](const QString& issue) { issues.append(issue); });
+  dispatcher.start();
+
+  const QByteArray body = QByteArrayLiteral("ANTPC1\r\n") + QByteArray(32, '\0');
+  auto preview = makeFrame(body);
+  preview.channel = 3;
+  ASSERT_TRUE(queue->push(preview));
+  ASSERT_TRUE(waitUntil([&received, &issues]() { return !received.isEmpty() || !issues.isEmpty(); }));
+  EXPECT_EQ(received, QVector<QByteArray>{body});
+  EXPECT_EQ(dispatcher.stats().parseErrors, 0u);
+
+  dispatcher.setPerceptionEnabled(false);
+  ASSERT_TRUE(queue->push(preview));
+  preview.channel = 1;
+  ASSERT_TRUE(queue->push(preview));
+  ASSERT_TRUE(waitUntil([&issues]() { return !issues.isEmpty(); }));
+  EXPECT_EQ(received.size(), 1);
+  ASSERT_EQ(issues.size(), 1);
+  EXPECT_EQ(issues.first(), QStringLiteral("感知预览点云帧必须使用通道 3"));
   dispatcher.stop();
 }
 

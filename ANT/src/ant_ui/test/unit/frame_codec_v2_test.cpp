@@ -364,7 +364,7 @@ TEST(MockGateway, ThreeChannelsCanConnectInParallel)
 
 TEST(FrameCodecV2, CloudCallbackSkipsHistoryAndLeavesOtherFramesIntact)
 {
-  const std::string cloud = "ANTROS1\n/forklift_perception/debug/points_fused" +
+  const std::string cloud = "ANTROS1\n/forklift_perception/points_fused" +
                             std::string(1, '\0') + std::string(65536, 'x');
   const auto frame = encodeFrameV2(cloud, Channel::Cloud);
   const auto status = encodeFrameV2("status", Channel::Cloud);

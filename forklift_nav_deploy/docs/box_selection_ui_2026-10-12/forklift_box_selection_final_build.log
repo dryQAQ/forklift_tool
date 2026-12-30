@@ -1,0 +1,415 @@
+Starting >>> forklift_nav_deploy
+-- OpenMP enabled: -fopenmp
+-- Using CATKIN_DEVEL_PREFIX: /home/ant/work_sim/signal_control_ws/build/forklift_nav_deploy/devel
+-- Using CMAKE_PREFIX_PATH: /opt/ros/noetic
+-- This workspace overlays: /opt/ros/noetic
+-- Found PythonInterp: /usr/bin/python3 (found suitable version "3.8.10", minimum required is "3") 
+-- Using PYTHON_EXECUTABLE: /usr/bin/python3
+-- Using Debian Python package layout
+-- Using empy: /usr/lib/python3/dist-packages/em.py
+-- Using CATKIN_ENABLE_TESTING: ON
+-- Call enable_testing()
+-- Using CATKIN_TEST_RESULTS_DIR: /home/ant/work_sim/signal_control_ws/build/forklift_nav_deploy/test_results
+-- Forcing gtest/gmock from source, though one was otherwise available.
+-- Found gtest sources under '/usr/src/googletest': gtests will be built
+-- Found gmock sources under '/usr/src/googletest': gmock will be built
+-- Found PythonInterp: /usr/bin/python3 (found version "3.8.10") 
+-- Using Python nosetests: /usr/bin/nosetests3
+-- catkin 0.8.12
+-- BUILD_SHARED_LIBS is on
+-- Using these message generators: gencpp;geneus;genlisp;gennodejs;genpy
+-- Could NOT find ensenso (missing: ENSENSO_LIBRARY ENSENSO_INCLUDE_DIR) 
+** WARNING ** io features related to ensenso will be disabled
+-- Could NOT find DAVIDSDK (missing: DAVIDSDK_LIBRARY DAVIDSDK_INCLUDE_DIR) 
+** WARNING ** io features related to davidSDK will be disabled
+-- Could NOT find DSSDK (missing: _DSSDK_LIBRARIES) 
+** WARNING ** io features related to dssdk will be disabled
+** WARNING ** io features related to pcap will be disabled
+** WARNING ** io features related to png will be disabled
+-- The imported target "vtkParseOGLExt" references the file
+   "/usr/bin/vtkParseOGLExt-7.1"
+but this file does not exist.  Possible reasons include:
+* The file was deleted, renamed, or moved to another location.
+* An install or uninstall procedure did not complete successfully.
+* The installation package was faulty and contained
+   "/usr/lib/cmake/vtk-7.1/VTKTargets.cmake"
+but not all the files it references.
+
+-- The imported target "vtkRenderingPythonTkWidgets" references the file
+   "/usr/lib/x86_64-linux-gnu/libvtkRenderingPythonTkWidgets.so"
+but this file does not exist.  Possible reasons include:
+* The file was deleted, renamed, or moved to another location.
+* An install or uninstall procedure did not complete successfully.
+* The installation package was faulty and contained
+   "/usr/lib/cmake/vtk-7.1/VTKTargets.cmake"
+but not all the files it references.
+
+-- The imported target "vtk" references the file
+   "/usr/bin/vtk"
+but this file does not exist.  Possible reasons include:
+* The file was deleted, renamed, or moved to another location.
+* An install or uninstall procedure did not complete successfully.
+* The installation package was faulty and contained
+   "/usr/lib/cmake/vtk-7.1/VTKTargets.cmake"
+but not all the files it references.
+
+-- The imported target "pvtk" references the file
+   "/usr/bin/pvtk"
+but this file does not exist.  Possible reasons include:
+* The file was deleted, renamed, or moved to another location.
+* An install or uninstall procedure did not complete successfully.
+* The installation package was faulty and contained
+   "/usr/lib/cmake/vtk-7.1/VTKTargets.cmake"
+but not all the files it references.
+
+** WARNING ** io features related to libusb-1.0 will be disabled
+-- Could NOT find ensenso (missing: ENSENSO_LIBRARY ENSENSO_INCLUDE_DIR) 
+** WARNING ** visualization features related to ensenso will be disabled
+-- Could NOT find DAVIDSDK (missing: DAVIDSDK_LIBRARY DAVIDSDK_INCLUDE_DIR) 
+** WARNING ** visualization features related to davidSDK will be disabled
+-- Could NOT find DSSDK (missing: _DSSDK_LIBRARIES) 
+** WARNING ** visualization features related to dssdk will be disabled
+-- Could NOT find RSSDK (missing: _RSSDK_LIBRARIES) 
+** WARNING ** visualization features related to rssdk will be disabled
+-- looking for PCL_COMMON
+-- looking for PCL_OCTREE
+-- looking for PCL_IO
+-- looking for PCL_KDTREE
+-- looking for PCL_SEARCH
+-- looking for PCL_SAMPLE_CONSENSUS
+-- looking for PCL_FILTERS
+-- looking for PCL_2D
+-- looking for PCL_GEOMETRY
+-- looking for PCL_FEATURES
+-- looking for PCL_ML
+-- looking for PCL_SEGMENTATION
+-- looking for PCL_VISUALIZATION
+-- looking for PCL_SURFACE
+-- looking for PCL_REGISTRATION
+-- looking for PCL_KEYPOINTS
+-- looking for PCL_TRACKING
+-- looking for PCL_RECOGNITION
+-- looking for PCL_STEREO
+-- looking for PCL_OUTOFCORE
+-- looking for PCL_PEOPLE
+-- OpenCV version: 3.2.0
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/ant/work_sim/signal_control_ws/build/forklift_nav_deploy
+[  0%] Built target tf2_msgs_generate_messages_nodejs
+[  0%] Built target topic_tools_generate_messages_lisp
+[  0%] Built target topic_tools_generate_messages_eus
+[  0%] Built target topic_tools_generate_messages_nodejs
+[  0%] Built target bond_generate_messages_lisp
+[  0%] Built target bond_generate_messages_eus
+[  0%] Built target bond_generate_messages_nodejs
+[  0%] Built target bond_generate_messages_py
+[  0%] Built target nodelet_generate_messages_eus
+[  0%] Built target nodelet_generate_messages_nodejs
+[  0%] Built target dynamic_reconfigure_gencfg
+[  0%] Built target nodelet_generate_messages_cpp
+[  0%] Built target pcl_ros_gencfg
+[  0%] Built target pcl_msgs_generate_messages_py
+[  0%] Built target pcl_msgs_generate_messages_nodejs
+[  0%] Built target dynamic_reconfigure_generate_messages_cpp
+[  0%] Built target nodelet_generate_messages_py
+[  0%] Built target pcl_msgs_generate_messages_eus
+[  0%] Built target pcl_msgs_generate_messages_lisp
+[  0%] Built target pcl_msgs_generate_messages_cpp
+[  0%] Built target std_srvs_generate_messages_nodejs
+[  0%] Built target std_srvs_generate_messages_eus
+[  0%] Built target map_msgs_generate_messages_nodejs
+[  0%] Built target std_srvs_generate_messages_lisp
+[  0%] Built target map_msgs_generate_messages_lisp
+[  0%] Built target map_msgs_generate_messages_eus
+[  0%] Built target map_msgs_generate_messages_cpp
+[  0%] Built target tf_generate_messages_nodejs
+[  0%] Built target bond_generate_messages_cpp
+[  0%] Built target tf_generate_messages_cpp
+[  0%] Built target dynamic_reconfigure_generate_messages_nodejs
+[  0%] Built target tf2_msgs_generate_messages_py
+[  0%] Built target nav_msgs_generate_messages_eus
+[  0%] Built target nodelet_generate_messages_lisp
+[  0%] Built target geometry_msgs_generate_messages_eus
+[  0%] Built target std_msgs_generate_messages_nodejs
+[  0%] Built target std_msgs_generate_messages_py
+[  0%] Built target tf_generate_messages_eus
+[  0%] Built target rosgraph_msgs_generate_messages_lisp
+[  0%] Built target dynamic_reconfigure_generate_messages_py
+[  0%] Built target rviz_generate_messages_lisp
+[  0%] Built target std_msgs_generate_messages_cpp
+[  0%] Built target actionlib_msgs_generate_messages_eus
+[  0%] Built target dynamic_reconfigure_generate_messages_lisp
+[  0%] Built target actionlib_msgs_generate_messages_py
+[  0%] Built target tf2_msgs_generate_messages_cpp
+[  0%] Built target rosgraph_msgs_generate_messages_nodejs
+[  0%] Built target actionlib_generate_messages_cpp
+[  0%] Built target map_msgs_generate_messages_py
+[  0%] Built target roscpp_generate_messages_lisp
+[  0%] Built target actionlib_generate_messages_lisp
+[  0%] Built target std_msgs_generate_messages_lisp
+[  0%] Built target rviz_generate_messages_nodejs
+[  0%] Built target rosgraph_msgs_generate_messages_py
+[  0%] Built target std_srvs_generate_messages_cpp
+[  0%] Built target roscpp_generate_messages_py
+[  0%] Built target nav_msgs_generate_messages_lisp
+[  0%] Built target std_srvs_generate_messages_py
+[  0%] Built target rosgraph_msgs_generate_messages_eus
+[  0%] Built target tf_generate_messages_lisp
+[  0%] Built target nav_msgs_generate_messages_py
+[  0%] Built target topic_tools_generate_messages_py
+[  0%] Built target rviz_generate_messages_eus
+[  0%] Built target roscpp_generate_messages_cpp
+[  0%] Built target rviz_generate_messages_py
+[  0%] Built target roscpp_generate_messages_eus
+[  0%] Built target sensor_msgs_generate_messages_py
+[  0%] Built target tf2_msgs_generate_messages_eus
+[  0%] Built target geometry_msgs_generate_messages_nodejs
+[  0%] Built target dynamic_reconfigure_generate_messages_eus
+[  0%] Built target visualization_msgs_generate_messages_lisp
+[  0%] Built target geometry_msgs_generate_messages_cpp
+[  0%] Built target nav_msgs_generate_messages_cpp
+[  0%] Built target visualization_msgs_generate_messages_eus
+[  0%] Built target geometry_msgs_generate_messages_lisp
+[  0%] Built target roscpp_generate_messages_nodejs
+[  0%] Built target actionlib_generate_messages_eus
+[  0%] Built target actionlib_msgs_generate_messages_cpp
+[  0%] Built target rosgraph_msgs_generate_messages_cpp
+[  0%] Built target tf_generate_messages_py
+[  0%] Built target actionlib_msgs_generate_messages_lisp
+[  0%] Built target std_msgs_generate_messages_eus
+[  0%] Built target actionlib_msgs_generate_messages_nodejs
+[  0%] Built target actionlib_generate_messages_py
+[  0%] Built target visualization_msgs_generate_messages_py
+[  0%] Built target topic_tools_generate_messages_cpp
+[  0%] Built target visualization_msgs_generate_messages_nodejs
+[  0%] Built target geometry_msgs_generate_messages_py
+[  0%] Built target nav_msgs_generate_messages_nodejs
+[  0%] Built target rviz_generate_messages_cpp
+[  0%] Built target sensor_msgs_generate_messages_cpp
+[  0%] Built target nodelet_topic_tools_gencfg
+[  0%] Built target sensor_msgs_generate_messages_eus
+[  0%] Built target visualization_msgs_generate_messages_cpp
+[  0%] Built target sensor_msgs_generate_messages_lisp
+[  0%] Built target sensor_msgs_generate_messages_nodejs
+[  0%] Built target tf2_msgs_generate_messages_lisp
+[  0%] Built target actionlib_generate_messages_nodejs
+[  2%] Automatic MOC and UIC for target signal_config_lib
+[  2%] Automatic MOC and UIC for target rviz_embed_lib
+[  2%] Automatic MOC and UIC for target data_lib
+[  2%] Automatic MOC and UIC for target json_core_lib
+[  2%] Built target rviz_embed_lib_autogen
+[  2%] Built target signal_config_lib_autogen
+[  2%] Built target json_core_lib_autogen
+[  2%] Built target data_lib_autogen
+[  4%] Built target data_lib
+[ 12%] Built target signal_config_lib
+[ 12%] Built target json_core_lib
+[ 15%] Built target rviz_embed_lib
+[ 16%] Automatic MOC and UIC for target txt_loader_lib
+[ 18%] Automatic MOC and UIC for target txt_json_export_lib
+[ 18%] Automatic MOC and UIC for target point_cloud_lib
+[ 19%] Automatic MOC and UIC for target json_render_lib
+[ 19%] Built target txt_loader_lib_autogen
+[ 19%] Built target txt_json_export_lib_autogen
+[ 19%] Built target point_cloud_lib_autogen
+[ 19%] Built target json_render_lib_autogen
+[ 20%] Automatic MOC and UIC for target shared_ui_lib
+[ 21%] Automatic MOC and UIC for target signal_ui_lib
+[ 22%] Built target txt_json_export_lib
+[ 23%] Built target txt_loader_lib
+[ 23%] Built target shared_ui_lib_autogen
+[ 23%] Built target signal_ui_lib_autogen
+[ 23%] Automatic MOC and UIC for target map_manager_lib
+[ 26%] Built target json_render_lib
+[ 26%] Built target map_manager_lib_autogen
+[ 34%] Built target shared_ui_lib
+[ 44%] Built target signal_ui_lib
+[ 52%] Built target point_cloud_lib
+[ 56%] Built target map_manager_lib
+[ 57%] Automatic MOC and UIC for target ui_lib
+[ 57%] Built target ui_lib_autogen
+[ 89%] Built target ui_lib
+[ 89%] Automatic MOC and UIC for target json_ui_lib
+[ 89%] Built target json_ui_lib_autogen
+[ 91%] Built target json_ui_lib
+[ 92%] Automatic MOC and UIC for target editor_host_lib
+[ 92%] Built target editor_host_lib_autogen
+[ 93%] Built target editor_host_lib
+[ 94%] Automatic MOC and UIC for target forklift_nav_editor
+[ 94%] Built target forklift_nav_editor_autogen
+[ 95%] Linking CXX executable devel/lib/forklift_nav_deploy/forklift_nav_editor
+/usr/bin/ld: warning: libyaml-cpp.so.0.6, needed by /opt/ros/noetic/lib/librviz.so, may conflict with libyaml-cpp.so.0.8
+[100%] Built target forklift_nav_editor
+Built target tests
+-- Install configuration: "RelWithDebInfo"
+-- Installing: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/lib/pkgconfig/forklift_nav_deploy.pc
+-- Installing: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/cmake/forklift_nav_deployConfig.cmake
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/cmake/forklift_nav_deployConfig-version.cmake
+-- Installing: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/package.xml
+-- Installing: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/lib/forklift_nav_deploy/forklift_nav_editor
+-- Set runtime path of "/home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/lib/forklift_nav_deploy/forklift_nav_editor" to ""
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/loader
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/loader/txt_loader.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/manager
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/manager/map_manager.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/manager/map_service.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/json
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/json/json_batch_node_generator.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/json/json_map_document.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/json/json_curve_fit.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/json/json_types.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/json/json_map_service.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/json/json_geometry_transform.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/json/json_edge_types.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/json/json_map_workspace.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/json/json_rviz_marker_builder.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/editor_point_cloud_controller.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/yaml_source_editor.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/yaml_value_utils.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/undo_redo
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/undo_redo/undo_redo_manager.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/rviz_render_activity.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/signal_config_validation.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/render_snapshot.h
+-- Installing: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/json_editor_widget.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/property_panel.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/deploy_main_window.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/handlers
+-- Installing: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/handlers/box_selection_handler.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/handlers/virtual_path_handler.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/handlers/context_menu_handler.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/handlers/station_move_handler.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/handlers/ruler_measure_handler.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/handlers/curve_control_handler.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/map_canvas_widget.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/curve_path_panel.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/signal_config_paths.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/virtual_path_direction.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/layout
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/layout/editor_layout_manager.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/layout/rviz_marker_publisher.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/signal_audio_web_session.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/editor_protocol_host.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/editor_action_set.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/signal_deployment_check.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/point_cloud_display_mode.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/operation_command.h
+-- Installing: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/rviz_embed_widget.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/signal_config_document.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/dialogs
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/dialogs/signal_audio_web_dialog.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/dialogs/station_dialogs.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/dialogs/curve_path_dialog.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/dialogs/signal_config_dialog.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/dialogs/editor_search_dialog.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/dialogs/add_path_dialog.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/path_list_widget.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/vehicle_error_widget.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/station_module
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/station_module/station_module.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/station_list_widget.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/json_value_editor.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/dialog_presenter.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/config_file_transaction.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/vehicle_error_monitor.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/mp3_file_io.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/editor_session_page.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/editor_mode_widget.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/image_export_worker.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/tf_display_mode.h
+-- Installing: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/map_selection_geometry.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/editor_log_widget.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/ui/pose_render_axes.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/point_cloud
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/point_cloud/point_cloud_widget.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/point_cloud/point_cloud_manager.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/point_cloud/point_cloud_to_image.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/utils
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/utils/logger.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/utils/path_utils.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/export
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/export/txt_to_json_exporter.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/core
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/core/nested_models.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/core/station.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/core/map_data.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/include/forklift_nav_deploy/forklift_nav_deploy/core/enums.h
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/launch
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/launch/forklift_nav_editor.launch
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/config
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/config/deploy_view.rviz
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/config/editor.rviz
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/config/pointcloud_to_image.yaml
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/config/editor_view.rviz
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/maps
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/maps/load copy
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/maps/load copy/initpoints.txt
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/maps/load copy/stops.txt
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/maps/load copy/connects.txt
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/maps/load copy/charges.txt
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/maps/load copy/waits.txt
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/maps/load copy/association.txt
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/maps/load copy/carports.txt
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/maps/load copy/portsToact.txt
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/maps/load copy/initpaths.txt
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/maps/load copy/actions.txt
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/maps/load copy/detects.txt
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/maps/load
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/maps/load/initpoints.txt
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/maps/load/stops.txt
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/maps/load/connects.txt
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/maps/load/charges.txt
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/maps/load/waits.txt
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/maps/load/association.txt
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/maps/load/carports.txt
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/maps/load/portsToact.txt
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/maps/load/backups
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/maps/load/backups/backup_20260602_132721.tar.gz
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/maps/load/backups/backup_20260602_104823.tar.gz
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/maps/load/initpaths.txt
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/maps/load/actions.txt
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/maps/load/detects.txt
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/schema_v2
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/schema_v2/schema_v2
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/schema_v2/schema_v2/meta.schema.json
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/schema_v2/schema_v2/nodes.schema.json
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/schema_v2/schema_v2/converted
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/schema_v2/schema_v2/converted/bindings.json
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/schema_v2/schema_v2/converted/nodes.json
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/schema_v2/schema_v2/converted/edges.json
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/schema_v2/schema_v2/converted/meta.json
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/schema_v2/schema_v2/converted/zones.json
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/schema_v2/schema_v2/converted/landmarks.json
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/schema_v2/schema_v2/landmarks.schema.json
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/schema_v2/schema_v2/edges.schema.json
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/schema_v2/schema_v2/example
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/schema_v2/schema_v2/example/bindings.json
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/schema_v2/schema_v2/example/nodes.json
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/schema_v2/schema_v2/example/edges.json
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/schema_v2/schema_v2/example/meta.json
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/schema_v2/schema_v2/example/zones.json
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/schema_v2/schema_v2/example/landmarks.json
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/schema_v2/schema_v2/README.md
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/schema_v2/schema_v2/bindings.schema.json
+-- Up-to-date: /home/ant/work_sim/signal_control_ws/install/forklift_nav_deploy/share/forklift_nav_deploy/schema_v2/schema_v2/zones.schema.json
+--- stderr: forklift_nav_deploy
+** WARNING ** io features related to ensenso will be disabled
+** WARNING ** io features related to davidSDK will be disabled
+** WARNING ** io features related to dssdk will be disabled
+** WARNING ** io features related to pcap will be disabled
+** WARNING ** io features related to png will be disabled
+** WARNING ** io features related to libusb-1.0 will be disabled
+** WARNING ** visualization features related to ensenso will be disabled
+** WARNING ** visualization features related to davidSDK will be disabled
+** WARNING ** visualization features related to dssdk will be disabled
+** WARNING ** visualization features related to rssdk will be disabled
+/usr/bin/ld: warning: libyaml-cpp.so.0.6, needed by /opt/ros/noetic/lib/librviz.so, may conflict with libyaml-cpp.so.0.8
+---
+Finished <<< forklift_nav_deploy [10.9s]
+
+Summary: 1 package finished [18.6s]
+  1 package had stderr output: forklift_nav_deploy

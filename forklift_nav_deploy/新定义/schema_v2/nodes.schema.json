@@ -1,0 +1,94 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "节点列表",
+  "description": "地图中所有节点的定义",
+  "type": "object",
+  "required": ["nodes"],
+  "additionalProperties": false,
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "description": "节点数组",
+      "items": {
+        "$ref": "#/definitions/node"
+      }
+    }
+  },
+  "definitions": {
+    "node": {
+      "type": "object",
+      "description": "节点定义",
+      "required": ["id", "name", "position", "quaternion", "floor"],
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "节点ID",
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "example": "N001"
+        },
+        "name": {
+          "type": "string",
+          "description": "节点名称",
+          "example": "入库点"
+        },
+        "position": {
+          "type": "object",
+          "description": "位置坐标",
+          "required": ["x", "y", "z"],
+          "additionalProperties": false,
+          "properties": {
+            "x": {
+              "type": "number",
+              "description": "X坐标（米）",
+              "example": -11.4685
+            },
+            "y": {
+              "type": "number",
+              "description": "Y坐标（米）",
+              "example": 3.13003
+            },
+            "z": {
+              "type": "number",
+              "description": "Z坐标（米）",
+              "example": 0.0
+            }
+          }
+        },
+        "quaternion": {
+          "type": "object",
+          "description": "四元数朝向",
+          "required": ["x", "y", "z", "w"],
+          "additionalProperties": false,
+          "properties": {
+            "x": {
+              "type": "number",
+              "description": "四元数X分量",
+              "example": -0.991422
+            },
+            "y": {
+              "type": "number",
+              "description": "四元数Y分量",
+              "example": 0.130698
+            },
+            "z": {
+              "type": "number",
+              "description": "四元数Z分量",
+              "example": 0.0
+            },
+            "w": {
+              "type": "number",
+              "description": "四元数W分量",
+              "example": 1.0
+            }
+          }
+        },
+        "floor": {
+          "type": "integer",
+          "description": "楼层",
+          "example": 1
+        }
+      }
+    }
+  }
+}

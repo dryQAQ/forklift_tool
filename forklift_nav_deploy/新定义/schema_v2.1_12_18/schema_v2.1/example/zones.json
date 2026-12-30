@@ -1,0 +1,144 @@
+{
+  "zones": [
+    {
+      "id": "ZONE_ENTRY",
+      "name": "入库区",
+      "type": "ENTRY",
+      "members": [
+        {
+          "type": "node_group",
+          "name": "入库点",
+          "id": "001",
+          "nodes": ["N_ENTRY"]
+        }
+      ],
+      "subTypes": ["STAGING"],
+      "properties": {
+        "description": "货物接收区域"
+      }
+    },
+    {
+      "id": "ZONE_STORAGE",
+      "name": "存储区",
+      "type": "STORAGE",
+      "members": [
+        {
+          "type": "node_group",
+          "name": "A区货架",
+          "id": "002",
+          "nodes": ["N_STOCK_A1", "N_STOCK_A2", "N_DETECT_01"]
+        }
+      ],
+      "subTypes": ["ROUTE"],
+      "properties": {
+        "maxSpeed": 0.8,
+        "rackHeight": 4.0
+      }
+    },
+    {
+      "id": "ZONE_NARROW",
+      "name": "窄通道区",
+      "type": "NARROW",
+      "members": [
+        {
+          "type": "node_group",
+          "name": "窄通道",
+          "id": "003",
+          "nodes": ["N_NARROW_01", "N_NARROW_02"]
+        }
+      ],
+      "subTypes": ["RESTRICTED"],
+      "properties": {
+        "width": 2.8,
+        "maxSpeed": 0.5,
+        "avoidanceAllowed": false
+      }
+    },
+    {
+      "id": "ZONE_PARKING",
+      "name": "停车区",
+      "type": "PARKING",
+      "members": [
+        {
+          "type": "node_group",
+          "name": "停车位",
+          "id": "004",
+          "nodes": ["N_PARK_01"]
+        }
+      ],
+      "subTypes": ["WORKSPACE"],
+      "properties": {
+        "capacity": 5
+      }
+    },
+    {
+      "id": "ZONE_CHARGING",
+      "name": "充电区",
+      "type": "CHARGING",
+      "members": [
+        {
+          "type": "node_group",
+          "name": "充电桩",
+          "id": "005",
+          "nodes": ["N_CHARGE_01"]
+        }
+      ],
+      "subTypes": ["WORKSPACE"],
+      "properties": {
+        "powerType": "LITHIUM"
+      }
+    },
+    {
+      "id": "ZONE_DANGER",
+      "name": "危险区域",
+      "type": "RESTRICTED",
+      "members": [
+        {
+          "type": "polygon",
+          "name": "危险区",
+          "id": "006",
+          "nodes": ["N010", "N011", "N012"]
+        }
+      ],
+      "subTypes": ["DANGER", "RESTRICTED"]
+    },
+    {
+      "id": "ZONE_PUBLIC",
+      "name": "公共管制区",
+      "type": "RESTRICTED",
+      "members": [
+        {
+          "type": "polygon",
+          "name": "公共区域",
+          "id": "007",
+          "nodes": ["N100", "N101", "N102", "N103"]
+        }
+      ],
+      "subTypes": ["PUBLIC_RESTRICTED"]
+    },
+    {
+      "id": "ZONE_MIXED",
+      "name": "混合区域",
+      "type": "WORKSPACE",
+      "members": [
+        {
+          "type": "node_group",
+          "name": "节点组1",
+          "id": "008",
+          "nodes": ["N001", "N002"]
+        },
+        {
+          "type": "polygon",
+          "name": "多边形区域",
+          "nodes": ["N010", "N011", "N012"]
+        },
+        {
+          "type": "node_group",
+          "name": "节点组2",
+          "nodes": ["N020", "N021", "N022"]
+        }
+      ],
+      "subTypes": ["ROUTE"]
+    }
+  ]
+}
